@@ -1,6 +1,7 @@
 # يبني ملف APK لكل تطبيق على خوادم GitHub، مجانًا للمستودعات الخاصة ضمن الحد الشهري.
 # يعمل تلقائيًا عند كل رفع، أو يدويًا من تبويب Actions > Build APKs > Run workflow.
-# الملفات الناتجة تظهر أسفل صفحة التشغيل في قسم Artifacts.
+# الملفات الناتجة تظهر أسفل صفحة التشغيل في قسم Artifacts،
+# وتُنشر أيضًا في صفحة Releases ملفات APK جاهزة للتنزيل المباشر من الهاتف.
 name: Build APKs
 
 on:
@@ -48,3 +49,51 @@ jobs:
           name: ${{ matrix.app }}-apk
           path: apps/${{ matrix.app }}/build/app/outputs/flutter-apk/app-release.apk
           retention-days: 14
+
+  release:
+    # ينشر ملفات APK في صفحة Releases حتى تُنزَّل من الهاتف مباشرة بلا فك ضغط.
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: تسمية الملفات
+        run: |
+          mkdir -p out
+          for d in artifacts/*-apk; do
+            app=$(basename "$d" -apk)
+            cp "$d/app-release.apk" "out/$app.apk"
+          done
+          ls -la out
+
+      - name: النشر في Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'NOTES'
+          افتح هذه الصفحة من هاتفك واضغط على اسم التطبيق لتنزيله، ثم افتح الملف واسمح بالتثبيت.
+
+          - card_scores.apk: حاسبة الصكة
+          - debt_book.apk: دفتر الديون
+          - countdown_days.apk: كم باقي
+          - subs_tracker.apk: اشتراكاتي
+          - saudi_calcs.apk: حاسبات سعودية
+          - bill_split.apk: تقسيم الفاتورة
+          - jamiya.apk: الجمعية
+          - car_care.apk: صيانة السيارة
+          - estimation_calc.apk: حاسبة الإستيميشن
+          - vat_calc.apk: حاسبة الضريبة 15%
+
+          نسخ تجريبية موقّعة بمفتاح تجريبي، للتجربة فقط وليست للنشر في المتجر.
+          NOTES
+          gh release create "apks-${{ github.run_number }}" out/*.apk \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
+            --title "تطبيقات للتجربة (بناء ${{ github.run_number }})" \
+            --notes-file notes.md \
+            --latest
