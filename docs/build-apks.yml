@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [card_scores, debt_book, countdown_days, subs_tracker, saudi_calcs]
+        app: [card_scores, debt_book, countdown_days, subs_tracker, saudi_calcs, bill_split, jamiya, car_care, estimation_calc, vat_calc]
     defaults:
       run:
         working-directory: apps/${{ matrix.app }}
