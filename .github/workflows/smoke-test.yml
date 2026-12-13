@@ -36,24 +36,31 @@ jobs:
         run: |
           flutter pub get
           flutter build apk --release
-          unzip -l build/app/outputs/flutter-apk/app-release.apk | grep -E "classes|\.so" | head -20
+          A=build/app/outputs/flutter-apk/app-release.apk
+          { echo "== dex MainActivity"; unzip -p $A 'classes*.dex' | strings | grep -i "bilalapps.*MainActivity" | head -5 || true
+            echo "== manifest"; $ANDROID_HOME/build-tools/*/aapt2 dump xmltree $A --file AndroidManifest.xml 2>&1 | grep -nE "package|activity|name=|value" | head -60 || true
+          } > $GITHUB_WORKSPACE/static.txt 2>&1
+          cat $GITHUB_WORKSPACE/static.txt
       - name: تشغيل على المحاكي
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: 31
           arch: x86_64
-          target: google_apis
+          target: default
+          cores: 4
+          emulator-boot-timeout: 1200
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           disable-animations: true
           script: bash .github/smoke.sh
       - name: حفظ النتيجة في فرع smoke-logs
         if: always()
         run: |
-          mkdir -p /tmp/out && cp -f logcat.txt summary.txt screen.png /tmp/out/ 2>/dev/null || true
+          H=$(git config --get http.https://github.com/.extraheader)
+          mkdir -p /tmp/out && cd /tmp/out
+          cp -f $GITHUB_WORKSPACE/logcat.txt $GITHUB_WORKSPACE/summary.txt $GITHUB_WORKSPACE/screen.png $GITHUB_WORKSPACE/static.txt . 2>/dev/null || true
+          ls | grep -q . || echo "no output" > summary.txt
+          git init -q -b smoke-logs
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git checkout --orphan smoke-logs
-          git rm -rfq . >/dev/null 2>&1 || true
-          cp -f /tmp/out/* . 2>/dev/null || echo "no output" > summary.txt
-          git add -A
-          git commit -qm "smoke logs ${{ github.run_number }}"
-          git push -f origin smoke-logs
+          git add -A && git commit -qm "smoke logs ${{ github.run_number }}"
+          git -c http.extraheader="$H" push -f https://github.com/${{ github.repository }} smoke-logs
