@@ -1,0 +1,26 @@
+name: countdown_days
+description: العد التنازلي - كم باقي على رمضان والعيد والراتب، مع ويدجت للشاشة الرئيسية.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  app_core:
+    path: ../../packages/app_core
+  home_widget: ^0.10.0
+  hijri: ^3.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  shared_preferences: ^2.5.6
+
+flutter:
+  uses-material-design: true

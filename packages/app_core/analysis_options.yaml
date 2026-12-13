@@ -1,0 +1,9 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # نستعمل package:flutter/material.dart عمدًا ليعمل الكود على إصدارات Flutter
+    # الأقدم والأحدث معًا (Flutter 3.47+ يقترح حزمة material_ui الجديدة).
+    deprecated_member_use: ignore
+  exclude:
+    - build/**

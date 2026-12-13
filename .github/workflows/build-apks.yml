@@ -1,0 +1,50 @@
+# يبني ملف APK لكل تطبيق على خوادم GitHub، مجانًا للمستودعات الخاصة ضمن الحد الشهري.
+# يعمل تلقائيًا عند كل رفع، أو يدويًا من تبويب Actions > Build APKs > Run workflow.
+# الملفات الناتجة تظهر أسفل صفحة التشغيل في قسم Artifacts.
+name: Build APKs
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [card_scores, debt_book, countdown_days, subs_tracker, saudi_calcs]
+    defaults:
+      run:
+        working-directory: apps/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+
+      - name: تجهيز المكتبات
+        run: flutter pub get
+
+      - name: الاختبارات
+        run: flutter test
+
+      - name: بناء APK
+        # بدون ملف key.properties يوقَّع الملف بمفتاح تجريبي: يصلح للتثبيت والتجربة فقط، لا للنشر.
+        run: flutter build apk --release
+
+      - name: رفع الملف
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-apk
+          path: apps/${{ matrix.app }}/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 14
