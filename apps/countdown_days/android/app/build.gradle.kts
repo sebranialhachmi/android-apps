@@ -16,7 +16,8 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "com.bilalapps.countdown_days"
-    compileSdk = flutter.compileSdkVersion
+    // 37: مطلوب لمكتبة الإشعارات وandroidx.core الحديثة (لا يغيّر أقل نسخة أندرويد مدعومة)
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

@@ -46,6 +46,7 @@ android {""",
     )
     s = re.sub(r'applicationId = "[^"]+"', f'applicationId = "{app_id}"', s)
     s = s.replace("minSdk = flutter.minSdkVersion", "minSdk = 24")
+    s = s.replace("    compileSdk = flutter.compileSdkVersion", "    // 37: مطلوب لمكتبة الإشعارات وandroidx.core الحديثة\n    compileSdk = 37")
     s = s.replace(
         "targetCompatibility = JavaVersion.VERSION_17",
         "targetCompatibility = JavaVersion.VERSION_17\n        isCoreLibraryDesugaringEnabled = true",

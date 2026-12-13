@@ -16,7 +16,8 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "com.bilalapps.subs_tracker"
-    compileSdk = flutter.compileSdkVersion
+    // 37: مطلوب لمكتبة الإشعارات وandroidx.core الحديثة (لا يغيّر أقل نسخة أندرويد مدعومة)
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
