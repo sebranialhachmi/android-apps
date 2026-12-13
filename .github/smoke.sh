@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # يثبت التطبيق على المحاكي، يفتحه، وينتظر، ثم يحفظ سجل الأخطاء.
-APK=apps/vat_calc/build/app/outputs/flutter-apk/app-release.apk
+APK=test.apk
 PKG=com.bilalapps.vat
 {
   echo "== install"; adb install -r "$APK" 2>&1

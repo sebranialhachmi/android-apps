@@ -16,6 +16,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      - name: إفراغ مساحة
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/lib/node_modules /usr/share/swift || true
+          df -h /
       - uses: actions/checkout@v4
       - name: KVM
         run: |
@@ -41,6 +45,9 @@ jobs:
             echo "== manifest"; $ANDROID_HOME/build-tools/*/aapt2 dump xmltree $A --file AndroidManifest.xml 2>&1 | grep -nE "package|activity|name=|value" | head -60 || true
           } > $GITHUB_WORKSPACE/static.txt 2>&1
           cat $GITHUB_WORKSPACE/static.txt
+          cp $A $GITHUB_WORKSPACE/test.apk
+          rm -rf build/app/intermediates build/app/tmp ~/.gradle/caches/transforms-* || true
+          df -h /
       - name: تشغيل على المحاكي
         uses: reactivecircus/android-emulator-runner@v2
         with:
