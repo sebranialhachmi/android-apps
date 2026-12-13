@@ -67,6 +67,10 @@ android {""",
 
     buildTypes {
         release {
+            // بدون ضغط الكود: أداة R8 كانت تحذف قاعدة بيانات WorkManager
+            // التي تحتاجها مكتبة الإعلانات، فينغلق التطبيق فور فتحه.
+            isMinifyEnabled = false
+            isShrinkResources = false
             // إذا لم يوجد key.properties يُوقّع بمفتاح التطوير (للتجربة فقط، لا يقبله المتجر).
             signingConfig = if (keystorePropertiesFile.exists())
                 signingConfigs.getByName("release")

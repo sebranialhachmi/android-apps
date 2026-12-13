@@ -1,12 +1,14 @@
-# فحص تشغيل: يبني تطبيقًا ويشغّله على هاتف أندرويد افتراضي ويحفظ سجل الأخطاء.
+# فحص تشغيل: يثبّت ملفات APK من آخر إصدار في Releases على هاتف أندرويد افتراضي،
+# ويشغّل كل تطبيق، ويحفظ النتيجة وصور الشاشة في فرع smoke-logs.
+# يعمل تلقائيًا بعد كل بناء ناجح، أو يدويًا من Actions > Smoke test > Run workflow.
 name: Smoke test
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/smoke-test.yml'
-      - 'smoke.txt'
+  workflow_run:
+    workflows: ["Build APKs"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: write
@@ -15,6 +17,7 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     steps:
       - name: إفراغ مساحة
         run: |
@@ -26,28 +29,14 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: 3.50.3
-          cache: true
-      - name: بناء
-        working-directory: apps/vat_calc
+      - name: تنزيل ملفات APK من آخر إصدار
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          flutter pub get
-          flutter build apk --release
-          A=build/app/outputs/flutter-apk/app-release.apk
-          { echo "== dex MainActivity"; unzip -p $A 'classes*.dex' | strings | grep -i "bilalapps.*MainActivity" | head -5 || true
-            echo "== manifest"; $ANDROID_HOME/build-tools/*/aapt2 dump xmltree $A --file AndroidManifest.xml 2>&1 | grep -nE "package|activity|name=|value" | head -60 || true
-          } > $GITHUB_WORKSPACE/static.txt 2>&1
-          cat $GITHUB_WORKSPACE/static.txt
-          cp $A $GITHUB_WORKSPACE/test.apk
-          rm -rf build/app/intermediates build/app/tmp ~/.gradle/caches/transforms-* || true
-          df -h /
+          mkdir -p apks
+          gh release download --repo ${{ github.repository }} -p '*.apk' -D apks
+          gh release view --repo ${{ github.repository }} --json tagName -q .tagName > static.txt
+          ls -la apks
       - name: تشغيل على المحاكي
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -64,7 +53,8 @@ jobs:
         run: |
           H=$(git config --get http.https://github.com/.extraheader)
           mkdir -p /tmp/out && cd /tmp/out
-          cp -f $GITHUB_WORKSPACE/logcat.txt $GITHUB_WORKSPACE/summary.txt $GITHUB_WORKSPACE/screen.png $GITHUB_WORKSPACE/static.txt . 2>/dev/null || true
+          cp -f $GITHUB_WORKSPACE/logcat.txt $GITHUB_WORKSPACE/summary.txt $GITHUB_WORKSPACE/static.txt . 2>/dev/null || true
+          cp -r $GITHUB_WORKSPACE/shots . 2>/dev/null || true
           ls | grep -q . || echo "no output" > summary.txt
           git init -q -b smoke-logs
           git config user.name "github-actions"
