@@ -8,6 +8,9 @@ on:
       - '.github/workflows/smoke-test.yml'
       - 'smoke.txt'
 
+permissions:
+  contents: write
+
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -41,19 +44,16 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
-          script: |
-            adb install -r apps/vat_calc/build/app/outputs/flutter-apk/app-release.apk
-            adb logcat -c
-            adb shell monkey -p com.bilalapps.vat -c android.intent.category.LAUNCHER 1
-            sleep 25
-            adb shell pidof com.bilalapps.vat || echo "PROCESS NOT RUNNING"
-            adb logcat -d -v brief > logcat.txt || true
-            grep -nE "AndroidRuntime|FATAL|Exception|flutter|E/" logcat.txt | head -150 || true
-            adb exec-out screencap -p > screen.png || true
-      - uses: actions/upload-artifact@v4
+          script: bash .github/smoke.sh
+      - name: حفظ النتيجة في فرع smoke-logs
         if: always()
-        with:
-          name: smoke-logs
-          path: |
-            logcat.txt
-            screen.png
+        run: |
+          mkdir -p /tmp/out && cp -f logcat.txt summary.txt screen.png /tmp/out/ 2>/dev/null || true
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan smoke-logs
+          git rm -rfq . >/dev/null 2>&1 || true
+          cp -f /tmp/out/* . 2>/dev/null || echo "no output" > summary.txt
+          git add -A
+          git commit -qm "smoke logs ${{ github.run_number }}"
+          git push -f origin smoke-logs
