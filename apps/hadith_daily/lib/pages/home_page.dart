@@ -104,26 +104,20 @@ class _HomePageState extends State<HomePage> {
         const SizedBox(height: 14),
         Row(children: [
           Expanded(
-            child: FilledButton.tonalIcon(
-              onPressed: () => _toggleFav(_i),
-              icon: Icon(fav ? Icons.favorite_rounded : Icons.favorite_border_rounded),
-              label: Text(fav ? 'محفوظ' : 'حفظ'),
+            child: _Action(
+              icon: fav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+              label: fav ? 'محفوظ' : 'حفظ',
+              onTap: () => _toggleFav(_i),
             ),
           ),
           const SizedBox(width: 8),
-          Expanded(
-            child: FilledButton.tonalIcon(
-              onPressed: () => _copy(_i),
-              icon: const Icon(Icons.copy_rounded),
-              label: const Text('نسخ'),
-            ),
-          ),
+          Expanded(child: _Action(icon: Icons.copy_rounded, label: 'نسخ', onTap: () => _copy(_i))),
           const SizedBox(width: 8),
           Expanded(
-            child: FilledButton.icon(
-              onPressed: () => SharePlus.instance.share(ShareParams(text: shareText(_i))),
-              icon: const Icon(Icons.share_rounded),
-              label: const Text('مشاركة'),
+            child: _Action(
+              icon: Icons.share_rounded,
+              label: 'مشاركة',
+              onTap: () => SharePlus.instance.share(ShareParams(text: shareText(_i))),
             ),
           ),
         ]),
@@ -168,6 +162,34 @@ class _HomePageState extends State<HomePage> {
             ),
         ],
       ]),
+    );
+  }
+}
+
+class _Action extends StatelessWidget {
+  const _Action({required this.icon, required this.label, required this.onTap});
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Material(
+      color: scheme.primaryContainer,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Icon(icon, color: scheme.onPrimaryContainer),
+            const SizedBox(height: 4),
+            Text(label, maxLines: 1, style: TextStyle(color: scheme.onPrimaryContainer, fontWeight: FontWeight.w700)),
+          ]),
+        ),
+      ),
     );
   }
 }
