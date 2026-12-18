@@ -1,5 +1,6 @@
 # فحص تشغيل: يثبّت ملفات APK من آخر إصدار في Releases على هاتف أندرويد افتراضي،
-# ويشغّل كل تطبيق، ويحفظ النتيجة وصور الشاشة في فرع smoke-logs.
+# ويشغّل كل تطبيق ويتخطى صفحات الترحيب ويلمس الشاشة، على أندرويد 12 و14 و15،
+# ويحفظ النتيجة وصور الشاشة في فروع smoke-logs-31 و-34 و-35.
 # يعمل تلقائيًا بعد كل بناء ناجح، أو يدويًا من Actions > Smoke test > Run workflow.
 name: Smoke test
 
@@ -16,7 +17,11 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [31, 34, 35]
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     steps:
       - name: إفراغ مساحة
@@ -40,15 +45,15 @@ jobs:
       - name: تشغيل على المحاكي
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 31
+          api-level: ${{ matrix.api }}
           arch: x86_64
-          target: default
+          target: google_apis
           cores: 4
           emulator-boot-timeout: 1200
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           disable-animations: true
           script: bash .github/smoke.sh
-      - name: حفظ النتيجة في فرع smoke-logs
+      - name: حفظ النتيجة في فرع smoke-logs-${{ matrix.api }}
         if: always()
         run: |
           H=$(git config --get http.https://github.com/.extraheader)
@@ -56,8 +61,8 @@ jobs:
           cp -f $GITHUB_WORKSPACE/logcat.txt $GITHUB_WORKSPACE/summary.txt $GITHUB_WORKSPACE/static.txt . 2>/dev/null || true
           cp -r $GITHUB_WORKSPACE/shots . 2>/dev/null || true
           ls | grep -q . || echo "no output" > summary.txt
-          git init -q -b smoke-logs
+          git init -q -b smoke-logs-${{ matrix.api }}
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A && git commit -qm "smoke logs ${{ github.run_number }}"
-          git -c http.extraheader="$H" push -f https://github.com/${{ github.repository }} smoke-logs
+          git -c http.extraheader="$H" push -f https://github.com/${{ github.repository }} smoke-logs-${{ matrix.api }}
