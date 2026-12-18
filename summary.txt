@@ -1,0 +1,41 @@
+== card_scores (com.bilalapps.cardscores)
+Performing Streamed Install
+Success
+RESULT card_scores: RUNNING
+12-18 01:29:44.477  1487  1519 D StrictMode: Caused by: java.lang.Throwable: Explicit termination method 'close' not called
+== debt_book (com.bilalapps.debtbook)
+Performing Streamed Install
+Success
+RESULT debt_book: RUNNING
+== countdown_days (com.bilalapps.countdown)
+Performing Streamed Install
+Success
+RESULT countdown_days: RUNNING
+== subs_tracker (com.bilalapps.subscriptions)
+Performing Streamed Install
+Success
+RESULT subs_tracker: RUNNING
+== saudi_calcs (com.bilalapps.saudicalc)
+Performing Streamed Install
+Success
+RESULT saudi_calcs: RUNNING
+== bill_split (com.bilalapps.billsplit)
+Performing Streamed Install
+Success
+RESULT bill_split: RUNNING
+== jamiya (com.bilalapps.jamiya)
+Performing Streamed Install
+Success
+RESULT jamiya: RUNNING
+== car_care (com.bilalapps.carcare)
+Performing Streamed Install
+Success
+RESULT car_care: RUNNING
+== estimation_calc (com.bilalapps.estimation)
+Performing Streamed Install
+Success
+RESULT estimation_calc: RUNNING
+== vat_calc (com.bilalapps.vat)
+Performing Streamed Install
+Success
+RESULT vat_calc: RUNNING
