@@ -5,6 +5,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'ads/ads_service.dart';
 import 'app_config.dart';
+import 'brand.dart';
+import 'widgets.dart';
 
 /// صفحة "حول التطبيق والإعدادات" المشتركة.
 ///
@@ -23,77 +25,149 @@ class AboutSettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ads = AdsService.instance;
-    return Scaffold(
-      appBar: AppBar(title: const Text('الإعدادات')),
-      body: ListView(
-        children: [
-          ...extra,
-          if (extra.isNotEmpty) const Divider(),
-          ValueListenableBuilder<bool>(
-            valueListenable: ads.privacyOptionsRequired,
-            builder: (context, required, _) => required
-                ? ListTile(
-                    leading: const Icon(Icons.privacy_tip_outlined),
-                    title: const Text('خيارات الخصوصية والإعلانات'),
-                    onTap: ads.showPrivacyOptions,
-                  )
-                : const SizedBox.shrink(),
-          ),
-          ListTile(
-            leading: const Icon(Icons.policy_outlined),
-            title: const Text('سياسة الخصوصية'),
-            onTap: () => _open(config.privacyPolicyUrl),
-          ),
-          ListTile(
-            leading: const Icon(Icons.star_rate_outlined),
-            title: const Text('قيّم التطبيق'),
-            subtitle: const Text('تقييمك يساعدنا كثيرًا'),
-            onTap: () async {
-              final market = Uri.parse('market://details?id=${config.packageName}');
-              if (!await launchUrl(market, mode: LaunchMode.externalApplication)) {
-                await _open(config.playStoreUrl);
-              }
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.share_outlined),
-            title: const Text('شارك التطبيق مع أصدقائك'),
-            onTap: () => SharePlus.instance.share(
-              ShareParams(text: '${config.appName}\n${config.playStoreUrl}'),
-            ),
-          ),
-          if (config.contactEmail != null)
-            ListTile(
-              leading: const Icon(Icons.mail_outline),
-              title: const Text('تواصل معنا'),
-              subtitle: Text(config.contactEmail!),
-              onTap: () => _open('mailto:${config.contactEmail}'),
-            ),
-          FutureBuilder<PackageInfo>(
-            future: PackageInfo.fromPlatform(),
-            builder: (context, snap) => ListTile(
-              leading: const Icon(Icons.info_outline),
-              title: Text(config.appName),
-              subtitle: Text(snap.hasData ? 'الإصدار ${snap.data!.version}' : ''),
-            ),
-          ),
-          if (config.disclaimer != null)
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(
-                config.disclaimer!,
-                style: Theme.of(context).textTheme.bodySmall,
+    final theme = Theme.of(context);
+    return BrandBackground(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: GradientAppBarFrame(child: AppBar(title: const Text('الإعدادات'))),
+        body: FadeSlideIn(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
+            children: [
+              HeroCard(
+                child: Row(children: [
+                  Container(
+                    width: 60,
+                    height: 60,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    child: ShaderMask(
+                      shaderCallback: (r) => Brand.headerGradient.createShader(r),
+                      child: Icon(config.icon, size: 34, color: Colors.white),
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(config.appName,
+                          style: theme.textTheme.titleLarge?.copyWith(color: Colors.white)),
+                      const SizedBox(height: 4),
+                      FutureBuilder<PackageInfo>(
+                        future: PackageInfo.fromPlatform(),
+                        builder: (context, snap) => Text(
+                          snap.hasData ? 'الإصدار ${snap.data!.version}' : ' ',
+                          style: TextStyle(color: Colors.white.withValues(alpha: .8)),
+                        ),
+                      ),
+                    ]),
+                  ),
+                ]),
               ),
-            ),
-          const Padding(
-            padding: EdgeInsets.fromLTRB(16, 0, 16, 24),
-            child: Text(
-              'بياناتك محفوظة على جهازك فقط، ولا نطلب منك أي حساب.',
-              textAlign: TextAlign.center,
-            ),
+              if (extra.isNotEmpty) ...[
+                const SizedBox(height: 20),
+                _Group(children: extra),
+              ],
+              const SizedBox(height: 20),
+              _Group(children: [
+                ValueListenableBuilder<bool>(
+                  valueListenable: ads.privacyOptionsRequired,
+                  builder: (context, required, _) => required
+                      ? ListTile(
+                          leading: const IconBadge(Icons.privacy_tip_outlined, size: 38),
+                          title: const Text('خيارات الخصوصية والإعلانات'),
+                          onTap: ads.showPrivacyOptions,
+                        )
+                      : const SizedBox.shrink(),
+                ),
+                ListTile(
+                  leading: const IconBadge(Icons.policy_outlined, size: 38),
+                  title: const Text('سياسة الخصوصية'),
+                  trailing: const Icon(Icons.chevron_left_rounded),
+                  onTap: () => _open(config.privacyPolicyUrl),
+                ),
+                ListTile(
+                  leading: const IconBadge(Icons.star_rounded, size: 38, color: Brand.gold),
+                  title: const Text('قيّم التطبيق'),
+                  subtitle: const Text('تقييمك يساعدنا كثيرًا'),
+                  trailing: const Icon(Icons.chevron_left_rounded),
+                  onTap: () async {
+                    final market = Uri.parse('market://details?id=${config.packageName}');
+                    if (!await launchUrl(market, mode: LaunchMode.externalApplication)) {
+                      await _open(config.playStoreUrl);
+                    }
+                  },
+                ),
+                ListTile(
+                  leading: const IconBadge(Icons.share_rounded, size: 38),
+                  title: const Text('شارك التطبيق مع أصدقائك'),
+                  trailing: const Icon(Icons.chevron_left_rounded),
+                  onTap: () => SharePlus.instance.share(
+                    ShareParams(text: '${config.appName}\n${config.playStoreUrl}'),
+                  ),
+                ),
+                if (config.contactEmail != null)
+                  ListTile(
+                    leading: const IconBadge(Icons.mail_outline_rounded, size: 38),
+                    title: const Text('تواصل معنا'),
+                    subtitle: Text(config.contactEmail!),
+                    onTap: () => _open('mailto:${config.contactEmail}'),
+                  ),
+              ]),
+              if (config.disclaimer != null) ...[
+                const SizedBox(height: 20),
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Brand.mintSoft,
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    const Icon(Icons.info_outline_rounded, color: Brand.green, size: 20),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(config.disclaimer!,
+                          style: theme.textTheme.bodySmall?.copyWith(height: 1.6)),
+                    ),
+                  ]),
+                ),
+              ],
+              const SizedBox(height: 24),
+              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                const Icon(Icons.lock_outline_rounded, size: 16, color: Brand.inkSoft),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    'بياناتك محفوظة على جهازك فقط، ولا نطلب منك أي حساب.',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodySmall?.copyWith(color: Brand.inkSoft),
+                  ),
+                ),
+              ]),
+            ],
           ),
-        ],
+        ),
       ),
+    );
+  }
+}
+
+class _Group extends StatelessWidget {
+  const _Group({required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: Brand.line),
+        boxShadow: Brand.softShadow(),
+      ),
+      child: Column(children: children),
     );
   }
 }

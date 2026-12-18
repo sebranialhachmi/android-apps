@@ -5,8 +5,27 @@ const appConfig = AppConfig(
   appName: 'الجمعية',
   packageName: 'com.bilalapps.jamiya',
   privacyPolicyUrl: 'https://example.com/privacy-jamiya.html',
-  seedColor: Color(0xFF4527A0),
+  seedColor: Brand.green,
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
   disclaimer: 'التطبيق للمتابعة فقط ولا يحوّل أموالًا ولا يحتفظ بها. البيانات محفوظة على جهازك.',
+  icon: Icons.groups_rounded,
+  tagline: 'نظّم جمعيتك بدون نسيان',
+  onboarding: [
+    OnboardingItem(
+      icon: Icons.groups_rounded,
+      title: 'أعضاء وأدوار واضحة',
+      body: 'أضف الأعضاء ورتّب أدوار الاستلام لكل شهر.',
+    ),
+    OnboardingItem(
+      icon: Icons.fact_check_rounded,
+      title: 'تابع الدفعات',
+      body: 'علّم من دفع ومن تأخر في كل دورة.',
+    ),
+    OnboardingItem(
+      icon: Icons.notifications_active_rounded,
+      title: 'تذكير يوم الاستلام',
+      body: 'ننبهك قبل موعد الجمعية كل شهر.',
+    ),
+  ],
 );

@@ -5,11 +5,30 @@ const appConfig = AppConfig(
   appName: 'كم باقي',
   packageName: 'com.bilalapps.countdown',
   privacyPolicyUrl: 'https://example.com/privacy-countdown.html',
-  seedColor: Color(0xFF6A1B9A),
+  seedColor: Brand.green,
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
   disclaimer:
       'التواريخ الهجرية محسوبة بتقويم أم القرى، وقد تختلف يومًا عن الإعلان الرسمي برؤية الهلال.',
+  icon: Icons.hourglass_bottom_rounded,
+  tagline: 'عدّ تنازلي لأيامك المهمة',
+  onboarding: [
+    OnboardingItem(
+      icon: Icons.event_available_rounded,
+      title: 'كل مناسبة لها عدّاد',
+      body: 'رمضان، العيد، الراتب، الإجازة أو أي موعد يهمك.',
+    ),
+    OnboardingItem(
+      icon: Icons.dark_mode_rounded,
+      title: 'هجري وميلادي',
+      body: 'أضف موعدك بالتاريخ الهجري أو الميلادي كما تحب.',
+    ),
+    OnboardingItem(
+      icon: Icons.notifications_active_rounded,
+      title: 'ما يفوتك شيء',
+      body: 'تذكير قبل الموعد، وعداد على الشاشة الرئيسية.',
+    ),
+  ],
 );
 
 const eventIcons = <IconData>[

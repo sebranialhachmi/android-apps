@@ -5,9 +5,28 @@ const appConfig = AppConfig(
   appName: 'دفتر الديون',
   packageName: 'com.bilalapps.debtbook',
   privacyPolicyUrl: 'https://example.com/privacy-debt-book.html',
-  seedColor: Color(0xFF0D47A1),
+  seedColor: Brand.green,
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
+  icon: Icons.account_balance_wallet_rounded,
+  tagline: 'لك وعليك، مرتبة وواضحة',
+  onboarding: [
+    OnboardingItem(
+      icon: Icons.account_balance_wallet_rounded,
+      title: 'دفترك في جيبك',
+      body: 'سجّل ما لك عند الناس وما عليك لهم، لكل شخص صفحته.',
+    ),
+    OnboardingItem(
+      icon: Icons.sync_alt_rounded,
+      title: 'الحساب يتحدث وحده',
+      body: 'كل دفعة أو سداد يغيّر الرصيد مباشرة، بدون حسابات يدوية.',
+    ),
+    OnboardingItem(
+      icon: Icons.share_rounded,
+      title: 'ذكّر بلطف',
+      body: 'شارك كشف الحساب برسالة واضحة مع صاحبك.',
+    ),
+  ],
 );
 
 /// العملات المتاحة. الافتراضية الريال السعودي.

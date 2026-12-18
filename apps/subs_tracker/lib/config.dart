@@ -5,9 +5,28 @@ const appConfig = AppConfig(
   appName: 'اشتراكاتي',
   packageName: 'com.bilalapps.subscriptions',
   privacyPolicyUrl: 'https://example.com/privacy-subscriptions.html',
-  seedColor: Color(0xFFC62828),
+  seedColor: Brand.green,
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
+  icon: Icons.subscriptions_rounded,
+  tagline: 'اعرف وين تروح فلوسك كل شهر',
+  onboarding: [
+    OnboardingItem(
+      icon: Icons.subscriptions_rounded,
+      title: 'كل اشتراكاتك في قائمة',
+      body: 'نتفلكس، شاهد، الجوال، النادي... وكم تدفع عليها شهريًا.',
+    ),
+    OnboardingItem(
+      icon: Icons.notifications_active_rounded,
+      title: 'تذكير قبل التجديد',
+      body: 'ننبهك قبل الخصم بأيام، فتلغي اللي ما تحتاجه.',
+    ),
+    OnboardingItem(
+      icon: Icons.savings_rounded,
+      title: 'وفّر بسهولة',
+      body: 'شوف إجمالي الشهر والسنة، واعرف وين توفّر.',
+    ),
+  ],
 );
 
 const currencies = <String, String>{

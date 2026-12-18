@@ -5,8 +5,27 @@ const appConfig = AppConfig(
   appName: 'صيانة السيارة',
   packageName: 'com.bilalapps.carcare',
   privacyPolicyUrl: 'https://example.com/privacy-carcare.html',
-  seedColor: Color(0xFF1565C0),
+  seedColor: Brand.green,
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
   disclaimer: 'المواعيد الافتراضية تقريبية. ارجع لدليل سيارتك وللمواعيد الرسمية للفحص والاستمارة والتأمين.',
+  icon: Icons.car_repair_rounded,
+  tagline: 'صيانة سيارتك في موعدها',
+  onboarding: [
+    OnboardingItem(
+      icon: Icons.directions_car_rounded,
+      title: 'سياراتك في مكان واحد',
+      body: 'أضف سيارتك وعدّاد الكيلومترات.',
+    ),
+    OnboardingItem(
+      icon: Icons.oil_barrel_rounded,
+      title: 'مواعيد الصيانة',
+      body: 'زيت، فحص دوري، تأمين، استمارة، إطارات وغيرها.',
+    ),
+    OnboardingItem(
+      icon: Icons.notifications_active_rounded,
+      title: 'تذكير قبل الموعد',
+      body: 'ننبهك قبل كل صيانة، وتحتفظ بسجل كامل.',
+    ),
+  ],
 );

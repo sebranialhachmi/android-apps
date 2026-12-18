@@ -16,7 +16,19 @@ class AppConfig {
     this.interstitialMinGap = const Duration(minutes: 3),
     this.disclaimer,
     this.contactEmail,
+    this.icon = Icons.apps_rounded,
+    this.tagline,
+    this.onboarding = const [],
   });
+
+  /// أيقونة التطبيق داخل الواجهة (شاشة البداية والترحيب والإعدادات).
+  final IconData icon;
+
+  /// جملة قصيرة تحت اسم التطبيق في شاشة البداية.
+  final String? tagline;
+
+  /// صفحات الترحيب التي تظهر عند أول فتح للتطبيق فقط.
+  final List<OnboardingItem> onboarding;
 
   /// اسم التطبيق كما يظهر داخل التطبيق.
   final String appName;
@@ -47,4 +59,13 @@ class AppConfig {
 
   String get playStoreUrl =>
       'https://play.google.com/store/apps/details?id=$packageName';
+}
+
+/// صفحة واحدة من صفحات الترحيب.
+class OnboardingItem {
+  const OnboardingItem({required this.icon, required this.title, required this.body});
+
+  final IconData icon;
+  final String title;
+  final String body;
 }

@@ -3,8 +3,10 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'ads/ads_service.dart';
 import 'app_config.dart';
+import 'brand.dart';
+import 'intro.dart';
 
-/// غلاف التطبيق: عربي من اليمين لليسار، وثيم فاتح وداكن، وتشغيل الإعلانات.
+/// غلاف التطبيق: عربي من اليمين لليسار، وتصميم أخضر وأبيض، وشاشة بداية وترحيب، وتشغيل الإعلانات.
 class CoreApp extends StatefulWidget {
   const CoreApp({
     super.key,
@@ -31,25 +33,6 @@ class _CoreAppState extends State<CoreApp> {
     });
   }
 
-  ThemeData _theme(Brightness brightness) {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: widget.config.seedColor,
-      brightness: brightness,
-    );
-    return ThemeData(
-      colorScheme: scheme,
-      useMaterial3: true,
-      appBarTheme: AppBarTheme(
-        centerTitle: true,
-        backgroundColor: scheme.surface,
-      ),
-      inputDecorationTheme: const InputDecorationTheme(
-        border: OutlineInputBorder(),
-      ),
-      cardTheme: const CardThemeData(margin: EdgeInsets.zero),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -59,9 +42,10 @@ class _CoreAppState extends State<CoreApp> {
       locale: const Locale('ar'),
       supportedLocales: const [Locale('ar'), Locale('en')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      theme: _theme(Brightness.light),
-      darkTheme: _theme(Brightness.dark),
-      home: widget.home,
+      // التصميم أخضر وأبيض دائمًا، حتى لو كان الهاتف على الوضع الداكن.
+      theme: buildBrandTheme(),
+      themeMode: ThemeMode.light,
+      home: AppEntry(config: widget.config, home: widget.home),
     );
   }
 }
