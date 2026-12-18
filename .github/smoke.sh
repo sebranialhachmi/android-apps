@@ -24,10 +24,17 @@ PY
 }
 for apk in apks/*.apk; do
   app=$(basename "$apk" .apk)
-  pkg=$(aapt dump badging "$apk" 2>/dev/null | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
-  [ -z "$pkg" ] && pkg=$($ANDROID_HOME/build-tools/*/aapt dump badging "$apk" 2>/dev/null | sed -n "s/^package: name='\([^']*\)'.*/\1/p" | head -1)
+  BT=$(ls -d "$ANDROID_HOME"/build-tools/* 2>/dev/null | sort -V | tail -1)
+  pkg=$("$BT/aapt2" dump packagename "$apk" 2>/dev/null | head -1)
+  [ -z "$pkg" ] && pkg=$("$BT/aapt" dump badging "$apk" 2>/dev/null | sed -n "s/^package: name='\([^']*\)'.*/\1/p" | head -1)
+  before=$(adb shell pm list packages com.bilalapps | sort)
+  adb install -r "$apk" > install.txt 2>&1
+  if [ -z "$pkg" ]; then
+    pkg=$(comm -13 <(echo "$before") <(adb shell pm list packages com.bilalapps | sort) | sed 's/^package://' | tr -d '\r' | head -1)
+  fi
   echo "== $app ($pkg)" | tee -a summary.txt
-  adb install -r "$apk" >> summary.txt 2>&1
+  cat install.txt >> summary.txt
+  if [ -z "$pkg" ]; then echo "RESULT $app: SKIPPED (package name not found)" | tee -a summary.txt; continue; fi
   adb logcat -c
   adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1
   sleep 10
