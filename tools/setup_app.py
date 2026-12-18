@@ -108,7 +108,11 @@ def patch_manifest(app: pathlib.Path, label: str, reminders: bool) -> None:
             '<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n' + perms,
             1,
         )
-        extra = f"""        <!-- AdMob App ID: هذا هو المعرّف التجريبي من Google.
+        extra = f"""        <!-- محرك الرسم القديم (Skia): أثبت على هواتف شاومي وغيرها من محرك Impeller الجديد. -->
+        <meta-data
+            android:name="io.flutter.embedding.android.EnableImpeller"
+            android:value="false" />
+        <!-- AdMob App ID: هذا هو المعرّف التجريبي من Google.
              استبدله بمعرّف تطبيقك من AdMob (يبدأ بـ ca-app-pub- وفيه علامة ~) قبل النشر. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"

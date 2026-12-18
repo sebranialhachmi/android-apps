@@ -3,7 +3,9 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'ads/banner_ad_slot.dart';
+import 'app_config.dart';
 import 'brand.dart';
+import 'settings_page.dart';
 
 /// صفحة عادية بترويسة خضراء متدرجة، وخلفية فاتحة بزخارف هادئة،
 /// وبانر إعلاني ثابت في الأسفل (لا يغطي المحتوى).
@@ -431,4 +433,76 @@ void showSnack(BuildContext context, String text) {
         Expanded(child: Text(text)),
       ]),
     ));
+}
+
+/// زر الإعدادات في الترويسة، يفتح صفحة "حول التطبيق".
+class SettingsButton extends StatelessWidget {
+  const SettingsButton({super.key, required this.config});
+  final AppConfig config;
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+        tooltip: 'الإعدادات',
+        icon: const Icon(Icons.settings_outlined),
+        onPressed: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => AboutSettingsPage(config: config)),
+        ),
+      );
+}
+
+/// سطر بعنوان وقيمة، للملخصات والفواتير.
+class InfoRow extends StatelessWidget {
+  const InfoRow(this.label, this.value, {super.key, this.bold = false, this.color});
+  final String label;
+  final String value;
+  final bool bold;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final style = (bold ? t.titleMedium : t.bodyLarge)?.copyWith(color: color);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Expanded(child: Text(label, style: style?.copyWith(fontWeight: bold ? FontWeight.w800 : FontWeight.w500))),
+        const SizedBox(width: 12),
+        Flexible(
+          flex: 2,
+          child: Text(value, textAlign: TextAlign.end, style: style?.copyWith(fontWeight: FontWeight.w800)),
+        ),
+      ]),
+    );
+  }
+}
+
+/// بطاقة صغيرة برقم وعنوان وأيقونة، تصلح لصف من الإحصاءات.
+class StatTile extends StatelessWidget {
+  const StatTile({super.key, required this.icon, required this.label, required this.value});
+  final IconData icon;
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          IconBadge(icon, size: 38),
+          const SizedBox(height: 10),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(value, style: t.titleLarge?.copyWith(fontWeight: FontWeight.w800, color: Brand.ink)),
+          ),
+          const SizedBox(height: 2),
+          Text(label, style: t.bodySmall?.copyWith(color: Brand.inkSoft)),
+        ]),
+      ),
+    );
+  }
 }

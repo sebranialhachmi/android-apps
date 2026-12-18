@@ -43,10 +43,7 @@ class AboutSettingsPage extends StatelessWidget {
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(18),
                     ),
-                    child: ShaderMask(
-                      shaderCallback: (r) => Brand.headerGradient.createShader(r),
-                      child: Icon(config.icon, size: 34, color: Colors.white),
-                    ),
+                    child: Icon(config.icon, size: 34, color: Brand.green),
                   ),
                   const SizedBox(width: 16),
                   Expanded(

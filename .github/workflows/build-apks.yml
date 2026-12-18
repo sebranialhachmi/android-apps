@@ -15,7 +15,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [card_scores, debt_book, countdown_days, subs_tracker, saudi_calcs, bill_split, jamiya, car_care, estimation_calc, vat_calc]
+        app: [card_scores, debt_book, countdown_days, subs_tracker, saudi_calcs, bill_split, jamiya, car_care, estimation_calc, vat_calc,
+              elec_bill, lucky_wheel, team_split, loan_calc, savings_goals, fuel_trip, hadith_daily, tasbih, hijri_age, shopping_list]
     defaults:
       run:
         working-directory: apps/${{ matrix.app }}
@@ -88,7 +89,18 @@ jobs:
           - car_care.apk: صيانة السيارة
           - estimation_calc.apk: حاسبة الإستيميشن
           - vat_calc.apk: حاسبة الضريبة 15%
+          - elec_bill.apk: فاتورة الكهرباء
+          - lucky_wheel.apk: عجلة القرعة
+          - team_split.apk: مقسّم الفرق
+          - loan_calc.apk: حاسبة التمويل
+          - savings_goals.apk: الحصّالة
+          - fuel_trip.apk: تكلفة الوقود
+          - hadith_daily.apk: حديث اليوم
+          - tasbih.apk: المسبحة
+          - hijri_age.apk: التاريخ الهجري
+          - shopping_list.apk: قائمة المشتريات
 
+          إذا كان عندك نسخة قديمة من التطبيق، احذفها أولًا ثم ثبّت الجديدة.
           نسخ تجريبية موقّعة بمفتاح تجريبي، للتجربة فقط وليست للنشر في المتجر.
           NOTES
           gh release create "apks-${{ github.run_number }}" out/*.apk \

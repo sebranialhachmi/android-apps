@@ -143,10 +143,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                             ),
                           ],
                         ),
-                        child: ShaderMask(
-                          shaderCallback: (r) => Brand.headerGradient.createShader(r),
-                          child: Icon(widget.config.icon, size: 60, color: Colors.white),
-                        ),
+                        child: Icon(widget.config.icon, size: 60, color: Brand.green),
                       ),
                     ),
                   ]),
@@ -420,10 +417,7 @@ class _Art extends StatelessWidget {
               ),
             ],
           ),
-          child: ShaderMask(
-            shaderCallback: (r) => Brand.headerGradient.createShader(r),
-            child: Icon(icon, size: 62, color: Colors.white),
-          ),
+          child: Icon(icon, size: 62, color: Brand.green),
         ),
         const PositionedDirectional(top: 26, end: 30, child: _Dot(14, Brand.gold)),
         const PositionedDirectional(bottom: 34, start: 22, child: _Dot(18, Colors.white)),

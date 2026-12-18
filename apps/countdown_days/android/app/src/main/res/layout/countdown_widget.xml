@@ -21,7 +21,7 @@
         android:id="@+id/widget_unit"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="#E1BEE7"
+        android:textColor="#DDF4E8"
         android:textSize="13sp" />
 
     <TextView
