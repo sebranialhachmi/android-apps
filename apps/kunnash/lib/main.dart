@@ -9,5 +9,10 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final store = await LocalStore.open();
   final data = AppData(store); // يضبط اللغة والعملة قبل أول إطار
-  runApp(CoreApp(config: appConfig, home: RootPage(data: data)));
+  runApp(
+    CoreApp(
+      config: appConfig,
+      home: RootPage(data: data),
+    ),
+  );
 }

@@ -41,7 +41,7 @@ class AboutSettingsPage extends StatelessWidget {
                       width: 60,
                       height: 60,
                       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
-                      child: Icon(config.icon, size: 34, color: Brand.green),
+                      child: config.mark(34, color: Brand.green),
                     ),
                     const SizedBox(width: 16),
                     Expanded(

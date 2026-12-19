@@ -10,6 +10,7 @@ const appConfig = AppConfig(
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
   icon: Icons.account_balance_wallet_rounded,
+  logoAsset: 'assets/logo.png',
   tagline: 'مصروفك وديونك واشتراكاتك في مكان واحد',
   taglineEn: 'Your spending, debts and subscriptions in one place',
   disclaimer: 'كنّاش دفتر لتنظيم مالك على جهازك فقط، ولا يتصل بأي بنك ولا ينقل أي أموال.',

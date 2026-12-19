@@ -69,93 +69,128 @@ class _TxnSheetState extends State<_TxnSheet> {
     return Padding(
       padding: EdgeInsets.fromLTRB(20, 0, 20, MediaQuery.viewInsetsOf(context).bottom + 20),
       child: SingleChildScrollView(
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          SegmentedButton<TxnType>(
-            segments: [
-              ButtonSegment(value: TxnType.expense, icon: const Icon(Icons.remove_circle_outline_rounded), label: Text(tr('مصروف', 'Expense'))),
-              ButtonSegment(value: TxnType.income, icon: const Icon(Icons.add_circle_outline_rounded), label: Text(tr('دخل', 'Income'))),
-            ],
-            selected: {_type},
-            onSelectionChanged: (s) => setState(() {
-              _type = s.first;
-              _cat = null;
-            }),
-          ),
-          const SizedBox(height: 14),
-          AmountField(controller: _amount, autofocus: widget.edit == null, color: color),
-          const SizedBox(height: 14),
-          Text(tr('الفئة', 'Category'), style: t.titleSmall),
-          const SizedBox(height: 8),
-          Wrap(spacing: 8, runSpacing: 8, children: [
-            for (final c in cats)
-              ChoiceChip(
-                avatar: Icon(c.iconData, size: 18, color: _cat == c.id ? Colors.white : c.colorValue),
-                label: Text(c.name),
-                selected: _cat == c.id,
-                selectedColor: c.colorValue,
-                labelStyle: TextStyle(color: _cat == c.id ? Colors.white : Brand.ink, fontWeight: FontWeight.w600),
-                showCheckmark: false,
-                onSelected: (_) => setState(() => _cat = c.id),
-              ),
-          ]),
-          const SizedBox(height: 14),
-          TextField(
-            controller: _note,
-            decoration: InputDecoration(labelText: tr('ملاحظة (مثال: هاتف جديد)', 'Note (e.g. new phone)'), prefixIcon: const Icon(Icons.notes_rounded)),
-          ),
-          const SizedBox(height: 10),
-          Row(children: [
-            Expanded(
-              child: OutlinedButton.icon(
-                icon: const Icon(Icons.calendar_today_rounded, size: 18),
-                label: Text(dayLabel(_date, DateTime.now())),
-                onPressed: () async {
-                  final p = await showDatePicker(
-                      context: context, initialDate: _date, firstDate: DateTime(2015), lastDate: DateTime.now().add(const Duration(days: 365)));
-                  if (p != null) setState(() => _date = DateTime(p.year, p.month, p.day, _date.hour, _date.minute));
-                },
-              ),
-            ),
-            if (_type == TxnType.expense && d.pots.isNotEmpty) ...[
-              const SizedBox(width: 10),
-              Expanded(
-                child: DropdownButtonFormField<String?>(
-                  initialValue: _pot,
-                  isExpanded: true,
-                  decoration: InputDecoration(labelText: tr('ادفع من', 'Pay from'), contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12)),
-                  items: [
-                    DropdownMenuItem(value: null, child: Text(tr('رصيدي', 'My balance'))),
-                    for (final p in d.pots) DropdownMenuItem(value: p.id, child: Text(p.name, overflow: TextOverflow.ellipsis)),
-                  ],
-                  onChanged: (v) => setState(() => _pot = v),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SegmentedButton<TxnType>(
+              segments: [
+                ButtonSegment(
+                  value: TxnType.expense,
+                  icon: const Icon(Icons.remove_circle_outline_rounded),
+                  label: Text(tr('مصروف', 'Expense')),
                 ),
-              ),
-            ],
-          ]),
-          const SizedBox(height: 18),
-          Row(children: [
-            if (widget.edit != null) ...[
-              IconButton.outlined(
-                tooltip: tr('حذف', 'Delete'),
-                icon: const Icon(Icons.delete_outline_rounded),
-                onPressed: () async {
-                  final ok = await confirmDialog(context, title: tr('حذف هذه الحركة؟', 'Delete this entry?'), destructive: true, confirmText: tr('حذف', 'Delete'));
-                  if (!ok) return;
-                  await d.removeTxn(widget.edit!);
-                  if (context.mounted) Navigator.pop(context);
-                },
-              ),
-              const SizedBox(width: 10),
-            ],
-            Expanded(
-              child: FilledButton(
-                style: FilledButton.styleFrom(backgroundColor: color),
-                onPressed: _save,
-                child: Text(tr('حفظ', 'Save')),
+                ButtonSegment(value: TxnType.income, icon: const Icon(Icons.add_circle_outline_rounded), label: Text(tr('دخل', 'Income'))),
+              ],
+              selected: {_type},
+              onSelectionChanged: (s) => setState(() {
+                _type = s.first;
+                _cat = null;
+              }),
+            ),
+            const SizedBox(height: 14),
+            AmountField(controller: _amount, autofocus: widget.edit == null, color: color),
+            const SizedBox(height: 14),
+            Text(tr('الفئة', 'Category'), style: t.titleSmall),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final c in cats)
+                  ChoiceChip(
+                    avatar: Icon(c.iconData, size: 18, color: _cat == c.id ? Colors.white : c.colorValue),
+                    label: Text(c.name),
+                    selected: _cat == c.id,
+                    selectedColor: c.colorValue,
+                    labelStyle: TextStyle(color: _cat == c.id ? Colors.white : Brand.ink, fontWeight: FontWeight.w600),
+                    showCheckmark: false,
+                    onSelected: (_) => setState(() => _cat = c.id),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            TextField(
+              controller: _note,
+              decoration: InputDecoration(
+                labelText: tr('ملاحظة (مثال: هاتف جديد)', 'Note (e.g. new phone)'),
+                prefixIcon: const Icon(Icons.notes_rounded),
               ),
             ),
-          ]),
-        ]),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    icon: const Icon(Icons.calendar_today_rounded, size: 18),
+                    label: Text(dayLabel(_date, DateTime.now())),
+                    onPressed: () async {
+                      final p = await showDatePicker(
+                        context: context,
+                        initialDate: _date,
+                        firstDate: DateTime(2015),
+                        lastDate: DateTime.now().add(const Duration(days: 365)),
+                      );
+                      if (p != null) setState(() => _date = DateTime(p.year, p.month, p.day, _date.hour, _date.minute));
+                    },
+                  ),
+                ),
+                if (_type == TxnType.expense && d.pots.isNotEmpty) ...[
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: DropdownButtonFormField<String?>(
+                      initialValue: _pot,
+                      isExpanded: true,
+                      decoration: InputDecoration(
+                        labelText: tr('ادفع من', 'Pay from'),
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                      ),
+                      items: [
+                        DropdownMenuItem(value: null, child: Text(tr('رصيدي', 'My balance'))),
+                        for (final p in d.pots)
+                          DropdownMenuItem(
+                            value: p.id,
+                            child: Text(p.name, overflow: TextOverflow.ellipsis),
+                          ),
+                      ],
+                      onChanged: (v) => setState(() => _pot = v),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+            const SizedBox(height: 18),
+            Row(
+              children: [
+                if (widget.edit != null) ...[
+                  IconButton.outlined(
+                    tooltip: tr('حذف', 'Delete'),
+                    icon: const Icon(Icons.delete_outline_rounded),
+                    onPressed: () async {
+                      final ok = await confirmDialog(
+                        context,
+                        title: tr('حذف هذا التسجيل؟', 'Delete this entry?'),
+                        destructive: true,
+                        confirmText: tr('حذف', 'Delete'),
+                      );
+                      if (!ok) return;
+                      await d.removeTxn(widget.edit!);
+                      if (context.mounted) Navigator.pop(context);
+                    },
+                  ),
+                  const SizedBox(width: 10),
+                ],
+                Expanded(
+                  child: FilledButton(
+                    style: FilledButton.styleFrom(backgroundColor: color),
+                    onPressed: _save,
+                    child: Text(tr('حفظ', 'Save')),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

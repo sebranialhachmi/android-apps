@@ -23,7 +23,16 @@ class AppConfig {
     this.appNameEn,
     this.taglineEn,
     this.disclaimerEn,
+    this.logoAsset,
   });
+
+  /// صورة شعار من ملفات التطبيق (مثل assets/logo.png) تظهر بدل الأيقونة في شاشة البداية والإعدادات.
+  final String? logoAsset;
+
+  /// الشعار إن وُجد، وإلا الأيقونة بلون التطبيق.
+  Widget mark(double size, {Color? color}) => logoAsset != null
+      ? Image.asset(logoAsset!, width: size * 1.6, height: size * 1.6)
+      : Icon(icon, size: size, color: color);
 
   /// الاسم والجملة والتنبيه بالإنجليزية، للتطبيقات التي تدعم تغيير اللغة.
   final String? appNameEn;

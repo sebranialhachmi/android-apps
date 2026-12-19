@@ -13,8 +13,8 @@ enum DebtKind {
 
 class Person {
   Person({String? id, required this.name, this.phone = '', DateTime? createdAt})
-      : id = id ?? newId(),
-        createdAt = createdAt ?? DateTime.now();
+    : id = id ?? newId(),
+      createdAt = createdAt ?? DateTime.now();
 
   final String id;
   String name;
@@ -23,17 +23,25 @@ class Person {
 
   Map<String, dynamic> toJson() => {'id': id, 'name': name, 'phone': phone, 'created': createdAt.toIso8601String()};
   factory Person.fromJson(Map<String, dynamic> j) => Person(
-        id: j['id'].toString(),
-        name: j['name']?.toString() ?? '',
-        phone: j['phone']?.toString() ?? '',
-        createdAt: DateTime.tryParse(j['created']?.toString() ?? ''),
-      );
+    id: j['id'].toString(),
+    name: j['name']?.toString() ?? '',
+    phone: j['phone']?.toString() ?? '',
+    createdAt: DateTime.tryParse(j['created']?.toString() ?? ''),
+  );
 }
 
 class DebtEntry {
-  DebtEntry({String? id, required this.personId, required this.kind, required this.amount, this.note = '', DateTime? date, this.dueDate, this.wallet = true})
-      : id = id ?? newId(),
-        date = date ?? DateTime.now();
+  DebtEntry({
+    String? id,
+    required this.personId,
+    required this.kind,
+    required this.amount,
+    this.note = '',
+    DateTime? date,
+    this.dueDate,
+    this.wallet = true,
+  }) : id = id ?? newId(),
+       date = date ?? DateTime.now();
 
   final String id;
   final String personId;
@@ -50,43 +58,39 @@ class DebtEntry {
   double get signed => kind == DebtKind.gave ? amount : -amount;
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'person': personId,
-        'kind': kind.name,
-        'amount': amount,
-        'note': note,
-        'date': date.toIso8601String(),
-        'due': dueDate?.toIso8601String(),
-        'w': wallet,
-      };
+    'id': id,
+    'person': personId,
+    'kind': kind.name,
+    'amount': amount,
+    'note': note,
+    'date': date.toIso8601String(),
+    'due': dueDate?.toIso8601String(),
+    'w': wallet,
+  };
   factory DebtEntry.fromJson(Map<String, dynamic> j) => DebtEntry(
-        id: j['id'].toString(),
-        personId: j['person'].toString(),
-        kind: DebtKind.values.asNameMap()[j['kind']] ?? DebtKind.gave,
-        amount: (j['amount'] as num).toDouble(),
-        note: j['note']?.toString() ?? '',
-        date: DateTime.tryParse(j['date']?.toString() ?? ''),
-        dueDate: DateTime.tryParse(j['due']?.toString() ?? ''),
-        wallet: j['w'] != false,
-      );
+    id: j['id'].toString(),
+    personId: j['person'].toString(),
+    kind: DebtKind.values.asNameMap()[j['kind']] ?? DebtKind.gave,
+    amount: (j['amount'] as num).toDouble(),
+    note: j['note']?.toString() ?? '',
+    date: DateTime.tryParse(j['date']?.toString() ?? ''),
+    dueDate: DateTime.tryParse(j['due']?.toString() ?? ''),
+    wallet: j['w'] != false,
+  );
 }
 
 class Ledger {
-  Ledger({List<Person>? people, List<DebtEntry>? entries})
-      : people = people ?? [],
-        entries = entries ?? [];
+  Ledger({List<Person>? people, List<DebtEntry>? entries}) : people = people ?? [], entries = entries ?? [];
 
   final List<Person> people;
   final List<DebtEntry> entries;
 
-  List<DebtEntry> entriesOf(String personId) => entries.where((e) => e.personId == personId).toList()
-    ..sort((a, b) => b.date.compareTo(a.date));
+  List<DebtEntry> entriesOf(String personId) =>
+      entries.where((e) => e.personId == personId).toList()..sort((a, b) => b.date.compareTo(a.date));
 
-  double balanceOf(String personId) =>
-      entries.where((e) => e.personId == personId).fold(0.0, (sum, e) => sum + e.signed);
+  double balanceOf(String personId) => entries.where((e) => e.personId == personId).fold(0.0, (sum, e) => sum + e.signed);
 
-  double get totalToReceive =>
-      people.map((p) => balanceOf(p.id)).where((b) => b > 0).fold(0.0, (a, b) => a + b);
+  double get totalToReceive => people.map((p) => balanceOf(p.id)).where((b) => b > 0).fold(0.0, (a, b) => a + b);
 
   double get totalToPay => people.map((p) => balanceOf(p.id)).where((b) => b < 0).fold(0.0, (a, b) => a - b);
 

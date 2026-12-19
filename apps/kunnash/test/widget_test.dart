@@ -50,11 +50,11 @@ void main() {
     expect(d.balance, 5000);
     expect(find.text('5,000 د.إ'), findsWidgets);
 
-    for (final tab in ['الحركات', 'الصناديق', 'الديون', 'المزيد']) {
+    for (final tab in ['مصاريفي', 'الصناديق', 'الديون', 'اشتراكاتي']) {
       await tester.tap(find.text(tab).last);
       await tester.pumpAndSettle();
     }
-    expect(find.text('اشتراكاتي'), findsOneWidget);
+    expect(find.text('اشتراكاتي'), findsWidgets);
   });
 
   testWidgets('اختيار الإنجليزية يغيّر الواجهة', (tester) async {
@@ -71,7 +71,7 @@ void main() {
     await tester.tap(find.text('Start'));
     await tester.pumpAndSettle();
     expect(find.text('Available balance'), findsOneWidget);
-    for (final tab in ['Activity', 'Pots', 'Debts', 'More', 'Home']) {
+    for (final tab in ['Spending', 'Pots', 'Debts', 'Subscriptions', 'Home']) {
       await tester.tap(find.text(tab).last);
       await tester.pumpAndSettle();
     }

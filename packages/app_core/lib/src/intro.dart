@@ -148,7 +148,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                                   ),
                                 ],
                               ),
-                              child: Icon(widget.config.icon, size: 60, color: Brand.green),
+                              child: widget.config.mark(60, color: Brand.green),
                             ),
                           ),
                         ],

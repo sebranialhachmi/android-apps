@@ -4,6 +4,7 @@ import 'package:kunnash/data/app_data.dart';
 import 'package:kunnash/data/catalog.dart';
 import 'package:kunnash/data/debts.dart';
 import 'package:kunnash/data/models.dart';
+import 'package:kunnash/data/split.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<AppData> fresh([Map<String, Object> init = const {}]) async {
@@ -82,5 +83,28 @@ void main() {
     await again.setLanguage('ar');
     expect(again.category('food').name, 'طعام');
     expect(currencyOf('XXX').code, 'SAR');
+  });
+
+  test('صندوق الطلعة: 3000 على كل واحد والمصاريف تنقص منه', () {
+    final g = Group(name: 'رحلة', members: ['أنا', 'أحمد', 'خالد'], contribution: 3000);
+    expect(g.kittyTotal, 9000);
+    g.expenses.add(Expense(title: 'بنزين', amount: 1500, payer: -1, among: [0, 1, 2]));
+    g.expenses.add(Expense(title: 'غداء', amount: 2100, payer: -1, among: [0, 1, 2]));
+    expect(g.kittyLeft, 5400);
+    expect(g.kittyPerPerson, 1800);
+    expect(g.settle(), isEmpty);
+    g.expenses.add(Expense(title: 'قهوة', amount: 300, payer: 1, among: [0, 1, 2]));
+    expect(g.settle().length, 2);
+    expect(Group.fromJson(g.toJson()).kittyLeft, 5400);
+  });
+
+  test('مسح كل البيانات', () async {
+    final d = await fresh();
+    await d.addTxn(Txn(type: TxnType.income, amount: 10, categoryId: 'salary'));
+    d.isSetUp = true;
+    await d.wipe();
+    expect(d.txns, isEmpty);
+    expect(d.isSetUp, isFalse);
+    expect(d.balance, 0);
   });
 }

@@ -31,11 +31,11 @@ class ColorBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(color: color.withValues(alpha: .14), borderRadius: BorderRadius.circular(size * .32)),
-        child: Icon(icon, color: color, size: size * .55),
-      );
+    width: size,
+    height: size,
+    decoration: BoxDecoration(color: color.withValues(alpha: .14), borderRadius: BorderRadius.circular(size * .32)),
+    child: Icon(icon, color: color, size: size * .55),
+  );
 }
 
 class CategoryBadge extends StatelessWidget {
@@ -56,12 +56,12 @@ class Donut extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox.square(
-        dimension: size,
-        child: CustomPaint(
-          painter: _DonutPainter(parts, Brand.mint),
-          child: Center(child: center),
-        ),
-      );
+    dimension: size,
+    child: CustomPaint(
+      painter: _DonutPainter(parts, Brand.mint),
+      child: Center(child: center),
+    ),
+  );
 }
 
 class _DonutPainter extends CustomPainter {
@@ -85,8 +85,7 @@ class _DonutPainter extends CustomPainter {
     const gap = .025;
     for (final (c, v) in parts) {
       final sweep = v / total * math.pi * 2;
-      canvas.drawArc(r, start + (parts.length > 1 ? gap / 2 : 0), math.max(0, sweep - (parts.length > 1 ? gap : 0)), false,
-          p..color = c);
+      canvas.drawArc(r, start + (parts.length > 1 ? gap / 2 : 0), math.max(0, sweep - (parts.length > 1 ? gap : 0)), false, p..color = c);
       start += sweep;
     }
   }
@@ -105,12 +104,12 @@ class AmountField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => TextField(
-        controller: controller,
-        autofocus: autofocus,
-        keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        style: Theme.of(context).textTheme.headlineSmall?.copyWith(color: color, fontWeight: FontWeight.w800),
-        decoration: InputDecoration(labelText: label ?? tr('المبلغ', 'Amount'), suffixText: Fmt.currency),
-      );
+    controller: controller,
+    autofocus: autofocus,
+    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+    style: Theme.of(context).textTheme.headlineSmall?.copyWith(color: color, fontWeight: FontWeight.w800),
+    decoration: InputDecoration(labelText: label ?? tr('المبلغ', 'Amount'), suffixText: Fmt.currency),
+  );
 }
 
 /// مبدّل الشهر: ‹ ديسمبر 2026 ›
@@ -123,21 +122,23 @@ class MonthSwitcher extends StatelessWidget {
   Widget build(BuildContext context) {
     final now = DateTime.now();
     final isCurrent = month.year == now.year && month.month == now.month;
-    return Row(children: [
-      IconButton(
-        tooltip: tr('الشهر السابق', 'Previous month'),
-        icon: const Icon(Icons.chevron_left_rounded),
-        onPressed: () => onChanged(DateTime(month.year, month.month - 1)),
-      ),
-      Expanded(
-        child: Text(monthName(month), textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
-      ),
-      IconButton(
-        tooltip: tr('الشهر التالي', 'Next month'),
-        icon: const Icon(Icons.chevron_right_rounded),
-        onPressed: isCurrent ? null : () => onChanged(DateTime(month.year, month.month + 1)),
-      ),
-    ]);
+    return Row(
+      children: [
+        IconButton(
+          tooltip: tr('الشهر السابق', 'Previous month'),
+          icon: const Icon(Icons.chevron_left_rounded),
+          onPressed: () => onChanged(DateTime(month.year, month.month - 1)),
+        ),
+        Expanded(
+          child: Text(monthName(month), textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
+        ),
+        IconButton(
+          tooltip: tr('الشهر التالي', 'Next month'),
+          icon: const Icon(Icons.chevron_right_rounded),
+          onPressed: isCurrent ? null : () => onChanged(DateTime(month.year, month.month + 1)),
+        ),
+      ],
+    );
   }
 }
 
@@ -152,10 +153,7 @@ class TxnTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final income = txn.type.name == 'income';
-    final sub = [
-      if (txn.note.isNotEmpty) txn.note,
-      if (potName != null) tr('من صندوق $potName', 'From $potName pot'),
-    ].join(' · ');
+    final sub = [if (txn.note.isNotEmpty) txn.note, if (potName != null) tr('من صندوق $potName', 'From $potName pot')].join(' · ');
     return Card(
       child: ListTile(
         onTap: onTap,

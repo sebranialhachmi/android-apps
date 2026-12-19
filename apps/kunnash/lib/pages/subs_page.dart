@@ -7,36 +7,47 @@ import '../data/models.dart';
 import '../data/subs.dart';
 import 'ui.dart';
 
-class SubsPage extends StatelessWidget {
-  const SubsPage({super.key, required this.data});
-  final AppData data;
-
-  Future<void> _edit(BuildContext context, {Subscription? s}) async {
-    final name = TextEditingController(text: s?.name ?? '');
-    final amount = TextEditingController(text: s == null ? '' : Fmt.number(s.amount));
-    var cycle = s?.cycle ?? Cycle.monthly;
-    var start = s?.startDate ?? DateTime.now();
-    final res = await showModalBottomSheet<String>(
-      context: context,
-      isScrollControlled: true,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, set) => Padding(
-          padding: EdgeInsets.fromLTRB(20, 0, 20, MediaQuery.viewInsetsOf(ctx).bottom + 20),
-          child: SingleChildScrollView(
-            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text(s == null ? tr('اشتراك جديد', 'New subscription') : tr('تعديل الاشتراك', 'Edit subscription'), style: Theme.of(ctx).textTheme.titleLarge),
+Future<void> showSubSheet(BuildContext context, AppData data, {Subscription? s}) async {
+  final name = TextEditingController(text: s?.name ?? '');
+  final amount = TextEditingController(text: s == null ? '' : Fmt.number(s.amount));
+  var cycle = s?.cycle ?? Cycle.monthly;
+  var start = s?.startDate ?? DateTime.now();
+  final res = await showModalBottomSheet<String>(
+    context: context,
+    isScrollControlled: true,
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, set) => Padding(
+        padding: EdgeInsets.fromLTRB(20, 0, 20, MediaQuery.viewInsetsOf(ctx).bottom + 20),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                s == null ? tr('اشتراك جديد', 'New subscription') : tr('تعديل الاشتراك', 'Edit subscription'),
+                style: Theme.of(ctx).textTheme.titleLarge,
+              ),
               const SizedBox(height: 10),
-              Wrap(spacing: 6, runSpacing: 6, children: [
-                for (final p in servicePresets.take(10)) ActionChip(label: Text(p), onPressed: () => set(() => name.text = p)),
-              ]),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [for (final p in servicePresets.take(10)) ActionChip(label: Text(p), onPressed: () => set(() => name.text = p))],
+              ),
               const SizedBox(height: 12),
-              TextField(controller: name, decoration: InputDecoration(labelText: tr('اسم الخدمة', 'Service name'))),
+              TextField(
+                controller: name,
+                decoration: InputDecoration(labelText: tr('اسم الخدمة', 'Service name')),
+              ),
               const SizedBox(height: 10),
               AmountField(controller: amount),
               const SizedBox(height: 10),
-              Wrap(spacing: 8, children: [
-                for (final c in Cycle.values) ChoiceChip(label: Text(cycleLabel(c)), selected: cycle == c, onSelected: (_) => set(() => cycle = c)),
-              ]),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final c in Cycle.values)
+                    ChoiceChip(label: Text(cycleLabel(c)), selected: cycle == c, onSelected: (_) => set(() => cycle = c)),
+                ],
+              ),
               const SizedBox(height: 10),
               OutlinedButton.icon(
                 icon: const Icon(Icons.event_rounded),
@@ -47,98 +58,120 @@ class SubsPage extends StatelessWidget {
                 },
               ),
               const SizedBox(height: 14),
-              Row(children: [
-                if (s != null) ...[
-                  IconButton.outlined(icon: const Icon(Icons.delete_outline_rounded), onPressed: () => Navigator.pop(ctx, 'delete')),
-                  const SizedBox(width: 10),
+              Row(
+                children: [
+                  if (s != null) ...[
+                    IconButton.outlined(icon: const Icon(Icons.delete_outline_rounded), onPressed: () => Navigator.pop(ctx, 'delete')),
+                    const SizedBox(width: 10),
+                  ],
+                  Expanded(
+                    child: FilledButton(onPressed: () => Navigator.pop(ctx, 'save'), child: Text(tr('حفظ', 'Save'))),
+                  ),
                 ],
-                Expanded(child: FilledButton(onPressed: () => Navigator.pop(ctx, 'save'), child: Text(tr('حفظ', 'Save')))),
-              ]),
-            ]),
+              ),
+            ],
           ),
         ),
       ),
-    );
-    if (res == 'delete' && s != null) {
-      data.subs.remove(s);
-    } else if (res == 'save') {
-      final v = Fmt.parse(amount.text) ?? 0;
-      if (name.text.trim().isEmpty || v <= 0) return;
-      if (s == null) {
-        data.subs.add(Subscription(id: newId(), name: name.text.trim(), amount: v, cycle: cycle, startDate: start));
-      } else {
-        s
-          ..name = name.text.trim()
-          ..amount = v
-          ..cycle = cycle
-          ..startDate = start;
-      }
+    ),
+  );
+  if (res == 'delete' && s != null) {
+    data.subs.remove(s);
+  } else if (res == 'save') {
+    final v = Fmt.parse(amount.text) ?? 0;
+    if (name.text.trim().isEmpty || v <= 0) return;
+    if (s == null) {
+      data.subs.add(Subscription(id: newId(), name: name.text.trim(), amount: v, cycle: cycle, startDate: start));
     } else {
-      return;
+      s
+        ..name = name.text.trim()
+        ..amount = v
+        ..cycle = cycle
+        ..startDate = start;
     }
-    await data.save();
+  } else {
+    return;
   }
+  await data.save();
+}
+
+class SubsTab extends StatelessWidget {
+  const SubsTab({super.key, required this.data});
+  final AppData data;
 
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: data,
-      builder: (context, _) {
-        final t = Theme.of(context).textTheme;
-        final now = DateTime.now();
-        final totals = Totals.of(data.subs);
-        final list = [...data.subs]..sort((a, b) => a.daysLeft(now).compareTo(b.daysLeft(now)));
-        return Scaffold(
-          appBar: GradientAppBarFrame(child: AppBar(title: Text(tr('اشتراكاتي', 'Subscriptions')))),
-          floatingActionButton: FloatingActionButton.extended(
-            onPressed: () => _edit(context),
-            icon: const Icon(Icons.add_rounded),
-            label: Text(tr('اشتراك', 'Add')),
-          ),
-          body: ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 96), children: [
-            HeroCard(
-              color: const Color(0xFF4263EB),
-              child: Row(children: [
-                Expanded(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    final t = Theme.of(context).textTheme;
+    final now = DateTime.now();
+    final totals = Totals.of(data.subs);
+    final list = [...data.subs]..sort((a, b) => a.daysLeft(now).compareTo(b.daysLeft(now)));
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+      children: [
+        HeroCard(
+          color: const Color(0xFF4263EB),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(tr('تدفع شهريًا', 'You pay monthly'), style: t.titleSmall?.copyWith(color: Colors.white70)),
-                    Text(Fmt.money(totals.monthly), style: t.headlineMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.w800)),
-                    Text(tr('${Fmt.money(totals.yearly)} في السنة', '${Fmt.money(totals.yearly)} a year'), style: t.bodyMedium?.copyWith(color: Colors.white70)),
-                  ]),
+                    Text(
+                      Fmt.money(totals.monthly),
+                      style: t.headlineMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.w800),
+                    ),
+                    Text(
+                      tr('${Fmt.money(totals.yearly)} في السنة', '${Fmt.money(totals.yearly)} a year'),
+                      style: t.bodyMedium?.copyWith(color: Colors.white70),
+                    ),
+                  ],
                 ),
-                const Icon(Icons.autorenew_rounded, size: 46, color: Colors.white54),
-              ]),
+              ),
+              const Icon(Icons.autorenew_rounded, size: 46, color: Colors.white54),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        if (list.isEmpty)
+          EmptyState(
+            icon: Icons.subscriptions_rounded,
+            title: tr('لا اشتراكات بعد', 'No subscriptions yet'),
+            subtitle: tr(
+              'أضف Netflix وباقة الجوال وغيرها، ونذكّرك كم تدفع.',
+              'Add Netflix, your phone plan and others to see what you pay.',
             ),
-            const SizedBox(height: 16),
-            if (list.isEmpty)
-              EmptyState(
-                icon: Icons.subscriptions_rounded,
-                title: tr('لا اشتراكات بعد', 'No subscriptions yet'),
-                subtitle: tr('أضف Netflix وباقة الجوال وغيرها، ونذكّرك كم تدفع.', 'Add Netflix, your phone plan and others to see what you pay.'),
-              )
-            else
-              for (final s in list)
-                Card(
-                  child: ListTile(
-                    onTap: () => _edit(context, s: s),
-                    leading: const ColorBadge(icon: Icons.autorenew_rounded, color: Color(0xFF4263EB)),
-                    title: Text(s.name, style: const TextStyle(fontWeight: FontWeight.w700)),
-                    subtitle: Text('${cycleLabel(s.cycle)} · ${s.daysLeft(now) == 0 ? tr('يتجدد اليوم', 'Renews today') : tr('يتجدد بعد ${s.daysLeft(now)} يوم', 'Renews in ${s.daysLeft(now)} days')}'),
-                    trailing: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
-                      Text(Fmt.money(s.amount), style: const TextStyle(fontWeight: FontWeight.w800)),
-                      InkWell(
-                        onTap: () async {
-                          await data.addTxn(Txn(type: TxnType.expense, amount: s.amount, categoryId: 'bills', note: s.name));
-                          if (context.mounted) showSnack(context, tr('سجّلته مصروفًا في فواتير', 'Recorded as a bill'));
-                        },
-                        child: Text(tr('دفعته', 'Paid'), style: TextStyle(color: Brand.green, fontWeight: FontWeight.w700)),
-                      ),
-                    ]),
-                  ),
+          )
+        else
+          for (final s in list)
+            Card(
+              child: ListTile(
+                onTap: () => showSubSheet(context, data, s: s),
+                leading: const ColorBadge(icon: Icons.autorenew_rounded, color: Color(0xFF4263EB)),
+                title: Text(s.name, style: const TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: Text(
+                  '${cycleLabel(s.cycle)} · ${s.daysLeft(now) == 0 ? tr('يتجدد اليوم', 'Renews today') : tr('يتجدد بعد ${s.daysLeft(now)} يوم', 'Renews in ${s.daysLeft(now)} days')}',
                 ),
-          ]),
-        );
-      },
+                trailing: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(Fmt.money(s.amount), style: const TextStyle(fontWeight: FontWeight.w800)),
+                    InkWell(
+                      onTap: () async {
+                        await data.addTxn(Txn(type: TxnType.expense, amount: s.amount, categoryId: 'bills', note: s.name));
+                        if (context.mounted) showSnack(context, tr('سجّلته مصروفًا في فواتير', 'Recorded as a bill'));
+                      },
+                      child: Text(
+                        tr('دفعته', 'Paid'),
+                        style: TextStyle(color: Brand.green, fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+      ],
     );
   }
 }

@@ -7,6 +7,7 @@ import 'activity_tab.dart';
 import 'debts_tab.dart';
 import 'home_tab.dart';
 import 'more_tab.dart';
+import 'subs_page.dart';
 import 'pot_pages.dart';
 import 'setup_page.dart';
 import 'txn_sheet.dart';
@@ -38,30 +39,78 @@ class _RootPageState extends State<RootPage> {
       listenable: d,
       builder: (context, _) {
         if (!d.isSetUp) return SetupPage(data: d, onDone: () => setState(() {}));
-        final titles = [appConfig.name, tr('الحركات', 'Activity'), tr('الصناديق', 'Pots'), tr('الديون', 'Debts'), tr('المزيد', 'More')];
+        final titles = [
+          appConfig.name,
+          tr('مصاريفي', 'My spending'),
+          tr('الصناديق', 'Pots'),
+          tr('الديون', 'Debts'),
+          tr('اشتراكاتي', 'Subscriptions'),
+        ];
         final fab = switch (_tab) {
-          1 => FloatingActionButton(tooltip: tr('حركة جديدة', 'New entry'), onPressed: () => showTxnSheet(context, d), child: const Icon(Icons.add_rounded)),
-          2 => FloatingActionButton(tooltip: tr('صندوق جديد', 'New pot'), onPressed: () => showNewPotSheet(context, d), child: const Icon(Icons.add_rounded)),
+          1 => FloatingActionButton(
+            tooltip: tr('تسجيل جديد', 'New entry'),
+            onPressed: () => showTxnSheet(context, d),
+            child: const Icon(Icons.add_rounded),
+          ),
+          2 => FloatingActionButton(
+            tooltip: tr('صندوق جديد', 'New pot'),
+            onPressed: () => showNewPotSheet(context, d),
+            child: const Icon(Icons.add_rounded),
+          ),
           3 => FloatingActionButton.extended(
-              onPressed: () => showPersonSheet(context, d),
-              icon: const Icon(Icons.person_add_alt_1_rounded),
-              label: Text(tr('شخص', 'Person')),
-            ),
+            onPressed: () => showPersonSheet(context, d),
+            icon: const Icon(Icons.person_add_alt_1_rounded),
+            label: Text(tr('شخص', 'Person')),
+          ),
+          4 => FloatingActionButton.extended(
+            onPressed: () => showSubSheet(context, d),
+            icon: const Icon(Icons.add_rounded),
+            label: Text(tr('اشتراك', 'Add')),
+          ),
           _ => null,
         };
         return AdScaffold(
-          appBar: AppBar(title: Text(titles[_tab])),
+          appBar: AppBar(
+            title: Text(titles[_tab]),
+            actions: [
+              IconButton(
+                tooltip: tr('حسابي والمزيد', 'Account & more'),
+                icon: const Icon(Icons.account_circle_rounded),
+                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => MorePage(data: d))),
+              ),
+            ],
+          ),
           floatingActionButton: fab,
           bottomBar: NavigationBar(
             selectedIndex: _tab,
             onDestinationSelected: (i) => setState(() => _tab = i),
             labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
             destinations: [
-              NavigationDestination(icon: const Icon(Icons.home_outlined), selectedIcon: const Icon(Icons.home_rounded), label: tr('الرئيسية', 'Home')),
-              NavigationDestination(icon: const Icon(Icons.receipt_long_outlined), selectedIcon: const Icon(Icons.receipt_long_rounded), label: tr('الحركات', 'Activity')),
-              NavigationDestination(icon: const Icon(Icons.inventory_2_outlined), selectedIcon: const Icon(Icons.inventory_2_rounded), label: tr('الصناديق', 'Pots')),
-              NavigationDestination(icon: const Icon(Icons.handshake_outlined), selectedIcon: const Icon(Icons.handshake_rounded), label: tr('الديون', 'Debts')),
-              NavigationDestination(icon: const Icon(Icons.more_horiz_rounded), label: tr('المزيد', 'More')),
+              NavigationDestination(
+                icon: const Icon(Icons.home_outlined),
+                selectedIcon: const Icon(Icons.home_rounded),
+                label: tr('الرئيسية', 'Home'),
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.receipt_long_outlined),
+                selectedIcon: const Icon(Icons.receipt_long_rounded),
+                label: tr('مصاريفي', 'Spending'),
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.inventory_2_outlined),
+                selectedIcon: const Icon(Icons.inventory_2_rounded),
+                label: tr('الصناديق', 'Pots'),
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.handshake_outlined),
+                selectedIcon: const Icon(Icons.handshake_rounded),
+                label: tr('الديون', 'Debts'),
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.autorenew_outlined),
+                selectedIcon: const Icon(Icons.autorenew_rounded),
+                label: tr('اشتراكاتي', 'Subscriptions'),
+              ),
             ],
           ),
           body: KeyedSubtree(
@@ -71,7 +120,7 @@ class _RootPageState extends State<RootPage> {
               1 => ActivityTab(data: d),
               2 => PotsTab(data: d),
               3 => DebtsTab(data: d),
-              _ => MoreTab(data: d),
+              _ => SubsTab(data: d),
             },
           ),
         );

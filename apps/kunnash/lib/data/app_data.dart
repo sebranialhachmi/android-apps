@@ -158,7 +158,9 @@ class AppData extends ChangeNotifier {
     while (true) {
       final pay = DateTime(month.year, month.month, profile.payday);
       if (pay.isAfter(today)) break;
-      txns.add(Txn(type: TxnType.income, amount: profile.income, categoryId: 'salary', date: pay, note: tr('الراتب الشهري', 'Monthly salary')));
+      txns.add(
+        Txn(type: TxnType.income, amount: profile.income, categoryId: 'salary', date: pay, note: tr('الراتب الشهري', 'Monthly salary')),
+      );
       profile.lastSalary = monthKey(month);
       added++;
       month = DateTime(month.year, month.month + 1);
@@ -184,15 +186,30 @@ class AppData extends ChangeNotifier {
     await save();
   }
 
+  /// يمسح كل البيانات ويرجع التطبيق لأول تشغيل (اللغة تبقى كما هي).
+  Future<void> wipe() async {
+    final lang = profile.language;
+    profile = Profile(language: lang);
+    isSetUp = false;
+    categories = TxnCategory.defaults();
+    txns = [];
+    pots = [];
+    ledger = Ledger();
+    subs = [];
+    groups = [];
+    applyPrefs();
+    await save();
+  }
+
   /// للنسخ الاحتياطي: كل البيانات كنص JSON.
   String exportJson() => const JsonEncoder.withIndent(' ').convert({
-        'profile': profile.toJson(),
-        'categories': categories.map((e) => e.toJson()).toList(),
-        'txns': txns.map((e) => e.toJson()).toList(),
-        'pots': pots.map((e) => e.toJson()).toList(),
-        'people': ledger.people.map((e) => e.toJson()).toList(),
-        'debt_entries': ledger.entries.map((e) => e.toJson()).toList(),
-        'subs': subs.map((e) => e.toJson()).toList(),
-        'groups': groups.map((e) => e.toJson()).toList(),
-      });
+    'profile': profile.toJson(),
+    'categories': categories.map((e) => e.toJson()).toList(),
+    'txns': txns.map((e) => e.toJson()).toList(),
+    'pots': pots.map((e) => e.toJson()).toList(),
+    'people': ledger.people.map((e) => e.toJson()).toList(),
+    'debt_entries': ledger.entries.map((e) => e.toJson()).toList(),
+    'subs': subs.map((e) => e.toJson()).toList(),
+    'groups': groups.map((e) => e.toJson()).toList(),
+  });
 }
