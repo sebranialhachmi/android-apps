@@ -5,7 +5,7 @@ const appConfig = AppConfig(
   appName: 'حديث اليوم',
   packageName: 'com.bilalapps.hadith',
   privacyPolicyUrl: 'https://example.com/privacy-hadith.html',
-  seedColor: Brand.green,
+  seedColor: Color(0xFF0C8599),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
   disclaimer: 'الأحاديث مختارة من الصحيحين والسنن مع ذكر من رواها، وقد تختلف ألفاظ بعض الروايات يسيرًا.',

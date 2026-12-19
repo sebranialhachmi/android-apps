@@ -4,7 +4,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../teams.dart';
 
-const _teamColors = [Brand.green, Color(0xFF9AA8A0), Brand.gold, Color(0xFF2F7BD8), Color(0xFFD9534F), Color(0xFF2B2B2B), Color(0xFFF08A24), Color(0xFF7E57C2)];
+final _teamColors = [Brand.green, Color(0xFF9AA8A0), Brand.gold, Color(0xFF2F7BD8), Color(0xFFD9534F), Color(0xFF2B2B2B), Color(0xFFF08A24), Color(0xFF7E57C2)];
 
 class ResultPage extends StatefulWidget {
   const ResultPage({super.key, required this.initial, required this.regenerate, required this.balanced});
@@ -85,7 +85,7 @@ class _ResultPageState extends State<ResultPage> {
                       Chip(
                         avatar: CircleAvatar(
                           backgroundColor: Brand.mint,
-                          child: Text(p.name.characters.first, style: const TextStyle(color: Brand.greenDark, fontSize: 12)),
+                          child: Text(p.name.characters.first, style: TextStyle(color: Brand.greenDark, fontSize: 12)),
                         ),
                         label: Text(p.name),
                       ),

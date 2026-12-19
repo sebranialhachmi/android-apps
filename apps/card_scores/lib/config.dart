@@ -7,7 +7,7 @@ const appConfig = AppConfig(
   packageName: 'com.bilalapps.cardscores',
   // ارفع ملف privacy-policy.html على موقعك وضع رابطه هنا.
   privacyPolicyUrl: 'https://example.com/privacy-card-scores.html',
-  seedColor: Brand.green,
+  seedColor: Color(0xFF7048E8),
   // ضع معرّفات وحداتك من AdMob هنا (احذف TestAdIds):
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

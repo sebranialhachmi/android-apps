@@ -5,7 +5,7 @@ const appConfig = AppConfig(
   appName: 'التاريخ الهجري',
   packageName: 'com.bilalapps.hijriage',
   privacyPolicyUrl: 'https://example.com/privacy-hijri.html',
-  seedColor: Brand.green,
+  seedColor: Color(0xFF0C8599),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
   disclaimer: 'التواريخ محسوبة بتقويم أم القرى، وقد تختلف المناسبات يومًا حسب رؤية الهلال.',

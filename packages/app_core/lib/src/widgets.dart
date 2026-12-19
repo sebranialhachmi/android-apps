@@ -107,12 +107,12 @@ class BrandBackground extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFFF2FAF5), Colors.white, Color(0xFFF0F8F3)],
-          stops: [0, .55, 1],
+          colors: [Brand.mintSoft, Colors.white, Brand.mintSoft],
+          stops: const [0, .55, 1],
         ),
       ),
       child: CustomPaint(painter: const _SoftBlobs(), child: child),
@@ -325,13 +325,13 @@ class _EmptyStateState extends State<EmptyState> with SingleTickerProviderStateM
                       width: 158 + 10 * t,
                       height: 158 + 10 * t,
                       decoration:
-                          const BoxDecoration(color: Brand.mintSoft, shape: BoxShape.circle),
+                          BoxDecoration(color: Brand.mintSoft, shape: BoxShape.circle),
                     ),
                     Container(
                       width: 118,
                       height: 118,
                       decoration:
-                          const BoxDecoration(color: Brand.mint, shape: BoxShape.circle),
+                          BoxDecoration(color: Brand.mint, shape: BoxShape.circle),
                     ),
                     Transform.translate(
                       offset: Offset(0, -4 * t),
@@ -355,7 +355,7 @@ class _EmptyStateState extends State<EmptyState> with SingleTickerProviderStateM
                         child: Container(
                           width: 10.0 - i * 2,
                           height: 10.0 - i * 2,
-                          decoration: const BoxDecoration(
+                          decoration: BoxDecoration(
                               color: Brand.greenLight, shape: BoxShape.circle),
                         ),
                       ),
@@ -428,7 +428,7 @@ void showSnack(BuildContext context, String text) {
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(
       content: Row(children: [
-        const Icon(Icons.check_circle_rounded, color: Brand.greenLight),
+        Icon(Icons.check_circle_rounded, color: Brand.greenLight),
         const SizedBox(width: 10),
         Expanded(child: Text(text)),
       ]),

@@ -6,7 +6,7 @@ const appConfig = AppConfig(
   appName: 'تطبيق جديد',
   packageName: 'com.bilalapps.starter',
   privacyPolicyUrl: 'https://example.com/privacy-starter.html',
-  seedColor: Brand.green,
+  seedColor: Color(0xFF0E8A5F),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
 );
@@ -44,7 +44,7 @@ class _HomePageState extends State<HomePage> {
               icon: const Icon(Icons.settings_outlined),
               onPressed: () => Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => const AboutSettingsPage(config: appConfig)),
+                MaterialPageRoute(builder: (_) => AboutSettingsPage(config: appConfig)),
               ),
             ),
           ],

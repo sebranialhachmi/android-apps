@@ -5,7 +5,7 @@ const appConfig = AppConfig(
   appName: 'اشتراكاتي',
   packageName: 'com.bilalapps.subscriptions',
   privacyPolicyUrl: 'https://example.com/privacy-subscriptions.html',
-  seedColor: Brand.green,
+  seedColor: Color(0xFF0E8A5F),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
   icon: Icons.subscriptions_rounded,

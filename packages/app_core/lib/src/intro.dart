@@ -105,7 +105,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     final theme = Theme.of(context);
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(gradient: Brand.deepGradient),
+        decoration: BoxDecoration(gradient: Brand.deepGradient),
         child: Stack(children: [
           const Positioned.fill(child: CustomPaint(painter: HeaderBubbles())),
           Center(
@@ -241,7 +241,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           clipper: _WaveClipper(),
           child: Container(
             height: headerH,
-            decoration: const BoxDecoration(gradient: Brand.deepGradient),
+            decoration: BoxDecoration(gradient: Brand.deepGradient),
             child: const CustomPaint(painter: HeaderBubbles(), size: Size.infinite),
           ),
         ),
@@ -421,7 +421,7 @@ class _Art extends StatelessWidget {
         ),
         const PositionedDirectional(top: 26, end: 30, child: _Dot(14, Brand.gold)),
         const PositionedDirectional(bottom: 34, start: 22, child: _Dot(18, Colors.white)),
-        const PositionedDirectional(top: 70, start: 14, child: _Dot(8, Brand.greenLight)),
+        PositionedDirectional(top: 70, start: 14, child: _Dot(8, Brand.greenLight)),
         PositionedDirectional(
           bottom: 40,
           end: 16,
@@ -432,7 +432,7 @@ class _Art extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
               boxShadow: Brand.softShadow(2),
             ),
-            child: const Icon(Icons.check_rounded, color: Brand.green, size: 20),
+            child: Icon(Icons.check_rounded, color: Brand.green, size: 20),
           ),
         ),
       ]),

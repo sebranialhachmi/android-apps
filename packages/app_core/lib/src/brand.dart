@@ -1,35 +1,50 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// ألوان الهوية المشتركة لكل التطبيقات: أخضر زمردي وأبيض.
+/// ألوان الهوية المشتركة. اللون الأساسي يتغير حسب التطبيق (Brand.use)، والباقي يُشتق منه.
 abstract final class Brand {
-  static const green = Color(0xFF0E8A5F);
-  static const greenDark = Color(0xFF07583D);
-  static const greenDeep = Color(0xFF043B29);
-  static const greenLight = Color(0xFF2FBF85);
-  static const mint = Color(0xFFDDF4E8);
-  static const mintSoft = Color(0xFFEEF8F2);
-  static const background = Color(0xFFF5FAF7);
-  static const line = Color(0xFFDCEBE2);
-  static const ink = Color(0xFF12261C);
-  static const inkSoft = Color(0xFF5B6E63);
+  static const defaultSeed = Color(0xFF0E8A5F);
+
+  static _Palette _p = _Palette.green;
+
+  /// يضبط ألوان التطبيق من لونه الأساسي. يُستدعى مرة عند التشغيل من CoreApp.
+  static void use(Color seed) => _p = seed.toARGB32() == defaultSeed.toARGB32() ? _Palette.green : _Palette.from(seed);
+
+  static Color get green => _p.primary;
+  static Color get greenDark => _p.dark;
+  static Color get greenDeep => _p.deep;
+  static Color get greenLight => _p.light;
+  static Color get mint => _p.mint;
+  static Color get mintSoft => _p.mintSoft;
+  static Color get background => _p.background;
+  static Color get line => _p.line;
+  static const ink = Color(0xFF14201B);
+  static const inkSoft = Color(0xFF5E6A65);
   static const gold = Color(0xFFF2B33D);
 
   /// تدرج الترويسات والأزرار البارزة.
-  static const headerGradient = LinearGradient(
-    begin: Alignment.topRight,
-    end: Alignment.bottomLeft,
-    colors: [Color(0xFF16A06E), green, greenDark],
-    stops: [0, .45, 1],
-  );
+  static LinearGradient get headerGradient => LinearGradient(
+        begin: Alignment.topRight,
+        end: Alignment.bottomLeft,
+        colors: [_p.headerTop, green, greenDark],
+        stops: const [0, .45, 1],
+      );
 
   /// تدرج أغمق لشاشة البداية وبطاقات الملخص.
-  static const deepGradient = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [Color(0xFF12A472), green, greenDeep],
-    stops: [0, .5, 1],
-  );
+  static LinearGradient get deepGradient => LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [_p.deepTop, green, greenDeep],
+        stops: const [0, .5, 1],
+      );
+
+  /// تدرج بلون آخر (لفئات داخل التطبيق مثلًا).
+  static LinearGradient gradientOf(Color c) => LinearGradient(
+        begin: Alignment.topRight,
+        end: Alignment.bottomLeft,
+        colors: [Color.lerp(c, Colors.white, .12)!, c, Color.lerp(c, Colors.black, .35)!],
+        stops: const [0, .45, 1],
+      );
 
   static const fontFamily = 'packages/app_core/Tajawal';
 
@@ -132,10 +147,10 @@ ThemeData buildBrandTheme() {
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: const BorderSide(color: Brand.line),
+        side: BorderSide(color: Brand.line),
       ),
     ),
-    listTileTheme: const ListTileThemeData(
+    listTileTheme: ListTileThemeData(
       iconColor: Brand.green,
       contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 2),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
@@ -147,18 +162,18 @@ ThemeData buildBrandTheme() {
       prefixIconColor: Brand.green,
       suffixIconColor: Brand.inkSoft,
       labelStyle: const TextStyle(color: Brand.inkSoft),
-      floatingLabelStyle: const TextStyle(color: Brand.green, fontWeight: FontWeight.w700),
+      floatingLabelStyle: TextStyle(color: Brand.green, fontWeight: FontWeight.w700),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: Brand.line),
+        borderSide: BorderSide(color: Brand.line),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: Brand.line),
+        borderSide: BorderSide(color: Brand.line),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: Brand.green, width: 1.8),
+        borderSide: BorderSide(color: Brand.green, width: 1.8),
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
@@ -186,7 +201,7 @@ ThemeData buildBrandTheme() {
         shape: rounded16,
         textStyle: buttonText,
         foregroundColor: Brand.green,
-        side: const BorderSide(color: Brand.green, width: 1.4),
+        side: BorderSide(color: Brand.green, width: 1.4),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
@@ -207,7 +222,7 @@ ThemeData buildBrandTheme() {
       style: ButtonStyle(
         shape: WidgetStatePropertyAll(rounded16),
         textStyle: const WidgetStatePropertyAll(buttonText),
-        side: const WidgetStatePropertyAll(BorderSide(color: Brand.line)),
+        side: WidgetStatePropertyAll(BorderSide(color: Brand.line)),
         backgroundColor: WidgetStateProperty.resolveWith(
             (s) => s.contains(WidgetState.selected) ? Brand.green : Colors.white),
         foregroundColor: WidgetStateProperty.resolveWith(
@@ -219,11 +234,11 @@ ThemeData buildBrandTheme() {
     chipTheme: ChipThemeData(
       backgroundColor: Colors.white,
       selectedColor: Brand.mint,
-      side: const BorderSide(color: Brand.line),
+      side: BorderSide(color: Brand.line),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       labelStyle: const TextStyle(fontFamily: Brand.fontFamily, color: Brand.ink),
     ),
-    bottomSheetTheme: const BottomSheetThemeData(
+    bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: Colors.white,
       surfaceTintColor: Colors.transparent,
       showDragHandle: true,
@@ -244,8 +259,8 @@ ThemeData buildBrandTheme() {
       contentTextStyle: const TextStyle(fontFamily: Brand.fontFamily, color: Colors.white),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
     ),
-    dividerTheme: const DividerThemeData(color: Brand.line, thickness: 1, space: 24),
-    progressIndicatorTheme: const ProgressIndicatorThemeData(
+    dividerTheme: DividerThemeData(color: Brand.line, thickness: 1, space: 24),
+    progressIndicatorTheme: ProgressIndicatorThemeData(
       color: Brand.green,
       linearTrackColor: Brand.mint,
     ),
@@ -263,4 +278,51 @@ ThemeData buildBrandTheme() {
           textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700)),
     ),
   );
+}
+
+class _Palette {
+  const _Palette({
+    required this.primary,
+    required this.dark,
+    required this.deep,
+    required this.light,
+    required this.mint,
+    required this.mintSoft,
+    required this.background,
+    required this.line,
+    required this.headerTop,
+    required this.deepTop,
+  });
+
+  final Color primary, dark, deep, light, mint, mintSoft, background, line, headerTop, deepTop;
+
+  static const green = _Palette(
+    primary: Color(0xFF0E8A5F),
+    dark: Color(0xFF07583D),
+    deep: Color(0xFF043B29),
+    light: Color(0xFF2FBF85),
+    mint: Color(0xFFDDF4E8),
+    mintSoft: Color(0xFFEEF8F2),
+    background: Color(0xFFF5FAF7),
+    line: Color(0xFFDCEBE2),
+    headerTop: Color(0xFF16A06E),
+    deepTop: Color(0xFF12A472),
+  );
+
+  factory _Palette.from(Color c) {
+    Color mix(Color a, Color b, double t) => Color.lerp(a, b, t)!;
+    const w = Colors.white, k = Colors.black;
+    return _Palette(
+      primary: c,
+      dark: mix(c, k, .36),
+      deep: mix(c, k, .58),
+      light: mix(c, w, .22),
+      mint: mix(w, c, .15),
+      mintSoft: mix(w, c, .07),
+      background: mix(w, c, .035),
+      line: mix(const Color(0xFFF1F1F1), c, .12),
+      headerTop: mix(c, w, .1),
+      deepTop: mix(c, w, .12),
+    );
+  }
 }

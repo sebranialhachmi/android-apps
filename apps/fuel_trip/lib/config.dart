@@ -5,7 +5,7 @@ const appConfig = AppConfig(
   appName: 'تكلفة الوقود',
   packageName: 'com.bilalapps.fueltrip',
   privacyPolicyUrl: 'https://example.com/privacy-fueltrip.html',
-  seedColor: Brand.green,
+  seedColor: Color(0xFFE8590C),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
   disclaimer: 'الأسعار والمسافات تقريبية ويمكنك تعديلها. راجع سعر الوقود المعلن في محطتك.',

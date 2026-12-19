@@ -5,7 +5,7 @@ const appConfig = AppConfig(
   appName: 'قائمة المشتريات',
   packageName: 'com.bilalapps.shopping',
   privacyPolicyUrl: 'https://example.com/privacy-shopping.html',
-  seedColor: Brand.green,
+  seedColor: Color(0xFFD6336C),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
   icon: Icons.shopping_cart_rounded,

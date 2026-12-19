@@ -5,7 +5,7 @@ const appConfig = AppConfig(
   appName: 'فاتورة الكهرباء',
   packageName: 'com.bilalapps.elecbill',
   privacyPolicyUrl: 'https://example.com/privacy-elecbill.html',
-  seedColor: Brand.green,
+  seedColor: Color(0xFF1C7ED6),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
   disclaimer: 'التطبيق غير تابع للشركة السعودية للكهرباء. الحساب تقديري حسب التعرفة المنشورة، وفاتورتك الرسمية هي المرجع.',

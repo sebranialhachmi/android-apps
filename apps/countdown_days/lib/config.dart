@@ -5,7 +5,7 @@ const appConfig = AppConfig(
   appName: 'كم باقي',
   packageName: 'com.bilalapps.countdown',
   privacyPolicyUrl: 'https://example.com/privacy-countdown.html',
-  seedColor: Brand.green,
+  seedColor: Color(0xFFD6336C),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
   disclaimer:

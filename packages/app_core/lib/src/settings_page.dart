@@ -121,7 +121,7 @@ class AboutSettingsPage extends StatelessWidget {
                     borderRadius: BorderRadius.circular(18),
                   ),
                   child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const Icon(Icons.info_outline_rounded, color: Brand.green, size: 20),
+                    Icon(Icons.info_outline_rounded, color: Brand.green, size: 20),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(config.disclaimer!,

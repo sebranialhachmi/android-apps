@@ -31,7 +31,7 @@ class SchedulePage extends StatelessWidget {
             child: ListTile(
               leading: CircleAvatar(
                 backgroundColor: Brand.mint,
-                child: Text('${r.month}', style: const TextStyle(color: Brand.greenDark, fontWeight: FontWeight.w800, fontSize: 13)),
+                child: Text('${r.month}', style: TextStyle(color: Brand.greenDark, fontWeight: FontWeight.w800, fontSize: 13)),
               ),
               title: Text('أصل ${Fmt.money(r.principal)} · ربح ${Fmt.money(r.profit)}'),
               subtitle: Text('المتبقي ${Fmt.money(r.balance)}'),

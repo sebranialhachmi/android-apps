@@ -6,5 +6,5 @@ import 'pages/home_page.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const CoreApp(config: appConfig, home: HomePage()));
+  runApp(CoreApp(config: appConfig, home: HomePage()));
 }

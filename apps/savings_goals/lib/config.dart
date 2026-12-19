@@ -5,7 +5,7 @@ const appConfig = AppConfig(
   appName: 'الحصّالة',
   packageName: 'com.bilalapps.savings',
   privacyPolicyUrl: 'https://example.com/privacy-savings.html',
-  seedColor: Brand.green,
+  seedColor: Color(0xFF0E8A5F),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
   disclaimer: 'التطبيق لتتبّع مدخراتك على جهازك فقط، ولا ينقل أي أموال ولا يتصل بحسابك البنكي.',

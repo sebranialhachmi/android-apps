@@ -5,7 +5,7 @@ const appConfig = AppConfig(
   appName: 'المسبحة',
   packageName: 'com.bilalapps.tasbih',
   privacyPolicyUrl: 'https://example.com/privacy-tasbih.html',
-  seedColor: Brand.green,
+  seedColor: Color(0xFF0C8599),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
   icon: Icons.fingerprint_rounded,

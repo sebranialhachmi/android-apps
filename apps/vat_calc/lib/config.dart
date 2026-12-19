@@ -5,7 +5,7 @@ const appConfig = AppConfig(
   appName: 'حاسبة الضريبة 15%',
   packageName: 'com.bilalapps.vat',
   privacyPolicyUrl: 'https://example.com/privacy-vat.html',
-  seedColor: Brand.green,
+  seedColor: Color(0xFF1C7ED6),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
   disclaimer: 'التطبيق غير تابع لهيئة الزكاة والضريبة والجمارك. النتائج للاسترشاد، وتحقق من فاتورتك الرسمية.',

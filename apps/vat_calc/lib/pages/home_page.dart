@@ -84,7 +84,7 @@ class _HomePageState extends State<HomePage> {
             tooltip: 'الإعدادات',
             icon: const Icon(Icons.settings_outlined),
             onPressed: () => Navigator.push(context,
-                MaterialPageRoute(builder: (_) => const AboutSettingsPage(config: appConfig))),
+                MaterialPageRoute(builder: (_) => AboutSettingsPage(config: appConfig))),
           ),
         ],
       ),

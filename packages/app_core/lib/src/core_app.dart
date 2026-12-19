@@ -27,6 +27,7 @@ class _CoreAppState extends State<CoreApp> {
   @override
   void initState() {
     super.initState();
+    Brand.use(widget.config.seedColor);
     // نبدأ الموافقة والإعلانات بعد أول إطار حتى لا يتأخر ظهور التطبيق.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       AdsService.instance.start(widget.config);

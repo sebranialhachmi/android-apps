@@ -5,7 +5,7 @@ const appConfig = AppConfig(
   appName: 'حاسبات سعودية',
   packageName: 'com.bilalapps.saudicalc',
   privacyPolicyUrl: 'https://example.com/privacy-saudi-calcs.html',
-  seedColor: Brand.green,
+  seedColor: Color(0xFF1C7ED6),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
   disclaimer:

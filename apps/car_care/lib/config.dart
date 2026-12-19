@@ -5,7 +5,7 @@ const appConfig = AppConfig(
   appName: 'صيانة السيارة',
   packageName: 'com.bilalapps.carcare',
   privacyPolicyUrl: 'https://example.com/privacy-carcare.html',
-  seedColor: Brand.green,
+  seedColor: Color(0xFFE8590C),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
   disclaimer: 'المواعيد الافتراضية تقريبية. ارجع لدليل سيارتك وللمواعيد الرسمية للفحص والاستمارة والتأمين.',

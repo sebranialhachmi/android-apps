@@ -3,7 +3,10 @@ import 'dart:math' as math;
 import 'package:app_core/app_core.dart';
 import 'package:flutter/material.dart';
 
-const _colors = [Brand.green, Brand.greenDark, Brand.greenLight, Color(0xFF0B6E4C), Color(0xFF23A878), Brand.greenDeep];
+const _colors = [
+  Color(0xFF7048E8), Color(0xFF1C7ED6), Color(0xFF0C8599), Color(0xFF2F9E44),
+  Color(0xFFF08C00), Color(0xFFE8590C), Color(0xFFD6336C), Color(0xFFAE3EC9),
+];
 
 class WheelPainter extends CustomPainter {
   WheelPainter(this.items, this.rotation);

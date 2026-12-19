@@ -13,7 +13,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="حديث اليوم"
-        android:textColor="#DDF4E8"
+        android:textColor="#DBEDF0"
         android:textSize="12sp"
         android:textStyle="bold" />
 
@@ -38,6 +38,6 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:text="متفق عليه"
-        android:textColor="#DDF4E8"
+        android:textColor="#DBEDF0"
         android:textSize="12sp" />
 </LinearLayout>

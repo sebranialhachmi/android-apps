@@ -5,7 +5,7 @@ const appConfig = AppConfig(
   appName: 'حاسبة الإستيميشن',
   packageName: 'com.bilalapps.estimation',
   privacyPolicyUrl: 'https://example.com/privacy-estimation.html',
-  seedColor: Brand.green,
+  seedColor: Color(0xFF7048E8),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
   disclaimer: 'الحساب حسب قواعد الإستيميشن الشائعة. قد تختلف قواعد جلستكم في بعض التفاصيل.',

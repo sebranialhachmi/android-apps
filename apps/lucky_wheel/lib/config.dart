@@ -5,7 +5,7 @@ const appConfig = AppConfig(
   appName: 'عجلة القرعة',
   packageName: 'com.bilalapps.luckywheel',
   privacyPolicyUrl: 'https://example.com/privacy-luckywheel.html',
-  seedColor: Brand.green,
+  seedColor: Color(0xFF7048E8),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
   disclaimer: 'العجلة للتسلية واتخاذ القرارات البسيطة فقط، ولا تُستعمل في المراهنات أو القمار.',
