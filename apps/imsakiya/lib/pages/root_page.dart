@@ -24,7 +24,10 @@ class _RootPageState extends State<RootPage> {
   @override
   void initState() {
     super.initState();
-    if (!isRunningTests) widget.state.rescheduleReminders();
+    if (!isRunningTests) {
+      widget.state.rescheduleReminders();
+      widget.state.syncWidget();
+    }
   }
 
   @override

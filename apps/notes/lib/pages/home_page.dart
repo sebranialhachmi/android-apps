@@ -17,6 +17,12 @@ class _HomePageState extends State<HomePage> {
   String query = '';
   int opened = 0;
 
+  @override
+  void initState() {
+    super.initState();
+    if (!isRunningTests) widget.notes.syncWidget();
+  }
+
   Future<void> _open(Note n) async {
     await Navigator.push(context, MaterialPageRoute(builder: (_) => EditorPage(store: widget.notes, note: n)));
     opened++;

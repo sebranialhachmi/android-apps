@@ -1,4 +1,8 @@
+import 'dart:convert';
+
 import 'package:app_core/app_core.dart';
+import 'package:flutter/foundation.dart';
+import 'package:home_widget/home_widget.dart';
 import 'package:flutter/material.dart';
 
 /// ألوان الملاحظات (خلفيات فاتحة تُقرأ عليها الكتابة السوداء).
@@ -95,6 +99,27 @@ class NotesStore extends ChangeNotifier {
   Future<void> _save() async {
     await store.writeList('notes', notes.map((e) => e.toJson()).toList());
     notifyListeners();
+    syncWidget();
+  }
+
+  /// يرسل أول أربع ملاحظات إلى ودجت الشاشة الرئيسية.
+  Future<void> syncWidget() async {
+    if (kIsWeb) return;
+    try {
+      final rows = [
+        for (final n in sorted().take(4))
+          {
+            't': '${n.pinned ? '📌 ' : ''}${n.title.trim().isEmpty ? (n.isList ? 'قائمة' : 'ملاحظة') : n.title.trim()}',
+            'b': n.isList
+                ? n.items.where((e) => e.text.trim().isNotEmpty).take(3).map((e) => '${e.done ? '☑' : '☐'} ${e.text.trim()}').join('  ')
+                : n.body.trim().replaceAll('\n', ' '),
+          },
+      ];
+      await HomeWidget.saveWidgetData<String>('notes', jsonEncode(rows));
+      await HomeWidget.updateWidget(qualifiedAndroidName: 'com.bilalapps.notes.NotesWidget');
+    } catch (_) {
+      // الودجت إضافة، ولا نوقف التطبيق إن لم يكن مضافًا.
+    }
   }
 
   /// المثبّتة أولًا، ثم الأحدث.

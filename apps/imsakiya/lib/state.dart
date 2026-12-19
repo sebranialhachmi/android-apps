@@ -1,6 +1,9 @@
 import 'package:app_core/app_core.dart';
 import 'package:flutter/foundation.dart';
+import 'dart:convert';
+
 import 'package:hijri/hijri_calendar.dart';
+import 'package:home_widget/home_widget.dart';
 
 import 'cities.dart';
 import 'prayer.dart';
@@ -89,6 +92,27 @@ class AppState extends ChangeNotifier {
       'kh': khatmas,
     });
     notifyListeners();
+    syncWidget();
+  }
+
+  static String _ymd(DateTime d) => '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+  /// يرسل الجدول إلى ودجت الشاشة الرئيسية (يختار الودجت سطر اليوم بنفسه).
+  Future<void> syncWidget() async {
+    if (kIsWeb || place == null) return;
+    try {
+      final rows = [for (final d in ramadanTable) {'d': _ymd(d.date), 'i': clock(d.imsak), 'm': clock(d.maghrib)}];
+      final now = nowAtPlace();
+      final today = timesFor(DateTime(now.year, now.month, now.day));
+      await HomeWidget.saveWidgetData<String>('city', place!.name);
+      await HomeWidget.saveWidgetData<String>('table', jsonEncode(rows));
+      await HomeWidget.saveWidgetData<String>('start', _ymd(ramadanStart));
+      await HomeWidget.saveWidgetData<String>('today_imsak', clock(today.fajr));
+      await HomeWidget.saveWidgetData<String>('today_maghrib', clock(today.maghrib));
+      await HomeWidget.updateWidget(qualifiedAndroidName: 'com.bilalapps.imsakiya.ImsakiyaWidget');
+    } catch (_) {
+      // الودجت إضافة، ولا نوقف التطبيق إن لم يكن مضافًا.
+    }
   }
 
   void update(void Function(AppState s) change) {
