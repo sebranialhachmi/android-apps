@@ -1,6 +1,9 @@
 import 'package:app_core/app_core.dart';
 import 'package:flutter/material.dart';
 
+import '../data/cloud.dart';
+import 'account_page.dart';
+
 import '../config.dart';
 import '../data/app_data.dart';
 import '../data/catalog.dart';
@@ -152,6 +155,17 @@ class _SetupPageState extends State<SetupPage> {
         option('en', 'English', 'الإنجليزية'),
         const SizedBox(height: 24),
         FilledButton(onPressed: () => _go(1), child: Text(tr('التالي', 'Next'))),
+        if (Cloud.instance.enabled) ...[
+          const SizedBox(height: 8),
+          TextButton.icon(
+            onPressed: () async {
+              await Navigator.push(context, MaterialPageRoute(builder: (_) => AccountPage(data: d, fromSetup: true)));
+              if (d.isSetUp) widget.onDone();
+            },
+            icon: const Icon(Icons.login_rounded),
+            label: Text(tr('عندي حساب: سجّل الدخول واسترجع بياناتي', 'I have an account: sign in and restore')),
+          ),
+        ],
       ],
     );
   }

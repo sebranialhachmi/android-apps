@@ -5,6 +5,8 @@ import 'package:share_plus/share_plus.dart';
 import '../config.dart';
 import '../data/app_data.dart';
 import '../data/catalog.dart';
+import '../data/cloud.dart';
+import 'account_page.dart';
 import 'split_pages.dart';
 import 'ui.dart';
 
@@ -44,6 +46,19 @@ class MorePage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
+            if (Cloud.instance.enabled)
+              ListenableBuilder(
+                listenable: Cloud.instance,
+                builder: (context, _) => _Tile(
+                  icon: Cloud.instance.signedIn ? Icons.cloud_done_rounded : Icons.cloud_upload_rounded,
+                  color: const Color(0xFF1C7ED6),
+                  title: Cloud.instance.signedIn ? tr('حسابي', 'My account') : tr('احفظ بياناتك في حساب', 'Save your data to an account'),
+                  subtitle: Cloud.instance.signedIn
+                      ? (Cloud.instance.email ?? '')
+                      : tr('سجّل بالإيميل لتبقى بياناتك إن غيّرت هاتفك', 'Sign up by email to keep your data if you change phones'),
+                  onTap: () => open(AccountPage(data: d)),
+                ),
+              ),
             _Tile(
               icon: Icons.groups_rounded,
               color: const Color(0xFFF76707),

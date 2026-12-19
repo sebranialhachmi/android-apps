@@ -19,6 +19,7 @@ const appConfig = AppConfig(
 
 /// خادم الحسابات (Supabase). المفتاح العام آمن للتطبيق، والحماية في قواعد قاعدة البيانات.
 /// إذا تُرك فارغًا يعمل التطبيق بلا حسابات.
-const supabaseUrl = '';
-const supabaseAnonKey = '';
+const supabaseUrl = 'https://ypdnvnhxasormgujzdmb.supabase.co';
+// مفتاح عام مخصص للتطبيقات (publishable)، وقواعد قاعدة البيانات هي التي تحمي البيانات.
+const supabaseAnonKey = 'sb_publishable_rOE4u8Rm7rLy0HiSf8Wvqw_op-H33pC';
 bool get cloudEnabled => supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty;
