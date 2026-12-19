@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'مفكرتي',
   packageName: 'com.bilalapps.notes',
-  privacyPolicyUrl: 'https://example.com/privacy-notes.html',
+  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/notes.md',
   seedColor: Color(0xFFD6336C),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

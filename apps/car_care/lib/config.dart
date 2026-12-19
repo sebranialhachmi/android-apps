@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'صيانة السيارة',
   packageName: 'com.bilalapps.carcare',
-  privacyPolicyUrl: 'https://example.com/privacy-carcare.html',
+  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/car_care.md',
   seedColor: Color(0xFFE8590C),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

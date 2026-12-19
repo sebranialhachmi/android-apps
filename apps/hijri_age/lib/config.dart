@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'التاريخ الهجري',
   packageName: 'com.bilalapps.hijriage',
-  privacyPolicyUrl: 'https://example.com/privacy-hijri.html',
+  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/hijri_age.md',
   seedColor: Color(0xFF0C8599),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

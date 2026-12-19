@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'حاسبات سعودية',
   packageName: 'com.bilalapps.saudicalc',
-  privacyPolicyUrl: 'https://example.com/privacy-saudi-calcs.html',
+  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/saudi_calcs.md',
   seedColor: Color(0xFF1C7ED6),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

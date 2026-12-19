@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'الجمعية',
   packageName: 'com.bilalapps.jamiya',
-  privacyPolicyUrl: 'https://example.com/privacy-jamiya.html',
+  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/jamiya.md',
   seedColor: Color(0xFF0E8A5F),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

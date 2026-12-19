@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'حاسبة الضريبة 15%',
   packageName: 'com.bilalapps.vat',
-  privacyPolicyUrl: 'https://example.com/privacy-vat.html',
+  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/vat_calc.md',
   seedColor: Color(0xFF1C7ED6),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

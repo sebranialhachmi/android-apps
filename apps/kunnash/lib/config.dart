@@ -5,7 +5,7 @@ const appConfig = AppConfig(
   appName: 'كنّاش',
   appNameEn: 'Kunnash',
   packageName: 'com.bilalapps.kunnash',
-  privacyPolicyUrl: 'https://example.com/privacy-kunnash.html',
+  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/kunnash.md',
   seedColor: Color(0xFF0E8A5F),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

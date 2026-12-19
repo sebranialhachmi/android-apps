@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [kunnash, domino, imsakiya, qibla, qr_scanner, grade_calc, notes, card_scores, countdown_days, saudi_calcs, jamiya, car_care, estimation_calc, vat_calc,
+        app: [kunnash, domino, baloot, imsakiya, qibla, qr_scanner, grade_calc, notes, card_scores, countdown_days, saudi_calcs, jamiya, car_care, estimation_calc, vat_calc,
               elec_bill, lucky_wheel, team_split, loan_calc, savings_goals, fuel_trip, hadith_daily, tasbih, hijri_age, shopping_list]
     defaults:
       run:
@@ -81,6 +81,7 @@ jobs:
 
           - kunnash.apk: كنّاش (المصاريف والديون والاشتراكات وتقسيم الفاتورة)
           - domino.apk: حاسبة الدومينو
+          - baloot.apk: حاسبة البلوت
           - imsakiya.apk: إمساكية رمضان 1448
           - qibla.apk: القبلة ومواقيت الصلاة
           - qr_scanner.apk: ماسح QR والباركود

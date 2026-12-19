@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'حاسبة المعدل',
   packageName: 'com.bilalapps.gradecalc',
-  privacyPolicyUrl: 'https://example.com/privacy-grades.html',
+  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/grade_calc.md',
   seedColor: Color(0xFFE67700),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

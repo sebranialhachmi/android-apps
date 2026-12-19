@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'قائمة المشتريات',
   packageName: 'com.bilalapps.shopping',
-  privacyPolicyUrl: 'https://example.com/privacy-shopping.html',
+  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/shopping_list.md',
   seedColor: Color(0xFFD6336C),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
