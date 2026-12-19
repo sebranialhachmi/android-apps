@@ -55,8 +55,15 @@ class AppData extends ChangeNotifier {
     Fmt.currency = currencyOf(profile.currency).symbol;
   }
 
+  /// يُستدعى بعد كل حفظ (للمزامنة مع الحساب).
+  VoidCallback? onSaved;
+
+  /// هل في الهاتف بيانات فعلية (غير الإعدادات)؟
+  bool get hasRecords => txns.isNotEmpty || pots.isNotEmpty || ledger.people.isNotEmpty || subs.isNotEmpty || groups.isNotEmpty;
+
   Future<void> save() async {
     notifyListeners();
+    onSaved?.call();
     await Future.wait([
       _s.writeMap('profile', profile.toJson()),
       _s.setBool('setup_done', isSetUp),
@@ -200,6 +207,45 @@ class AppData extends ChangeNotifier {
     applyPrefs();
     await save();
   }
+
+  /// يستبدل بيانات الهاتف بنسخة محفوظة (من الحساب أو نسخة احتياطية).
+  Future<void> importMap(Map<String, dynamic> m) async {
+    List<T> list<T>(String k, T Function(Map<String, dynamic>) f) {
+      final out = <T>[];
+      for (final e in (m[k] as List? ?? const [])) {
+        try {
+          out.add(f(Map<String, dynamic>.from(e as Map)));
+        } catch (_) {}
+      }
+      return out;
+    }
+
+    final lang = profile.language;
+    profile = Profile.fromJson(Map<String, dynamic>.from(m['profile'] as Map? ?? const {}));
+    profile.language = lang; // لغة الهاتف الحالية تبقى
+    final cats = list('categories', TxnCategory.fromJson);
+    categories = cats.isEmpty ? TxnCategory.defaults() : cats;
+    txns = list('txns', Txn.fromJson);
+    pots = list('pots', Pot.fromJson);
+    ledger = Ledger(people: list('people', Person.fromJson), entries: list('debt_entries', DebtEntry.fromJson));
+    subs = list('subs', Subscription.fromJson);
+    groups = list('groups', Group.fromJson);
+    isSetUp = true;
+    applyPrefs();
+    await save();
+  }
+
+  Map<String, dynamic> exportMap() => {
+        'v': 1,
+        'profile': profile.toJson(),
+        'categories': categories.map((e) => e.toJson()).toList(),
+        'txns': txns.map((e) => e.toJson()).toList(),
+        'pots': pots.map((e) => e.toJson()).toList(),
+        'people': ledger.people.map((e) => e.toJson()).toList(),
+        'debt_entries': ledger.entries.map((e) => e.toJson()).toList(),
+        'subs': subs.map((e) => e.toJson()).toList(),
+        'groups': groups.map((e) => e.toJson()).toList(),
+      };
 
   /// للنسخ الاحتياطي: كل البيانات كنص JSON.
   String exportJson() => const JsonEncoder.withIndent(' ').convert({
