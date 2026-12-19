@@ -1,0 +1,198 @@
+import 'dart:convert';
+
+import 'package:app_core/app_core.dart';
+import 'package:flutter/foundation.dart';
+
+import 'catalog.dart';
+import 'debts.dart';
+import 'models.dart';
+import 'split.dart';
+import 'subs.dart';
+
+/// كل بيانات كنّاش في مكان واحد، تُحفظ على الجهاز بعد كل تغيير.
+class AppData extends ChangeNotifier {
+  AppData(this._s) {
+    _load();
+  }
+
+  final LocalStore _s;
+
+  late Profile profile;
+  late bool isSetUp;
+  late List<TxnCategory> categories;
+  late List<Txn> txns;
+  late List<Pot> pots;
+  late Ledger ledger;
+  late List<Subscription> subs;
+  late List<Group> groups;
+
+  List<T> _list<T>(String key, T Function(Map<String, dynamic>) f) {
+    final out = <T>[];
+    for (final j in _s.readList(key)) {
+      try {
+        out.add(f(j));
+      } catch (_) {}
+    }
+    return out;
+  }
+
+  void _load() {
+    profile = Profile.fromJson(_s.readMap('profile') ?? const {});
+    isSetUp = _s.getBool('setup_done');
+    categories = _list('categories', TxnCategory.fromJson);
+    if (categories.isEmpty) categories = TxnCategory.defaults();
+    txns = _list('txns', Txn.fromJson);
+    pots = _list('pots', Pot.fromJson);
+    ledger = Ledger(people: _list('people', Person.fromJson), entries: _list('debt_entries', DebtEntry.fromJson));
+    subs = _list('subs', Subscription.fromJson);
+    groups = _list('groups', Group.fromJson);
+    applyPrefs();
+  }
+
+  /// يطبّق اللغة والعملة على الواجهة كلها.
+  void applyPrefs() {
+    CoreLang.code.value = profile.language;
+    Fmt.currency = currencyOf(profile.currency).symbol;
+  }
+
+  Future<void> save() async {
+    notifyListeners();
+    await Future.wait([
+      _s.writeMap('profile', profile.toJson()),
+      _s.setBool('setup_done', isSetUp),
+      _s.writeList('categories', categories.map((e) => e.toJson()).toList()),
+      _s.writeList('txns', txns.map((e) => e.toJson()).toList()),
+      _s.writeList('pots', pots.map((e) => e.toJson()).toList()),
+      _s.writeList('people', ledger.people.map((e) => e.toJson()).toList()),
+      _s.writeList('debt_entries', ledger.entries.map((e) => e.toJson()).toList()),
+      _s.writeList('subs', subs.map((e) => e.toJson()).toList()),
+      _s.writeList('groups', groups.map((e) => e.toJson()).toList()),
+    ]);
+  }
+
+  Future<void> setLanguage(String code) async {
+    profile.language = code;
+    applyPrefs();
+    await save();
+  }
+
+  Future<void> setCurrency(String code) async {
+    profile.currency = code;
+    applyPrefs();
+    await save();
+  }
+
+  // ———— الفئات ————
+
+  TxnCategory category(String id) =>
+      categories.firstWhere((c) => c.id == id, orElse: () => categories.firstWhere((c) => c.id == 'other', orElse: () => categories.first));
+
+  List<TxnCategory> categoriesOf(TxnType t) => categories.where((c) => c.type == t).toList();
+
+  // ———— الرصيد ————
+
+  /// الرصيد المتاح: الدخل − المصاريف (غير المدفوعة من صندوق) − ما في الصناديق ± أثر الديون.
+  double get balance {
+    var b = 0.0;
+    for (final t in txns) {
+      if (t.type == TxnType.income) {
+        b += t.amount;
+      } else if (t.potId == null) {
+        b -= t.amount;
+      }
+    }
+    for (final p in pots) {
+      b -= p.deposited;
+    }
+    return b + ledger.walletEffect;
+  }
+
+  double potBalance(Pot p) =>
+      p.deposited - txns.where((t) => t.potId == p.id && t.type == TxnType.expense).fold(0.0, (a, t) => a + t.amount);
+
+  double get potsTotal => pots.fold(0.0, (a, p) => a + potBalance(p));
+
+  bool _inMonth(DateTime d, DateTime m) => d.year == m.year && d.month == m.month;
+
+  List<Txn> txnsIn(DateTime month) => txns.where((t) => _inMonth(t.date, month)).toList()..sort((a, b) => b.date.compareTo(a.date));
+
+  double incomeIn(DateTime month) =>
+      txns.where((t) => t.type == TxnType.income && _inMonth(t.date, month)).fold(0.0, (a, t) => a + t.amount);
+
+  double spentIn(DateTime month) =>
+      txns.where((t) => t.type == TxnType.expense && _inMonth(t.date, month)).fold(0.0, (a, t) => a + t.amount);
+
+  /// مصاريف الشهر حسب الفئة، الأكبر أولًا.
+  List<(TxnCategory, double)> spendingByCategory(DateTime month) {
+    final m = <String, double>{};
+    for (final t in txns) {
+      if (t.type == TxnType.expense && _inMonth(t.date, month)) m[t.categoryId] = (m[t.categoryId] ?? 0) + t.amount;
+    }
+    final out = [for (final e in m.entries) (category(e.key), e.value)]..sort((a, b) => b.$2.compareTo(a.$2));
+    return out;
+  }
+
+  // ———— الحركات ————
+
+  Future<void> addTxn(Txn t) async {
+    txns.add(t);
+    await save();
+  }
+
+  Future<void> removeTxn(Txn t) async {
+    txns.remove(t);
+    await save();
+  }
+
+  /// يضيف الراتب تلقائيًا للأشهر التي حلّ فيها يوم الراتب ولم يُضف بعد.
+  Future<int> ensureSalary(DateTime now) async {
+    if (!profile.autoSalary || profile.income <= 0) return 0;
+    final today = DateTime(now.year, now.month, now.day);
+    var month = profile.lastSalary == null
+        ? DateTime(today.year, today.month)
+        : () {
+            final p = profile.lastSalary!.split('-');
+            return DateTime(int.parse(p[0]), int.parse(p[1]) + 1);
+          }();
+    var added = 0;
+    while (true) {
+      final pay = DateTime(month.year, month.month, profile.payday);
+      if (pay.isAfter(today)) break;
+      txns.add(Txn(type: TxnType.income, amount: profile.income, categoryId: 'salary', date: pay, note: tr('الراتب الشهري', 'Monthly salary')));
+      profile.lastSalary = monthKey(month);
+      added++;
+      month = DateTime(month.year, month.month + 1);
+      if (added > 24) break;
+    }
+    if (added > 0) await save();
+    return added;
+  }
+
+  // ———— الصناديق ————
+
+  Future<void> movePot(Pot p, double amount, {String note = ''}) async {
+    p.moves.add(PotMove(amount: amount, note: note));
+    await save();
+  }
+
+  Future<void> removePot(Pot p) async {
+    // ما بقي في الصندوق يرجع للرصيد، والمصاريف التي دُفعت منه تُحسب من الرصيد.
+    for (final t in txns.where((t) => t.potId == p.id)) {
+      t.potId = null;
+    }
+    pots.remove(p);
+    await save();
+  }
+
+  /// للنسخ الاحتياطي: كل البيانات كنص JSON.
+  String exportJson() => const JsonEncoder.withIndent(' ').convert({
+        'profile': profile.toJson(),
+        'categories': categories.map((e) => e.toJson()).toList(),
+        'txns': txns.map((e) => e.toJson()).toList(),
+        'pots': pots.map((e) => e.toJson()).toList(),
+        'people': ledger.people.map((e) => e.toJson()).toList(),
+        'debt_entries': ledger.entries.map((e) => e.toJson()).toList(),
+        'subs': subs.map((e) => e.toJson()).toList(),
+        'groups': groups.map((e) => e.toJson()).toList(),
+      });
+}

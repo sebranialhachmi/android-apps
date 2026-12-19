@@ -55,10 +55,8 @@ class AdsService {
   }
 
   Future<void> _afterConsent() async {
-    final status =
-        await ConsentInformation.instance.getPrivacyOptionsRequirementStatus();
-    privacyOptionsRequired.value =
-        status == PrivacyOptionsRequirementStatus.required;
+    final status = await ConsentInformation.instance.getPrivacyOptionsRequirementStatus();
+    privacyOptionsRequired.value = status == PrivacyOptionsRequirementStatus.required;
 
     if (canShowAds.value) return;
     if (!await ConsentInformation.instance.canRequestAds()) return;
@@ -112,8 +110,7 @@ class AdsService {
       _loadInterstitial();
       return false;
     }
-    if (_lastInterstitialAt != null &&
-        now.difference(_lastInterstitialAt!) < _config.interstitialMinGap) {
+    if (_lastInterstitialAt != null && now.difference(_lastInterstitialAt!) < _config.interstitialMinGap) {
       return false;
     }
     final ad = _interstitial;

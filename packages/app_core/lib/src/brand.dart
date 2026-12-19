@@ -24,42 +24,42 @@ abstract final class Brand {
 
   /// تدرج الترويسات والأزرار البارزة.
   static LinearGradient get headerGradient => LinearGradient(
-        begin: Alignment.topRight,
-        end: Alignment.bottomLeft,
-        colors: [_p.headerTop, green, greenDark],
-        stops: const [0, .45, 1],
-      );
+    begin: Alignment.topRight,
+    end: Alignment.bottomLeft,
+    colors: [_p.headerTop, green, greenDark],
+    stops: const [0, .45, 1],
+  );
 
   /// تدرج أغمق لشاشة البداية وبطاقات الملخص.
   static LinearGradient get deepGradient => LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [_p.deepTop, green, greenDeep],
-        stops: const [0, .5, 1],
-      );
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [_p.deepTop, green, greenDeep],
+    stops: const [0, .5, 1],
+  );
 
   /// تدرج بلون آخر (لفئات داخل التطبيق مثلًا).
   static LinearGradient gradientOf(Color c) => LinearGradient(
-        begin: Alignment.topRight,
-        end: Alignment.bottomLeft,
-        colors: [Color.lerp(c, Colors.white, .12)!, c, Color.lerp(c, Colors.black, .35)!],
-        stops: const [0, .45, 1],
-      );
+    begin: Alignment.topRight,
+    end: Alignment.bottomLeft,
+    colors: [Color.lerp(c, Colors.white, .12)!, c, Color.lerp(c, Colors.black, .35)!],
+    stops: const [0, .45, 1],
+  );
 
   static const fontFamily = 'packages/app_core/Tajawal';
 
   static List<BoxShadow> softShadow([double strength = 1]) => [
-        BoxShadow(
-          color: green.withValues(alpha: .10 * strength),
-          blurRadius: 24,
-          offset: const Offset(0, 10),
-        ),
-        BoxShadow(
-          color: Colors.black.withValues(alpha: .03 * strength),
-          blurRadius: 4,
-          offset: const Offset(0, 1),
-        ),
-      ];
+    BoxShadow(
+      color: green.withValues(alpha: .10 * strength),
+      blurRadius: 24,
+      offset: const Offset(0, 10),
+    ),
+    BoxShadow(
+      color: Colors.black.withValues(alpha: .03 * strength),
+      blurRadius: 4,
+      offset: const Offset(0, 1),
+    ),
+  ];
 }
 
 /// الثيم الموحد: أبيض مع لمسات خضراء، زوايا دائرية، وخط Tajawal.
@@ -88,11 +88,9 @@ ThemeData buildBrandTheme() {
     surfaceTint: Colors.transparent,
   );
 
-  final text = ThemeData(brightness: Brightness.light).textTheme.apply(
-        fontFamily: Brand.fontFamily,
-        bodyColor: Brand.ink,
-        displayColor: Brand.ink,
-      );
+  final text = ThemeData(
+    brightness: Brightness.light,
+  ).textTheme.apply(fontFamily: Brand.fontFamily, bodyColor: Brand.ink, displayColor: Brand.ink);
   final textTheme = text.copyWith(
     titleLarge: text.titleLarge?.copyWith(fontWeight: FontWeight.w800),
     titleMedium: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
@@ -104,8 +102,7 @@ ThemeData buildBrandTheme() {
   );
 
   final rounded16 = RoundedRectangleBorder(borderRadius: BorderRadius.circular(16));
-  const buttonText = TextStyle(
-      fontFamily: Brand.fontFamily, fontWeight: FontWeight.w700, fontSize: 16);
+  const buttonText = TextStyle(fontFamily: Brand.fontFamily, fontWeight: FontWeight.w700, fontSize: 16);
 
   return ThemeData(
     useMaterial3: true,
@@ -114,9 +111,9 @@ ThemeData buildBrandTheme() {
     textTheme: textTheme,
     scaffoldBackgroundColor: Brand.background,
     splashFactory: InkSparkle.splashFactory,
-    pageTransitionsTheme: const PageTransitionsTheme(builders: {
-      TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
-    }),
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {TargetPlatform.android: FadeForwardsPageTransitionsBuilder()},
+    ),
     appBarTheme: AppBarTheme(
       centerTitle: true,
       elevation: 0,
@@ -124,9 +121,7 @@ ThemeData buildBrandTheme() {
       backgroundColor: Brand.green,
       foregroundColor: Colors.white,
       surfaceTintColor: Colors.transparent,
-      systemOverlayStyle: SystemUiOverlayStyle.light.copyWith(
-        statusBarColor: Colors.transparent,
-      ),
+      systemOverlayStyle: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent),
       titleTextStyle: textTheme.titleLarge?.copyWith(color: Colors.white, fontSize: 20),
       iconTheme: const IconThemeData(color: Colors.white),
       actionsIconTheme: const IconThemeData(color: Colors.white),
@@ -205,10 +200,7 @@ ThemeData buildBrandTheme() {
       ),
     ),
     textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(
-        foregroundColor: Brand.green,
-        textStyle: buttonText.copyWith(fontSize: 15),
-      ),
+      style: TextButton.styleFrom(foregroundColor: Brand.green, textStyle: buttonText.copyWith(fontSize: 15)),
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: Brand.green,
@@ -224,11 +216,14 @@ ThemeData buildBrandTheme() {
         textStyle: const WidgetStatePropertyAll(buttonText),
         side: WidgetStatePropertyAll(BorderSide(color: Brand.line)),
         backgroundColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.selected) ? Brand.green : Colors.white),
+          (s) => s.contains(WidgetState.selected) ? Brand.green : Colors.white,
+        ),
         foregroundColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.selected) ? Colors.white : Brand.ink),
+          (s) => s.contains(WidgetState.selected) ? Colors.white : Brand.ink,
+        ),
         iconColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.selected) ? Colors.white : Brand.green),
+          (s) => s.contains(WidgetState.selected) ? Colors.white : Brand.green,
+        ),
       ),
     ),
     chipTheme: ChipThemeData(
@@ -243,9 +238,7 @@ ThemeData buildBrandTheme() {
       surfaceTintColor: Colors.transparent,
       showDragHandle: true,
       dragHandleColor: Brand.line,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
     ),
     dialogTheme: DialogThemeData(
       backgroundColor: Colors.white,
@@ -260,22 +253,16 @@ ThemeData buildBrandTheme() {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
     ),
     dividerTheme: DividerThemeData(color: Brand.line, thickness: 1, space: 24),
-    progressIndicatorTheme: ProgressIndicatorThemeData(
-      color: Brand.green,
-      linearTrackColor: Brand.mint,
-    ),
+    progressIndicatorTheme: ProgressIndicatorThemeData(color: Brand.green, linearTrackColor: Brand.mint),
     switchTheme: SwitchThemeData(
-      thumbColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? Colors.white : null),
-      trackColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? Brand.green : null),
+      thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? Colors.white : null),
+      trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? Brand.green : null),
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: Colors.white,
       indicatorColor: Brand.mint,
       surfaceTintColor: Colors.transparent,
-      labelTextStyle: WidgetStatePropertyAll(
-          textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700)),
+      labelTextStyle: WidgetStatePropertyAll(textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700)),
     ),
   );
 }

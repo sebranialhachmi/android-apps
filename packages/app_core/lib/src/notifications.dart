@@ -25,9 +25,7 @@ class Reminders {
     if (_ready) return;
     tzdata.initializeTimeZones();
     await _plugin.initialize(
-      settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-      ),
+      settings: const InitializationSettings(android: AndroidInitializationSettings('@mipmap/ic_launcher')),
     );
     _ready = true;
   }
@@ -36,18 +34,12 @@ class Reminders {
   /// أول تذكير، وليس عند فتح التطبيق.
   Future<bool> requestPermission() async {
     await init();
-    final android = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
+    final android = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
     return await android?.requestNotificationsPermission() ?? true;
   }
 
   /// يجدول تذكيرًا في وقت محدد. إذا كان الوقت قد مضى لا يفعل شيئًا.
-  Future<void> schedule({
-    required int id,
-    required String title,
-    required String body,
-    required DateTime at,
-  }) async {
+  Future<void> schedule({required int id, required String title, required String body, required DateTime at}) async {
     await init();
     if (!at.isAfter(DateTime.now())) return;
     await _plugin.zonedSchedule(

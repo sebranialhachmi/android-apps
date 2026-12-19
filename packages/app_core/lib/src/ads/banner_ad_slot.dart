@@ -42,8 +42,7 @@ class _BannerAdSlotState extends State<BannerAdSlot> {
     if (_loadedForWidth == width) return;
     _loadedForWidth = width;
 
-    final size =
-        await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width);
+    final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width);
     if (size == null || !mounted) return;
 
     await _ad?.dispose();

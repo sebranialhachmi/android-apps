@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [card_scores, debt_book, countdown_days, subs_tracker, saudi_calcs, bill_split, jamiya, car_care, estimation_calc, vat_calc,
+        app: [kunnash, card_scores, countdown_days, saudi_calcs, jamiya, car_care, estimation_calc, vat_calc,
               elec_bill, lucky_wheel, team_split, loan_calc, savings_goals, fuel_trip, hadith_daily, tasbih, hijri_age, shopping_list]
     defaults:
       run:
@@ -79,12 +79,10 @@ jobs:
           cat > notes.md <<'NOTES'
           افتح هذه الصفحة من هاتفك واضغط على اسم التطبيق لتنزيله، ثم افتح الملف واسمح بالتثبيت.
 
+          - kunnash.apk: كنّاش (المصاريف والديون والاشتراكات وتقسيم الفاتورة)
           - card_scores.apk: حاسبة الصكة
-          - debt_book.apk: دفتر الديون
           - countdown_days.apk: كم باقي
-          - subs_tracker.apk: اشتراكاتي
           - saudi_calcs.apk: حاسبات سعودية
-          - bill_split.apk: تقسيم الفاتورة
           - jamiya.apk: الجمعية
           - car_care.apk: صيانة السيارة
           - estimation_calc.apk: حاسبة الإستيميشن

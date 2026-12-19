@@ -5,6 +5,7 @@
 library;
 
 export 'src/app_config.dart';
+export 'src/lang.dart';
 export 'src/brand.dart';
 export 'src/intro.dart';
 export 'src/ads/ad_ids.dart';

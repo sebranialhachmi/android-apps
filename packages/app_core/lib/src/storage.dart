@@ -24,17 +24,13 @@ class LocalStore {
     try {
       final decoded = jsonDecode(raw);
       if (decoded is! List) return [];
-      return decoded
-          .whereType<Map>()
-          .map((e) => Map<String, dynamic>.from(e))
-          .toList();
+      return decoded.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList();
     } catch (_) {
       return [];
     }
   }
 
-  Future<void> writeList(String key, List<Map<String, dynamic>> items) =>
-      _prefs.setString(key, jsonEncode(items));
+  Future<void> writeList(String key, List<Map<String, dynamic>> items) => _prefs.setString(key, jsonEncode(items));
 
   Map<String, dynamic>? readMap(String key) {
     final raw = _prefs.getString(key);
@@ -47,20 +43,16 @@ class LocalStore {
     }
   }
 
-  Future<void> writeMap(String key, Map<String, dynamic>? value) => value == null
-      ? _prefs.remove(key)
-      : _prefs.setString(key, jsonEncode(value));
+  Future<void> writeMap(String key, Map<String, dynamic>? value) =>
+      value == null ? _prefs.remove(key) : _prefs.setString(key, jsonEncode(value));
 
   String? getString(String key) => _prefs.getString(key);
-  Future<void> setString(String key, String value) =>
-      _prefs.setString(key, value);
-  bool getBool(String key, {bool fallback = false}) =>
-      _prefs.getBool(key) ?? fallback;
+  Future<void> setString(String key, String value) => _prefs.setString(key, value);
+  bool getBool(String key, {bool fallback = false}) => _prefs.getBool(key) ?? fallback;
   Future<void> setBool(String key, bool value) => _prefs.setBool(key, value);
   int getInt(String key, {int fallback = 0}) => _prefs.getInt(key) ?? fallback;
   Future<void> setInt(String key, int value) => _prefs.setInt(key, value);
 }
 
 /// معرّف فريد بسيط دون مكتبات إضافية.
-String newId() =>
-    '${DateTime.now().microsecondsSinceEpoch}${DateTime.now().hashCode & 0xfff}';
+String newId() => '${DateTime.now().microsecondsSinceEpoch}${DateTime.now().hashCode & 0xfff}';

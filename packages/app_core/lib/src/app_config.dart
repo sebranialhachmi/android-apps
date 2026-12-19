@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'ads/ad_ids.dart';
+import 'lang.dart';
 
 /// إعدادات كل تطبيق في مكان واحد.
 ///
@@ -19,7 +20,19 @@ class AppConfig {
     this.icon = Icons.apps_rounded,
     this.tagline,
     this.onboarding = const [],
+    this.appNameEn,
+    this.taglineEn,
+    this.disclaimerEn,
   });
+
+  /// الاسم والجملة والتنبيه بالإنجليزية، للتطبيقات التي تدعم تغيير اللغة.
+  final String? appNameEn;
+  final String? taglineEn;
+  final String? disclaimerEn;
+
+  String get name => CoreLang.isEn ? (appNameEn ?? appName) : appName;
+  String? get taglineText => CoreLang.isEn ? (taglineEn ?? tagline) : tagline;
+  String? get disclaimerText => CoreLang.isEn ? (disclaimerEn ?? disclaimer) : disclaimer;
 
   /// أيقونة التطبيق داخل الواجهة (شاشة البداية والترحيب والإعدادات).
   final IconData icon;
@@ -57,8 +70,7 @@ class AppConfig {
   /// بريد التواصل، يظهر في صفحة الإعدادات إن وضعته.
   final String? contactEmail;
 
-  String get playStoreUrl =>
-      'https://play.google.com/store/apps/details?id=$packageName';
+  String get playStoreUrl => 'https://play.google.com/store/apps/details?id=$packageName';
 }
 
 /// صفحة واحدة من صفحات الترحيب.
