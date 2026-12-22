@@ -1,0 +1,17 @@
+name: cloud_sync
+description: "حساب بالإيميل وحفظ بيانات التطبيق على الخادم (Supabase)، مشترك بين التطبيقات."
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  app_core:
+    path: ../app_core
+  supabase_flutter: ^2.18.5
+
+dev_dependencies:
+  flutter_lints: ^6.0.0

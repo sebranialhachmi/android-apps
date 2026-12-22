@@ -42,7 +42,7 @@ class _RootPageState extends State<RootPage> {
         final titles = [
           appConfig.name,
           tr('مصاريفي', 'My spending'),
-          tr('الصناديق', 'Pots'),
+          tr('الحصالة والصناديق', 'Savings & pots'),
           tr('الديون', 'Debts'),
           tr('اشتراكاتي', 'Subscriptions'),
         ];
@@ -73,6 +73,7 @@ class _RootPageState extends State<RootPage> {
           appBar: AppBar(
             title: Text(titles[_tab]),
             actions: [
+              const ThemeToggleButton(),
               IconButton(
                 tooltip: tr('حسابي والمزيد', 'Account & more'),
                 icon: const Icon(Icons.account_circle_rounded),
@@ -97,9 +98,9 @@ class _RootPageState extends State<RootPage> {
                 label: tr('مصاريفي', 'Spending'),
               ),
               NavigationDestination(
-                icon: const Icon(Icons.inventory_2_outlined),
-                selectedIcon: const Icon(Icons.inventory_2_rounded),
-                label: tr('الصناديق', 'Pots'),
+                icon: const Icon(Icons.savings_outlined),
+                selectedIcon: const Icon(Icons.savings_rounded),
+                label: tr('الحصالة', 'Savings'),
               ),
               NavigationDestination(
                 icon: const Icon(Icons.handshake_outlined),

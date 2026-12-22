@@ -1,4 +1,6 @@
 import 'package:app_core/app_core.dart';
+import 'package:cloud_sync/cloud_sync.dart';
+import 'package:flutter/foundation.dart';
 
 import 'models.dart';
 
@@ -6,8 +8,29 @@ class CarStore {
   CarStore(this._s);
   final LocalStore _s;
 
+  /// يزيد عند استرجاع نسخة من الحساب، لتعيد الصفحة قراءة السيارات.
+  final ValueNotifier<int> revision = ValueNotifier(0);
+
   List<Car> load() => [for (final m in _s.readList('cars')) Car.fromJson(m)];
-  Future<void> save(List<Car> cars) => _s.writeList('cars', [for (final c in cars) c.toJson()]);
+
+  Future<void> save(List<Car> cars) async {
+    await _s.writeList('cars', [for (final c in cars) c.toJson()]);
+    CloudSync.instance.changed();
+  }
+
+  Map<String, dynamic> exportMap() => {'v': 1, 'cars': _s.readList('cars')};
+
+  Future<void> importMap(Map<String, dynamic> m) async {
+    final cars = <Map<String, dynamic>>[];
+    for (final e in (m['cars'] as List? ?? const [])) {
+      try {
+        cars.add(Car.fromJson(Map<String, dynamic>.from(e as Map)).toJson());
+      } catch (_) {}
+    }
+    await _s.writeList('cars', cars);
+    await scheduleReminders(load());
+    revision.value++;
+  }
 }
 
 /// تذكير لكل بند له تاريخ: قبل الموعد بعدد الأيام المختار الساعة 10 صباحًا،

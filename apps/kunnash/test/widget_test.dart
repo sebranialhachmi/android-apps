@@ -50,11 +50,38 @@ void main() {
     expect(d.balance, 5000);
     expect(find.text('5,000 د.إ'), findsWidgets);
 
-    for (final tab in ['مصاريفي', 'الصناديق', 'الديون', 'اشتراكاتي']) {
+    for (final tab in ['مصاريفي', 'الحصالة', 'الديون', 'اشتراكاتي']) {
       await tester.tap(find.text(tab).last);
       await tester.pumpAndSettle();
     }
     expect(find.text('اشتراكاتي'), findsWidgets);
+
+    // الديون: شخص جديد مع مبلغه في نفس الخطوة.
+    await tester.tap(find.text('الديون').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('شخص'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(TextField, 'الاسم'), 'سمير');
+    await tester.enterText(find.widgetWithText(TextField, 'المبلغ'), '1500');
+    await tester.tap(find.text('حفظ'));
+    await tester.pumpAndSettle();
+    expect(d.ledger.people.single.name, 'سمير');
+    expect(d.ledger.balanceOf(d.ledger.people.single.id), 1500);
+    expect(d.balance, 3500);
+
+    // المحفظة: حساب باليورو منفصل عن الرصيد.
+    await tester.tap(find.text('الرئيسية').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('المحفظة'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('حساب أو بطاقة'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(TextField, 'الاسم، مثل: حسابي باليورو'), 'حسابي في فرنسا');
+    await tester.enterText(find.widgetWithText(TextField, 'الرصيد الحالي'), '800');
+    await tester.tap(find.text('حفظ'));
+    await tester.pumpAndSettle();
+    expect(d.accounts.single.balance, 800);
+    expect(d.balance, 3500);
   });
 
   testWidgets('اختيار الإنجليزية يغيّر الواجهة', (tester) async {
@@ -71,7 +98,7 @@ void main() {
     await tester.tap(find.text('Start'));
     await tester.pumpAndSettle();
     expect(find.text('Available balance'), findsOneWidget);
-    for (final tab in ['Spending', 'Pots', 'Debts', 'Subscriptions', 'Home']) {
+    for (final tab in ['Spending', 'Savings', 'Debts', 'Subscriptions', 'Home']) {
       await tester.tap(find.text(tab).last);
       await tester.pumpAndSettle();
     }

@@ -17,6 +17,9 @@ class _BacTabState extends State<BacTab> {
   late String streamId;
   late List<Subject> subjects;
 
+  /// يتغير عند التصفير حتى تُبنى الخانات من جديد فارغة.
+  int _gen = 0;
+
   @override
   void initState() {
     super.initState();
@@ -47,7 +50,7 @@ class _BacTabState extends State<BacTab> {
     final r = weightedAverage(subjects);
     final avg = r.average;
     return ListView(
-      key: ValueKey(streamId),
+      key: ValueKey('$streamId-$_gen'),
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: [
         ResultCard(
@@ -91,13 +94,14 @@ class _BacTabState extends State<BacTab> {
             Expanded(
               child: OutlinedButton.icon(
                 onPressed: () async {
-                  final ok = await confirmDialog(context, title: 'مسح النقاط؟', message: 'نرجع المعاملات الرسمية ونمسح نقاط هذه الشعبة.');
+                  final ok = await confirmDialog(context, title: 'تصفير الخانات؟', message: 'نمسح كل نقاط هذه الشعبة ونرجع المعاملات الرسمية.');
                   if (!ok) return;
                   subjects = bacSubjects(_stream);
+                  _gen++;
                   _save();
                 },
                 icon: const Icon(Icons.restart_alt_rounded),
-                label: const Text('من جديد'),
+                label: const Text('تصفير الخانات'),
               ),
             ),
             const SizedBox(width: 10),

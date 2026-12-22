@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'prefs.dart';
+
 import 'ads/banner_ad_slot.dart';
 import 'app_config.dart';
 import 'brand.dart';
@@ -108,7 +110,7 @@ class BrandBackground extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Brand.mintSoft, Colors.white, Brand.mintSoft],
+          colors: [Brand.mintSoft, Brand.surface, Brand.mintSoft],
           stops: const [0, .55, 1],
         ),
       ),
@@ -428,10 +430,28 @@ class SettingsButton extends StatelessWidget {
   final AppConfig config;
 
   @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      const ThemeToggleButton(),
+      IconButton(
+        tooltip: tr('الإعدادات', 'Settings'),
+        icon: const Icon(Icons.settings_outlined),
+        onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => AboutSettingsPage(config: config))),
+      ),
+    ],
+  );
+}
+
+/// زر سريع للتبديل بين الوضع الليلي والفاتح.
+class ThemeToggleButton extends StatelessWidget {
+  const ThemeToggleButton({super.key});
+
+  @override
   Widget build(BuildContext context) => IconButton(
-    tooltip: tr('الإعدادات', 'Settings'),
-    icon: const Icon(Icons.settings_outlined),
-    onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => AboutSettingsPage(config: config))),
+    tooltip: Brand.isDark ? tr('الوضع الفاتح', 'Light mode') : tr('الوضع الليلي', 'Dark mode'),
+    icon: Icon(Brand.isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded),
+    onPressed: () => CorePrefs.setTheme(Brand.isDark ? 'light' : 'dark'),
   );
 }
 

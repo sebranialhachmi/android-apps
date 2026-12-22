@@ -109,8 +109,16 @@ class Ledger {
   }
 }
 
-/// رقم دولي لرابط واتساب. يفهم الأرقام السعودية المحلية (05...) والأرقام التي تبدأ بـ + أو 00.
-String? whatsappNumber(String raw, {String defaultCountryCode = '966'}) {
+/// مفتاح الدولة حسب عملة المستخدم، للأرقام المحلية التي تبدأ بـ 0.
+const dialCodeByCurrency = {
+  'DZD': '213', 'MAD': '212', 'TND': '216', 'LYD': '218', 'EGP': '20', 'SDG': '249', //
+  'SAR': '966', 'AED': '971', 'KWD': '965', 'QAR': '974', 'BHD': '973', 'OMR': '968',
+  'JOD': '962', 'IQD': '964', 'SYP': '963', 'LBP': '961', 'YER': '967', 'MRU': '222',
+  'USD': '1', 'CAD': '1', 'GBP': '44', 'TRY': '90', 'EUR': '33',
+};
+
+/// رقم دولي لرابط واتساب. الرقم المحلي (0...) يأخذ مفتاح دولة المستخدم، والأرقام التي تبدأ بـ + أو 00 تبقى كما هي.
+String? whatsappNumber(String raw, {String defaultCountryCode = '213'}) {
   final digits = raw.replaceAll(RegExp(r'[^0-9+]'), '');
   if (digits.isEmpty) return null;
   if (digits.startsWith('+')) return digits.substring(1);

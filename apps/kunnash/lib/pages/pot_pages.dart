@@ -38,8 +38,8 @@ class PotsTab extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       tr(
-                        'ما تحطه في صندوق ينقص من رصيدك، وتصرف منه وقت الحاجة.',
-                        'Money you put in a pot leaves your balance until you need it.',
+                        'حصالة لهدف (جوال، سفر، عمرة) أو صندوق لحاجة (علاج، طوارئ). ما تحطه فيها ينقص من رصيدك حتى تحتاجه.',
+                        'A savings goal (phone, travel) or a pot for a need (medical, emergency). Money here leaves your balance until you need it.',
                       ),
                       style: t.bodySmall?.copyWith(color: Colors.white70),
                     ),
@@ -54,9 +54,9 @@ class PotsTab extends StatelessWidget {
         if (d.pots.isEmpty)
           EmptyState(
             icon: Icons.medical_services_rounded,
-            title: tr('ابدأ بصندوق', 'Start a pot'),
+            title: tr('ابدأ بحصالة أو صندوق', 'Start a savings goal or pot'),
             subtitle: tr(
-              'مثل صندوق للعلاج أو للطوارئ أو للسفر، وحط فيه مبلغ كل شهر.',
+              'حدّد هدفًا ومبلغًا تجمعه، أو صندوقًا للعلاج أو الطوارئ، وحط فيه كل شهر.',
               'A pot for medical bills, emergencies or travel. Add to it every month.',
             ),
           ),

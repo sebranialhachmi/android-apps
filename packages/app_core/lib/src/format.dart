@@ -8,9 +8,9 @@ class Fmt {
   static final _int = NumberFormat('#,##0', 'en');
 
   /// رمز العملة الافتراضي، ويغيّره التطبيق الذي يدعم اختيار العملة.
-  static String currency = 'ر.س';
+  static String currency = '';
 
-  static String money(num value, [String? currency]) => '${_money.format(value)} ${currency ?? Fmt.currency}';
+  static String money(num value, [String? currency]) => '${_money.format(value)} ${currency ?? Fmt.currency}'.trim();
 
   static String number(num value) => _money.format(value);
 

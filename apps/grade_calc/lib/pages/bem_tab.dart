@@ -13,6 +13,7 @@ class BemTab extends StatefulWidget {
 }
 
 class _BemTabState extends State<BemTab> {
+  int _gen = 0;
   late List<Subject> subjects;
   double? annual;
 
@@ -47,6 +48,7 @@ class _BemTabState extends State<BemTab> {
       sub = 'دون 10: اكتب معدلك السنوي لنحسب معدل الإنقاذ';
     }
     return ListView(
+      key: ValueKey(_gen),
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: [
         ResultCard(
@@ -91,15 +93,16 @@ class _BemTabState extends State<BemTab> {
         const SizedBox(height: 8),
         OutlinedButton.icon(
           onPressed: () async {
-            final ok = await confirmDialog(context, title: 'مسح النقاط؟');
+            final ok = await confirmDialog(context, title: 'تصفير الخانات؟', message: 'نمسح كل النقاط والمعدل السنوي.');
             if (!ok) return;
             subjects = bemSubjects();
             annual = null;
             widget.store.setString('bem_annual', '');
+            _gen++;
             _save();
           },
           icon: const Icon(Icons.restart_alt_rounded),
-          label: const Text('من جديد'),
+          label: const Text('تصفير الخانات'),
         ),
         const SizedBox(height: 10),
         Text('مجموع المعاملات 25 (و27 مع الأمازيغية). التربية التشكيلية والموسيقية بلا معامل: تُضاف النقاط فوق 10 فقط. من لم ينجح في الشهادة ينتقل إن بلغ (معدل الشهادة + المعدل السنوي) ÷ 2 عشرة.',

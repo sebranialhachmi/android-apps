@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import 'catalog.dart';
 import 'debts.dart';
+import 'extras.dart';
 import 'models.dart';
 import 'split.dart';
 import 'subs.dart';
@@ -25,6 +26,9 @@ class AppData extends ChangeNotifier {
   late Ledger ledger;
   late List<Subscription> subs;
   late List<Group> groups;
+  late List<ShopItem> shopping;
+  late List<Note> notes;
+  late List<Account> accounts;
 
   List<T> _list<T>(String key, T Function(Map<String, dynamic>) f) {
     final out = <T>[];
@@ -46,6 +50,9 @@ class AppData extends ChangeNotifier {
     ledger = Ledger(people: _list('people', Person.fromJson), entries: _list('debt_entries', DebtEntry.fromJson));
     subs = _list('subs', Subscription.fromJson);
     groups = _list('groups', Group.fromJson);
+    shopping = _list('shopping', ShopItem.fromJson);
+    notes = _list('notes', Note.fromJson);
+    accounts = _list('accounts', Account.fromJson);
     applyPrefs();
   }
 
@@ -59,7 +66,7 @@ class AppData extends ChangeNotifier {
   VoidCallback? onSaved;
 
   /// هل في الهاتف بيانات فعلية (غير الإعدادات)؟
-  bool get hasRecords => txns.isNotEmpty || pots.isNotEmpty || ledger.people.isNotEmpty || subs.isNotEmpty || groups.isNotEmpty;
+  bool get hasRecords => txns.isNotEmpty || pots.isNotEmpty || ledger.people.isNotEmpty || subs.isNotEmpty || groups.isNotEmpty || shopping.isNotEmpty || notes.isNotEmpty || accounts.isNotEmpty;
 
   Future<void> save() async {
     notifyListeners();
@@ -74,6 +81,9 @@ class AppData extends ChangeNotifier {
       _s.writeList('debt_entries', ledger.entries.map((e) => e.toJson()).toList()),
       _s.writeList('subs', subs.map((e) => e.toJson()).toList()),
       _s.writeList('groups', groups.map((e) => e.toJson()).toList()),
+      _s.writeList('shopping', shopping.map((e) => e.toJson()).toList()),
+      _s.writeList('notes', notes.map((e) => e.toJson()).toList()),
+      _s.writeList('accounts', accounts.map((e) => e.toJson()).toList()),
     ]);
   }
 
@@ -204,6 +214,9 @@ class AppData extends ChangeNotifier {
     ledger = Ledger();
     subs = [];
     groups = [];
+    shopping = [];
+    notes = [];
+    accounts = [];
     applyPrefs();
     await save();
   }
@@ -221,8 +234,10 @@ class AppData extends ChangeNotifier {
     }
 
     final lang = profile.language;
+    final photo = profile.photo;
     profile = Profile.fromJson(Map<String, dynamic>.from(m['profile'] as Map? ?? const {}));
     profile.language = lang; // لغة الهاتف الحالية تبقى
+    profile.photo = photo; // الصورة ملف على هذا الهاتف
     final cats = list('categories', TxnCategory.fromJson);
     categories = cats.isEmpty ? TxnCategory.defaults() : cats;
     txns = list('txns', Txn.fromJson);
@@ -230,6 +245,9 @@ class AppData extends ChangeNotifier {
     ledger = Ledger(people: list('people', Person.fromJson), entries: list('debt_entries', DebtEntry.fromJson));
     subs = list('subs', Subscription.fromJson);
     groups = list('groups', Group.fromJson);
+    shopping = list('shopping', ShopItem.fromJson);
+    notes = list('notes', Note.fromJson);
+    accounts = list('accounts', Account.fromJson);
     isSetUp = true;
     applyPrefs();
     await save();
@@ -245,17 +263,11 @@ class AppData extends ChangeNotifier {
         'debt_entries': ledger.entries.map((e) => e.toJson()).toList(),
         'subs': subs.map((e) => e.toJson()).toList(),
         'groups': groups.map((e) => e.toJson()).toList(),
+        'shopping': shopping.map((e) => e.toJson()).toList(),
+        'notes': notes.map((e) => e.toJson()).toList(),
+        'accounts': accounts.map((e) => e.toJson()).toList(),
       };
 
   /// للنسخ الاحتياطي: كل البيانات كنص JSON.
-  String exportJson() => const JsonEncoder.withIndent(' ').convert({
-    'profile': profile.toJson(),
-    'categories': categories.map((e) => e.toJson()).toList(),
-    'txns': txns.map((e) => e.toJson()).toList(),
-    'pots': pots.map((e) => e.toJson()).toList(),
-    'people': ledger.people.map((e) => e.toJson()).toList(),
-    'debt_entries': ledger.entries.map((e) => e.toJson()).toList(),
-    'subs': subs.map((e) => e.toJson()).toList(),
-    'groups': groups.map((e) => e.toJson()).toList(),
-  });
+  String exportJson() => const JsonEncoder.withIndent(' ').convert(exportMap());
 }

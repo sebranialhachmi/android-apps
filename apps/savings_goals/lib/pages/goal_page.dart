@@ -130,7 +130,7 @@ class _GoalPageState extends State<GoalPage> {
         ],
         if (!g.done && g.deadline != null && g.monthsLeft(now) == 0) ...[
           const SizedBox(height: 10),
-          const Text('فات موعد الهدف. عدّله لتحسب المبلغ الشهري من جديد.', textAlign: TextAlign.center, style: TextStyle(color: Brand.inkSoft)),
+          Text('فات موعد الهدف. عدّله لتحسب المبلغ الشهري من جديد.', textAlign: TextAlign.center, style: TextStyle(color: Brand.inkSoft)),
         ],
         const SizedBox(height: 16),
         Row(children: [
@@ -146,7 +146,7 @@ class _GoalPageState extends State<GoalPage> {
         SectionTitle('السجل (${g.entries.length})'),
         const SizedBox(height: 8),
         if (g.entries.isEmpty)
-          const Padding(
+          Padding(
             padding: EdgeInsets.all(16),
             child: Text('لا توجد إيداعات بعد.', textAlign: TextAlign.center, style: TextStyle(color: Brand.inkSoft)),
           ),

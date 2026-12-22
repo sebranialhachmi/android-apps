@@ -2,6 +2,7 @@ import 'package:app_core/app_core.dart';
 import 'package:flutter/material.dart';
 
 const appConfig = AppConfig(
+  usesCurrency: true,
   appName: 'الجمعية',
   packageName: 'com.bilalapps.jamiya',
   privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/jamiya.md',

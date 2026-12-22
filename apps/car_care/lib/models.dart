@@ -13,15 +13,15 @@ class KindInfo {
   final int? months;
   final int? km;
 
-  /// بند له تاريخ انتهاء فقط (مثل الاستمارة والتأمين) يُكتب يدويًا.
+  /// بند له تاريخ انتهاء فقط (مثل رخصة السير والتأمين) يُكتب يدويًا.
   final bool expiry;
 }
 
 const kindInfo = <ItemKind, KindInfo>{
   ItemKind.oil: KindInfo('تغيير الزيت', Icons.oil_barrel_outlined, months: 6, km: 5000),
-  ItemKind.tyres: KindInfo('الكفرات', Icons.tire_repair, months: 48, km: 40000),
-  ItemKind.inspection: KindInfo('الفحص الدوري', Icons.fact_check_outlined, expiry: true),
-  ItemKind.registration: KindInfo('تجديد الاستمارة', Icons.badge_outlined, expiry: true),
+  ItemKind.tyres: KindInfo('الإطارات', Icons.tire_repair, months: 48, km: 40000),
+  ItemKind.inspection: KindInfo('الفحص التقني', Icons.fact_check_outlined, expiry: true),
+  ItemKind.registration: KindInfo('رخصة السير (البطاقة الرمادية)', Icons.badge_outlined, expiry: true),
   ItemKind.insurance: KindInfo('التأمين', Icons.verified_user_outlined, expiry: true),
   ItemKind.battery: KindInfo('البطارية', Icons.battery_charging_full, months: 24),
   ItemKind.brakes: KindInfo('الفرامل', Icons.do_not_step, km: 30000),

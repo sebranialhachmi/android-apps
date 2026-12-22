@@ -78,4 +78,26 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('أضف مادة'), findsOneWidget);
   });
+
+  testWidgets('تصفير الخانات يفرّغ النقاط', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({});
+    LocalStore.resetForTests();
+    final store = await LocalStore.open();
+    await tester.pumpWidget(MaterialApp(home: Directionality(textDirection: TextDirection.rtl, child: RootPage(store: store))));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField).first, '17');
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(TextFormField, '17'), findsOneWidget);
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('تصفير الخانات'), 300, scrollable: find.byType(Scrollable).first);
+    await tester.tap(find.text('تصفير الخانات'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('نعم').last);
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(TextFormField, '17'), findsNothing);
+  });
 }

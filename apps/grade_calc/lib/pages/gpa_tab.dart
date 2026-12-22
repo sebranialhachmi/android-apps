@@ -17,6 +17,7 @@ class _GpaTabState extends State<GpaTab> {
   late List<Course> courses;
   double? prevGpa;
   double? prevHours;
+  int _gen = 0;
 
   @override
   void initState() {
@@ -43,6 +44,7 @@ class _GpaTabState extends State<GpaTab> {
     final shown = r.cumulative;
     final hasPrev = prevGpa != null && (prevHours ?? 0) > 0;
     return ListView(
+      key: ValueKey(_gen),
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: [
         ResultCard(
@@ -122,6 +124,20 @@ class _GpaTabState extends State<GpaTab> {
           icon: const Icon(Icons.add_rounded),
           label: const Text('أضف مادة'),
         ),
+        const SizedBox(height: 6),
+        OutlinedButton.icon(
+          onPressed: () async {
+            final ok = await confirmDialog(context, title: 'تصفير الخانات؟', message: 'نمسح المواد والمعدل السابق.');
+            if (!ok) return;
+            courses = [Course(), Course()];
+            prevGpa = null;
+            prevHours = null;
+            _gen++;
+            _save();
+          },
+          icon: const Icon(Icons.restart_alt_rounded),
+          label: const Text('تصفير الخانات'),
+        ),
         const SizedBox(height: 16),
         const SectionTitle('المعدل التراكمي السابق (اختياري)'),
         Card(
@@ -171,7 +187,7 @@ class _GpaTabState extends State<GpaTab> {
           ),
         ),
         const SizedBox(height: 6),
-        Text('سلم الدرجات الشائع في الجامعات السعودية. قد تختلف جامعتك قليلًا، فراجع دليلها.', style: t.bodySmall, textAlign: TextAlign.center),
+        Text('سلّم الدرجات الشائع في الجامعات التي تعتمد نظام الساعات (من 4 أو 5). قد تختلف جامعتك قليلًا، فراجع دليلها.', style: t.bodySmall, textAlign: TextAlign.center),
       ],
     );
   }

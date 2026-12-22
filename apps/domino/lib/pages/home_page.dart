@@ -306,7 +306,11 @@ class SetupView extends StatefulWidget {
 class _SetupViewState extends State<SetupView> {
   // 0 = فريقان، 2/3/4 = لاعبون
   late int _mode = widget.store.getInt('mode', fallback: 0);
-  late int _target = widget.store.getInt('target', fallback: 101);
+  late int _target = () {
+    // الحدود القديمة (101، 151…) تصير 100، 150…
+    final v = widget.store.getInt('target', fallback: 100);
+    return const [51, 101, 151, 201, 301].contains(v) ? v - 1 : v;
+  }();
   late final List<TextEditingController> _names = [
     for (var i = 0; i < 4; i++) TextEditingController(text: widget.store.getString('name$i') ?? ''),
   ];
@@ -372,10 +376,10 @@ class _SetupViewState extends State<SetupView> {
       const SectionTitle('الحد للفوز'),
       const SizedBox(height: 8),
       Wrap(spacing: 8, runSpacing: 8, children: [
-        for (final v in [51, 101, 151, 201, 301]) ChoiceChip(label: Text('$v'), selected: _target == v, onSelected: (_) => setState(() => _target = v)),
+        for (final v in [50, 100, 150, 200, 300]) ChoiceChip(label: Text('$v'), selected: _target == v, onSelected: (_) => setState(() => _target = v)),
         ActionChip(
           avatar: const Icon(Icons.edit_rounded, size: 18),
-          label: Text([51, 101, 151, 201, 301].contains(_target) ? 'رقم آخر' : '$_target'),
+          label: Text([50, 100, 150, 200, 300].contains(_target) ? 'رقم آخر' : '$_target'),
           onPressed: () async {
             _custom.text = '';
             final v = await showDialog<int>(

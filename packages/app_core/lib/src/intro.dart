@@ -3,6 +3,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_config.dart';
 import 'brand.dart';
+import 'first_setup.dart';
+import 'prefs.dart';
 import 'lang.dart';
 import 'widgets.dart';
 
@@ -20,16 +22,21 @@ class AppEntry extends StatefulWidget {
   State<AppEntry> createState() => _AppEntryState();
 }
 
-enum _Stage { splash, onboarding, home }
+enum _Stage { splash, onboarding, setup, home }
+
+/// دخل المستخدم التطبيق مرة في هذه الجلسة (لا نعيد شاشة البداية عند تبديل المظهر).
+bool _enteredOnce = false;
 
 class _AppEntryState extends State<AppEntry> {
-  _Stage _stage = _Stage.splash;
+  _Stage _stage = _enteredOnce ? _Stage.home : _Stage.splash;
   bool _onboarded = true;
+
+  bool get _needsSetup => (widget.config.usesCurrency && !CorePrefs.currencyChosen) || (widget.config.englishReady && !CorePrefs.languageChosen);
 
   @override
   void initState() {
     super.initState();
-    _prepare();
+    if (!_enteredOnce) _prepare();
   }
 
   Future<void> _prepare() async {
@@ -39,21 +46,35 @@ class _AppEntryState extends State<AppEntry> {
     _onboarded = prefs.getBool(_onboardedKey) ?? false;
     if (!mounted) return;
     setState(() {
-      _stage = (!_onboarded && widget.config.onboarding.isNotEmpty) ? _Stage.onboarding : _Stage.home;
+      _stage = (!_onboarded && widget.config.onboarding.isNotEmpty)
+          ? _Stage.onboarding
+          : (_needsSetup ? _Stage.setup : _Stage.home);
+      if (_stage == _Stage.home) _enteredOnce = true;
     });
   }
 
   Future<void> _finishOnboarding() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_onboardedKey, true);
-    if (mounted) setState(() => _stage = _Stage.home);
+    if (mounted) {
+      setState(() {
+        _stage = _needsSetup ? _Stage.setup : _Stage.home;
+        if (_stage == _Stage.home) _enteredOnce = true;
+      });
+    }
   }
+
+  void _finishSetup() => setState(() {
+        _stage = _Stage.home;
+        _enteredOnce = true;
+      });
 
   @override
   Widget build(BuildContext context) {
     final child = switch (_stage) {
       _Stage.splash => SplashScreen(config: widget.config),
       _Stage.onboarding => OnboardingScreen(config: widget.config, onDone: _finishOnboarding),
+      _Stage.setup => FirstSetupScreen(config: widget.config, onDone: _finishSetup),
       _Stage.home => widget.home,
     };
     return AnimatedSwitcher(
@@ -243,7 +264,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     // الرسم داخل الترويسة الخضراء، والنص يبدأ تحتها مباشرة.
     final artH = (headerH - MediaQuery.paddingOf(context).top - 56 - 40).clamp(160.0, 320.0);
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Brand.surface,
       body: Stack(
         children: [
           // ترويسة خضراء منحنية في الأعلى.
@@ -415,7 +436,7 @@ class _Art extends StatelessWidget {
             width: 120,
             height: 120,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Brand.surface,
               borderRadius: BorderRadius.circular(36),
               boxShadow: [
                 BoxShadow(color: Colors.black.withValues(alpha: .10), blurRadius: 30, offset: const Offset(0, 16)),
@@ -432,7 +453,7 @@ class _Art extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Brand.surface,
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: Brand.softShadow(2),
               ),

@@ -112,37 +112,79 @@ class _PersonTile extends StatelessWidget {
 Future<void> showPersonSheet(BuildContext context, AppData d, {Person? edit}) async {
   final name = TextEditingController(text: edit?.name ?? '');
   final phone = TextEditingController(text: edit?.phone ?? '');
+  final amount = TextEditingController();
+  final note = TextEditingController();
+  var kind = DebtKind.gave;
+  var wallet = true;
   final ok = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
-    builder: (ctx) => Padding(
-      padding: EdgeInsets.fromLTRB(20, 0, 20, MediaQuery.viewInsetsOf(ctx).bottom + 20),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(edit == null ? tr('شخص جديد', 'New person') : tr('تعديل', 'Edit'), style: Theme.of(ctx).textTheme.titleLarge),
-          const SizedBox(height: 12),
-          TextField(
-            controller: name,
-            autofocus: true,
-            decoration: InputDecoration(labelText: tr('الاسم', 'Name')),
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, set) => Padding(
+        padding: EdgeInsets.fromLTRB(20, 0, 20, MediaQuery.viewInsetsOf(ctx).bottom + 20),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(edit == null ? tr('شخص جديد', 'New person') : tr('تعديل', 'Edit'), style: Theme.of(ctx).textTheme.titleLarge),
+              const SizedBox(height: 12),
+              TextField(
+                controller: name,
+                autofocus: true,
+                decoration: InputDecoration(labelText: tr('الاسم', 'Name')),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: phone,
+                keyboardType: TextInputType.phone,
+                decoration: InputDecoration(labelText: tr('رقم الجوال (اختياري)', 'Phone (optional)')),
+              ),
+              if (edit == null) ...[
+                const SizedBox(height: 16),
+                // الدين الأول مباشرة، بلا الدخول إلى صفحة الشخص.
+                SegmentedButton<DebtKind>(
+                  segments: [
+                    ButtonSegment(value: DebtKind.gave, label: Text(tr('أعطيته', 'I gave'))),
+                    ButtonSegment(value: DebtKind.got, label: Text(tr('أعطاني', 'He gave me'))),
+                  ],
+                  selected: {kind},
+                  showSelectedIcon: false,
+                  onSelectionChanged: (s) => set(() => kind = s.first),
+                ),
+                const SizedBox(height: 10),
+                AmountField(controller: amount, color: kind == DebtKind.gave ? _gaveColor : _gotColor),
+                const SizedBox(height: 10),
+                TextField(controller: note, decoration: InputDecoration(labelText: tr('ملاحظة (اختياري)', 'Note (optional)'))),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  value: wallet,
+                  onChanged: (v) => set(() => wallet = v),
+                  title: Text(
+                    kind == DebtKind.gave
+                        ? tr('خرج المبلغ من رصيدي', 'It came out of my balance')
+                        : tr('دخل المبلغ في رصيدي', 'It went into my balance'),
+                  ),
+                ),
+                Text(tr('اترك المبلغ فارغًا إن أردت إضافة الشخص فقط.', 'Leave the amount empty to add the person only.'),
+                    style: Theme.of(ctx).textTheme.bodySmall),
+              ],
+              const SizedBox(height: 14),
+              FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(tr('حفظ', 'Save'))),
+            ],
           ),
-          const SizedBox(height: 10),
-          TextField(
-            controller: phone,
-            keyboardType: TextInputType.phone,
-            decoration: InputDecoration(labelText: tr('رقم الجوال (اختياري)', 'Phone (optional)')),
-          ),
-          const SizedBox(height: 14),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(tr('حفظ', 'Save'))),
-        ],
+        ),
       ),
     ),
   );
   if (ok != true || name.text.trim().isEmpty) return;
   if (edit == null) {
-    d.ledger.people.add(Person(name: name.text.trim(), phone: phone.text.trim()));
+    final p = Person(name: name.text.trim(), phone: phone.text.trim());
+    d.ledger.people.add(p);
+    final v = Fmt.parse(amount.text) ?? 0;
+    if (v > 0) {
+      d.ledger.entries.add(DebtEntry(personId: p.id, kind: kind, amount: v, note: note.text.trim(), wallet: wallet));
+    }
   } else {
     edit
       ..name = name.text.trim()
@@ -241,7 +283,7 @@ class PersonPage extends StatelessWidget {
       builder: (context, _) {
         final b = data.ledger.balanceOf(person.id);
         final entries = data.ledger.entriesOf(person.id);
-        final wa = whatsappNumber(person.phone);
+        final wa = whatsappNumber(person.phone, defaultCountryCode: dialCodeByCurrency[data.profile.currency] ?? '');
         return Scaffold(
           appBar: GradientAppBarFrame(
             child: AppBar(

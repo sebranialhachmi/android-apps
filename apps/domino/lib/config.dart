@@ -15,7 +15,7 @@ const appConfig = AppConfig(
     OnboardingItem(
       icon: Icons.groups_rounded,
       title: 'فرق أو أفراد',
-      body: 'فريقين، أو لاعبين، أو 3، أو 4. اكتب الأسماء واختر الحد: 101 أو 151 أو 201.',
+      body: 'فريقين، أو لاعبين، أو 3، أو 4. اكتب الأسماء واختر الحد: 50 أو 100 أو 150 أو 200 أو 300.',
     ),
     OnboardingItem(
       icon: Icons.touch_app_rounded,

@@ -114,16 +114,20 @@ class Pot {
 class Profile {
   Profile({
     this.name = '',
-    this.currency = 'SAR',
+    String? currency,
     this.language = 'ar',
+    this.photo,
     this.income = 0,
     this.payday = 1,
     this.autoSalary = false,
     this.lastSalary,
-  });
+  }) : currency = currency ?? CorePrefs.guessCurrency();
 
   String name;
   String currency;
+
+  /// مسار الصورة الشخصية على الهاتف (لا تُرفع إلى الحساب).
+  String? photo;
   String language;
 
   /// الراتب أو الدخل الشهري المعتاد.
@@ -146,15 +150,17 @@ class Profile {
     'pay': payday,
     'auto': autoSalary,
     'last': lastSalary,
+    'photo': photo,
   };
   factory Profile.fromJson(Map<String, dynamic> j) => Profile(
     name: j['name'] as String? ?? '',
-    currency: j['cur'] as String? ?? 'SAR',
+    currency: j['cur'] as String?,
     language: j['lang'] as String? ?? 'ar',
     income: _n(j['inc']),
     payday: ((j['pay'] as num?)?.toInt() ?? 1).clamp(1, 28),
     autoSalary: j['auto'] == true,
     lastSalary: j['last'] as String?,
+    photo: j['photo'] as String?,
   );
 }
 

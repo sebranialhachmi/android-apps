@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:cloud_sync/cloud_sync.dart';
 import 'package:flutter/material.dart';
 
 import '../config.dart';
@@ -16,12 +17,21 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  late final List<Car> _cars = widget.store.load();
+  late List<Car> _cars = widget.store.load();
 
   @override
   void initState() {
     super.initState();
     if (widget.scheduleOnOpen) scheduleReminders(_cars);
+    widget.store.revision.addListener(_reload);
+  }
+
+  void _reload() => setState(() => _cars = widget.store.load());
+
+  @override
+  void dispose() {
+    widget.store.revision.removeListener(_reload);
+    super.dispose();
   }
 
   Future<void> _persist([Set<String> removed = const {}]) async {
@@ -85,12 +95,19 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         title: Text(appConfig.appName),
         actions: [
-          IconButton(
-            tooltip: 'الإعدادات',
-            icon: const Icon(Icons.settings_outlined),
-            onPressed: () => Navigator.push(context,
-                MaterialPageRoute(builder: (_) => AboutSettingsPage(config: appConfig))),
-          ),
+          if (CloudSync.instance.enabled)
+            ListenableBuilder(
+              listenable: CloudSync.instance,
+              builder: (context, _) => IconButton(
+                tooltip: CloudSync.instance.signedIn ? 'حسابي' : 'أنشئ حسابًا',
+                icon: Icon(CloudSync.instance.signedIn ? Icons.cloud_done_rounded : Icons.account_circle_outlined),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => CloudAccountPage(hasLocalData: () => widget.store.load().isNotEmpty)),
+                ),
+              ),
+            ),
+          SettingsButton(config: appConfig),
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
@@ -102,7 +119,7 @@ class _HomePageState extends State<HomePage> {
           ? const EmptyState(
               icon: Icons.directions_car_outlined,
               title: 'أضف سيارتك',
-              subtitle: 'تابع الزيت والكفرات والفحص الدوري والاستمارة والتأمين، وخذ تذكيرًا قبل الموعد.',
+              subtitle: 'تابع الزيت والإطارات والفحص التقني ورخصة السير والتأمين، وخذ تذكيرًا قبل الموعد.',
             )
           : ListView(padding: const EdgeInsets.fromLTRB(8, 8, 8, 96), children: [
               for (final c in _cars) _tile(c, now),

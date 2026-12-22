@@ -6,6 +6,8 @@ import 'package:url_launcher/url_launcher.dart';
 import 'ads/ads_service.dart';
 import 'app_config.dart';
 import 'brand.dart';
+import 'first_setup.dart';
+import 'prefs.dart';
 import 'lang.dart';
 import 'widgets.dart';
 
@@ -40,7 +42,7 @@ class AboutSettingsPage extends StatelessWidget {
                     Container(
                       width: 60,
                       height: 60,
-                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
+                      decoration: BoxDecoration(color: Brand.surface, borderRadius: BorderRadius.circular(18)),
                       child: config.mark(34, color: Brand.green),
                     ),
                     const SizedBox(width: 16),
@@ -64,6 +66,44 @@ class AboutSettingsPage extends StatelessWidget {
                 ),
               ),
               if (extra.isNotEmpty) ...[const SizedBox(height: 20), _Group(children: extra)],
+              const SizedBox(height: 20),
+              _Group(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(tr('المظهر', 'Appearance'), style: theme.textTheme.titleSmall),
+                        const SizedBox(height: 8),
+                        const ThemePicker(),
+                        if (config.englishReady) ...[
+                          const SizedBox(height: 16),
+                          Text(tr('اللغة', 'Language'), style: theme.textTheme.titleSmall),
+                          const SizedBox(height: 8),
+                          const LanguagePicker(),
+                        ],
+                        if (config.usesCurrency) ...[
+                          const SizedBox(height: 16),
+                          Text(tr('العملة', 'Currency'), style: theme.textTheme.titleSmall),
+                          const SizedBox(height: 8),
+                          ValueListenableBuilder<String>(
+                            valueListenable: CorePrefs.currency,
+                            builder: (context, code, _) => DropdownButtonFormField<String>(
+                              initialValue: code,
+                              isExpanded: true,
+                              items: [for (final c in coreCurrencies) DropdownMenuItem(value: c.code, child: Text('${c.name} (${c.symbol})'))],
+                              onChanged: (v) {
+                                if (v != null) CorePrefs.setCurrency(v);
+                              },
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
               const SizedBox(height: 20),
               _Group(
                 children: [
@@ -131,7 +171,7 @@ class AboutSettingsPage extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.lock_outline_rounded, size: 16, color: Brand.inkSoft),
+                  Icon(Icons.lock_outline_rounded, size: 16, color: Brand.inkSoft),
                   const SizedBox(width: 6),
                   Flexible(
                     child: Text(
@@ -162,7 +202,7 @@ class _Group extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 6),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Brand.surface,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(color: Brand.line),
         boxShadow: Brand.softShadow(),

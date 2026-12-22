@@ -18,7 +18,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final _amount = TextEditingController();
   late bool _extract = widget.store.getBool('extract');
-  late double _rate = double.tryParse(widget.store.getString('rate') ?? '') ?? 0.15;
+  late double _rate = double.tryParse(widget.store.getString('rate') ?? '') ?? defaultVatRate();
   late List<Map<String, dynamic>> _history = widget.store.readList('history');
 
   @override
@@ -64,6 +64,24 @@ class _HomePageState extends State<HomePage> {
         children: [
           for (final e in vatRates.entries)
             SimpleDialogOption(onPressed: () => Navigator.pop(c, e.key), child: Text(e.value)),
+          SimpleDialogOption(
+            onPressed: () async {
+              final t = TextEditingController();
+              final v = await showDialog<double>(
+                context: c,
+                builder: (d) => AlertDialog(
+                  title: const Text('نسبة أخرى %'),
+                  content: TextField(controller: t, autofocus: true, keyboardType: const TextInputType.numberWithOptions(decimal: true)),
+                  actions: [
+                    TextButton(onPressed: () => Navigator.pop(d), child: const Text('إلغاء')),
+                    FilledButton(onPressed: () => Navigator.pop(d, (Fmt.parse(t.text) ?? 0) / 100), child: const Text('حفظ')),
+                  ],
+                ),
+              );
+              if (c.mounted) Navigator.pop(c, v);
+            },
+            child: const Text('نسبة أخرى…'),
+          ),
         ],
       ),
     );

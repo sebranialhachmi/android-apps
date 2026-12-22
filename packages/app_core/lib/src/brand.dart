@@ -7,8 +7,14 @@ abstract final class Brand {
 
   static _Palette _p = _Palette.green;
 
-  /// يضبط ألوان التطبيق من لونه الأساسي. يُستدعى مرة عند التشغيل من CoreApp.
-  static void use(Color seed) => _p = seed.toARGB32() == defaultSeed.toARGB32() ? _Palette.green : _Palette.from(seed);
+  /// الوضع الداكن مفعّل.
+  static bool isDark = false;
+
+  /// يضبط ألوان التطبيق من لونه الأساسي، فاتحة أو داكنة. يُستدعى من CoreApp.
+  static void use(Color seed, {bool dark = false}) {
+    isDark = dark;
+    _p = !dark && seed.toARGB32() == defaultSeed.toARGB32() ? _Palette.green : _Palette.from(seed, dark: dark);
+  }
 
   static Color get green => _p.primary;
   static Color get greenDark => _p.dark;
@@ -18,8 +24,11 @@ abstract final class Brand {
   static Color get mintSoft => _p.mintSoft;
   static Color get background => _p.background;
   static Color get line => _p.line;
-  static const ink = Color(0xFF14201B);
-  static const inkSoft = Color(0xFF5E6A65);
+  static Color get ink => isDark ? const Color(0xFFE9EFEC) : const Color(0xFF14201B);
+  static Color get inkSoft => isDark ? const Color(0xFFA3B0AA) : const Color(0xFF5E6A65);
+
+  /// لون البطاقات والحقول والقوائم (أبيض في الفاتح).
+  static Color get surface => _p.surface;
   static const gold = Color(0xFFF2B33D);
 
   /// تدرج الترويسات والأزرار البارزة.
@@ -64,7 +73,7 @@ abstract final class Brand {
 
 /// الثيم الموحد: أبيض مع لمسات خضراء، زوايا دائرية، وخط Tajawal.
 ThemeData buildBrandTheme() {
-  final base = ColorScheme.fromSeed(seedColor: Brand.green);
+  final base = ColorScheme.fromSeed(seedColor: Brand.green, brightness: Brand.isDark ? Brightness.dark : Brightness.light);
   final scheme = base.copyWith(
     primary: Brand.green,
     onPrimary: Colors.white,
@@ -75,21 +84,21 @@ ThemeData buildBrandTheme() {
     secondaryContainer: Brand.mintSoft,
     onSecondaryContainer: Brand.greenDeep,
     tertiary: Brand.gold,
-    surface: Colors.white,
+    surface: Brand.surface,
     onSurface: Brand.ink,
     onSurfaceVariant: Brand.inkSoft,
-    surfaceContainerLowest: Colors.white,
-    surfaceContainerLow: const Color(0xFFF8FCFA),
+    surfaceContainerLowest: Brand.surface,
+    surfaceContainerLow: Brand.isDark ? Color.lerp(Brand.surface, Colors.white, .03)! : const Color(0xFFF8FCFA),
     surfaceContainer: Brand.mintSoft,
-    surfaceContainerHigh: const Color(0xFFE6F4EC),
-    surfaceContainerHighest: const Color(0xFFDDEFE5),
-    outline: const Color(0xFFB7CEC1),
+    surfaceContainerHigh: Brand.isDark ? Color.lerp(Brand.surface, Colors.white, .07)! : const Color(0xFFE6F4EC),
+    surfaceContainerHighest: Brand.isDark ? Color.lerp(Brand.surface, Colors.white, .1)! : const Color(0xFFDDEFE5),
+    outline: Brand.isDark ? const Color(0xFF4A5751) : const Color(0xFFB7CEC1),
     outlineVariant: Brand.line,
     surfaceTint: Colors.transparent,
   );
 
   final text = ThemeData(
-    brightness: Brightness.light,
+    brightness: Brand.isDark ? Brightness.dark : Brightness.light,
   ).textTheme.apply(fontFamily: Brand.fontFamily, bodyColor: Brand.ink, displayColor: Brand.ink);
   final textTheme = text.copyWith(
     titleLarge: text.titleLarge?.copyWith(fontWeight: FontWeight.w800),
@@ -106,6 +115,7 @@ ThemeData buildBrandTheme() {
 
   return ThemeData(
     useMaterial3: true,
+    brightness: Brand.isDark ? Brightness.dark : Brightness.light,
     colorScheme: scheme,
     fontFamily: Brand.fontFamily,
     textTheme: textTheme,
@@ -121,7 +131,7 @@ ThemeData buildBrandTheme() {
       backgroundColor: Brand.green,
       foregroundColor: Colors.white,
       surfaceTintColor: Colors.transparent,
-      systemOverlayStyle: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent),
+      systemOverlayStyle: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent, systemNavigationBarColor: Brand.surface, systemNavigationBarIconBrightness: Brand.isDark ? Brightness.light : Brightness.dark),
       titleTextStyle: textTheme.titleLarge?.copyWith(color: Colors.white, fontSize: 20),
       iconTheme: const IconThemeData(color: Colors.white),
       actionsIconTheme: const IconThemeData(color: Colors.white),
@@ -137,7 +147,7 @@ ThemeData buildBrandTheme() {
     ),
     cardTheme: CardThemeData(
       margin: EdgeInsets.zero,
-      color: Colors.white,
+      color: Brand.surface,
       elevation: 0,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
@@ -152,11 +162,11 @@ ThemeData buildBrandTheme() {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: Colors.white,
+      fillColor: Brand.surface,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       prefixIconColor: Brand.green,
       suffixIconColor: Brand.inkSoft,
-      labelStyle: const TextStyle(color: Brand.inkSoft),
+      labelStyle: TextStyle(color: Brand.inkSoft),
       floatingLabelStyle: TextStyle(color: Brand.green, fontWeight: FontWeight.w700),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
@@ -216,7 +226,7 @@ ThemeData buildBrandTheme() {
         textStyle: const WidgetStatePropertyAll(buttonText),
         side: WidgetStatePropertyAll(BorderSide(color: Brand.line)),
         backgroundColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? Brand.green : Colors.white,
+          (s) => s.contains(WidgetState.selected) ? Brand.green : Brand.surface,
         ),
         foregroundColor: WidgetStateProperty.resolveWith(
           (s) => s.contains(WidgetState.selected) ? Colors.white : Brand.ink,
@@ -227,21 +237,21 @@ ThemeData buildBrandTheme() {
       ),
     ),
     chipTheme: ChipThemeData(
-      backgroundColor: Colors.white,
+      backgroundColor: Brand.surface,
       selectedColor: Brand.mint,
       side: BorderSide(color: Brand.line),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      labelStyle: const TextStyle(fontFamily: Brand.fontFamily, color: Brand.ink),
+      labelStyle: TextStyle(fontFamily: Brand.fontFamily, color: Brand.ink),
     ),
     bottomSheetTheme: BottomSheetThemeData(
-      backgroundColor: Colors.white,
+      backgroundColor: Brand.surface,
       surfaceTintColor: Colors.transparent,
       showDragHandle: true,
       dragHandleColor: Brand.line,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: Colors.white,
+      backgroundColor: Brand.surface,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       titleTextStyle: textTheme.titleLarge?.copyWith(fontSize: 20),
@@ -259,7 +269,7 @@ ThemeData buildBrandTheme() {
       trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? Brand.green : null),
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: Colors.white,
+      backgroundColor: Brand.surface,
       indicatorColor: Brand.mint,
       surfaceTintColor: Colors.transparent,
       labelTextStyle: WidgetStatePropertyAll(textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700)),
@@ -279,9 +289,10 @@ class _Palette {
     required this.line,
     required this.headerTop,
     required this.deepTop,
+    this.surface = Colors.white,
   });
 
-  final Color primary, dark, deep, light, mint, mintSoft, background, line, headerTop, deepTop;
+  final Color primary, dark, deep, light, mint, mintSoft, background, line, headerTop, deepTop, surface;
 
   static const green = _Palette(
     primary: Color(0xFF0E8A5F),
@@ -296,9 +307,27 @@ class _Palette {
     deepTop: Color(0xFF12A472),
   );
 
-  factory _Palette.from(Color c) {
+  factory _Palette.from(Color c, {bool dark = false}) {
     Color mix(Color a, Color b, double t) => Color.lerp(a, b, t)!;
     const w = Colors.white, k = Colors.black;
+    if (dark) {
+      // الوضع الداكن: خلفيات داكنة فيها لمسة من لون التطبيق، واللون الأساسي أفتح قليلًا ليُقرأ.
+      const base = Color(0xFF0F1412), card = Color(0xFF1A201D);
+      final p = mix(c, w, .12);
+      return _Palette(
+        primary: p,
+        dark: mix(c, k, .3),
+        deep: mix(c, k, .55),
+        light: mix(c, w, .35),
+        mint: mix(card, c, .32),
+        mintSoft: mix(card, c, .16),
+        background: mix(base, c, .05),
+        line: mix(const Color(0xFF2B3430), c, .14),
+        headerTop: mix(c, w, .06),
+        deepTop: mix(c, w, .08),
+        surface: mix(card, c, .05),
+      );
+    }
     return _Palette(
       primary: c,
       dark: mix(c, k, .36),

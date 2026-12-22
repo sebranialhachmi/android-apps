@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   testWidgets('القسط يظهر بالقيم الافتراضية', (tester) async {
+    Fmt.currency = 'ر.س';
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);

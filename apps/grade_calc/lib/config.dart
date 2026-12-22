@@ -26,7 +26,7 @@ const appConfig = AppConfig(
     OnboardingItem(
       icon: Icons.account_balance_rounded,
       title: 'المعدل الجامعي',
-      body: 'GPA بنظام 5 أو 4 كما في الجامعات السعودية، مع المعدل التراكمي.',
+      body: 'GPA بنظام الساعات من 5 أو من 4، مع المعدل التراكمي.',
     ),
   ],
 );

@@ -6,5 +6,7 @@ import 'pages/home_page.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  // حاسبات خاصة بالأنظمة السعودية، فعملتها الريال.
+  Fmt.currency = 'ر.س';
   runApp(CoreApp(config: appConfig, home: HomePage()));
 }

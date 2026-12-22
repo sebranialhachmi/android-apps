@@ -288,7 +288,7 @@ class _CurrencyTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? Brand.mint : Colors.white,
+      color: selected ? Brand.mint : Brand.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
         side: BorderSide(color: selected ? Brand.green : Brand.line, width: selected ? 2 : 1),

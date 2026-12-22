@@ -1,6 +1,7 @@
-/// حساب ضريبة القيمة المضافة. النسبة الافتراضية 15% (السعودية)،
-/// ويمكن تغييرها لدول الخليج الأخرى (الإمارات والبحرين 10% أو 5%، عُمان 5%).
+/// حساب ضريبة القيمة المضافة لأي بلد. النسبة الافتراضية من بلد الهاتف، ويمكن تغييرها أو كتابة نسبة أخرى.
 library;
+
+import 'dart:ui' as ui;
 
 class VatLine {
   VatLine(this.label, this.net, this.vat);
@@ -50,8 +51,30 @@ class InvoiceTotals {
   }
 }
 
+/// النسب العامة في الدول العربية (البلد، النسبة، رمز البلد).
+const vatCountries = <(String, double, String)>[
+  ('الجزائر', 0.19, 'DZ'),
+  ('المغرب', 0.20, 'MA'),
+  ('تونس', 0.19, 'TN'),
+  ('مصر', 0.14, 'EG'),
+  ('السعودية', 0.15, 'SA'),
+  ('الإمارات', 0.05, 'AE'),
+  ('عُمان', 0.05, 'OM'),
+  ('البحرين', 0.10, 'BH'),
+  ('الأردن', 0.16, 'JO'),
+  ('لبنان', 0.11, 'LB'),
+  ('موريتانيا', 0.16, 'MR'),
+];
+
 final vatRates = <double, String>{
-  0.15: 'السعودية 15%',
-  0.10: 'البحرين 10%',
-  0.05: 'الإمارات وعُمان 5%',
+  for (final c in vatCountries) c.$2: '${[for (final x in vatCountries.where((x) => x.$2 == c.$2)) x.$1].join(' و')} ${(c.$2 * 100).round()}%',
 };
+
+/// النسبة الافتراضية حسب بلد الهاتف، وإلا 15%.
+double defaultVatRate() {
+  final cc = ui.PlatformDispatcher.instance.locale.countryCode?.toUpperCase();
+  for (final c in vatCountries) {
+    if (c.$3 == cc) return c.$2;
+  }
+  return 0.15;
+}

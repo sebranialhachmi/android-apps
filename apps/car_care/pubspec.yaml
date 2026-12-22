@@ -11,6 +11,8 @@ dependencies:
     sdk: flutter
   app_core:
     path: ../../packages/app_core
+  cloud_sync:
+    path: ../../packages/cloud_sync
 
 dev_dependencies:
   flutter_test:

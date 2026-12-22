@@ -1,5 +1,9 @@
+import 'dart:io';
+
 import 'package:app_core/app_core.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../config.dart';
@@ -7,6 +11,7 @@ import '../data/app_data.dart';
 import '../data/catalog.dart';
 import '../data/cloud.dart';
 import 'account_page.dart';
+import 'extras_pages.dart';
 import 'split_pages.dart';
 import 'ui.dart';
 
@@ -28,15 +33,7 @@ class MorePage extends StatelessWidget {
             Card(
               child: ListTile(
                 onTap: () => open(ProfilePage(data: d)),
-                leading: CircleAvatar(
-                  radius: 24,
-                  backgroundColor: Brand.mint,
-                  foregroundColor: Brand.greenDeep,
-                  child: Text(
-                    d.profile.name.isEmpty ? '?' : d.profile.name.characters.first,
-                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
-                  ),
-                ),
+                leading: ProfileAvatar(name: d.profile.name, photo: d.profile.photo),
                 title: Text(
                   d.profile.name.isEmpty ? tr('ملفك الشخصي', 'Your profile') : d.profile.name,
                   style: const TextStyle(fontWeight: FontWeight.w800),
@@ -59,6 +56,27 @@ class MorePage extends StatelessWidget {
                   onTap: () => open(AccountPage(data: d)),
                 ),
               ),
+            _Tile(
+              icon: Icons.account_balance_wallet_rounded,
+              color: const Color(0xFF4263EB),
+              title: tr('المحفظة', 'Wallet'),
+              subtitle: tr('حساباتك وبطاقاتك بأي عملة', 'Your accounts and cards in any currency'),
+              onTap: () => open(WalletPage(data: d)),
+            ),
+            _Tile(
+              icon: Icons.shopping_cart_rounded,
+              color: const Color(0xFFF76707),
+              title: tr('قائمة المشتريات', 'Shopping list'),
+              subtitle: tr('اكتب ما تحتاجه وسجّله كمصروف بعد الشراء', 'List what you need and record it as spending'),
+              onTap: () => open(ShoppingPage(data: d)),
+            ),
+            _Tile(
+              icon: Icons.sticky_note_2_rounded,
+              color: const Color(0xFFF59F00),
+              title: tr('مفكرتي', 'My notes'),
+              subtitle: tr('ملاحظاتك في مكان واحد', 'Your notes in one place'),
+              onTap: () => open(NotesPage(data: d)),
+            ),
             _Tile(
               icon: Icons.groups_rounded,
               color: const Color(0xFFF76707),
@@ -155,6 +173,28 @@ class _ProfilePageState extends State<ProfilePage> {
     await d.save();
   }
 
+  /// يختار صورة من المعرض وينسخها داخل التطبيق.
+  Future<void> _pickPhoto() async {
+    try {
+      final x = await ImagePicker().pickImage(source: ImageSource.gallery, maxWidth: 512, maxHeight: 512, imageQuality: 85);
+      if (x == null) return;
+      final dir = await getApplicationDocumentsDirectory();
+      final dest = '${dir.path}/profile_${DateTime.now().millisecondsSinceEpoch}.jpg';
+      await File(x.path).copy(dest);
+      final old = d.profile.photo;
+      d.profile.photo = dest;
+      await d.save();
+      if (old != null && old != dest) {
+        try {
+          await File(old).delete();
+        } catch (_) {}
+      }
+      if (mounted) setState(() {});
+    } catch (_) {
+      if (mounted) showSnack(context, tr('تعذّر فتح الصور', 'Could not open your photos'));
+    }
+  }
+
   @override
   void dispose() {
     _save();
@@ -169,6 +209,44 @@ class _ProfilePageState extends State<ProfilePage> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          Center(
+            child: Stack(
+              children: [
+                GestureDetector(onTap: _pickPhoto, child: ProfileAvatar(name: _name.text, photo: p.photo, radius: 48)),
+                PositionedDirectional(
+                  bottom: 0,
+                  end: 0,
+                  child: Material(
+                    color: Brand.green,
+                    shape: const CircleBorder(),
+                    child: IconButton(
+                      tooltip: tr('صورتك الشخصية', 'Your photo'),
+                      icon: const Icon(Icons.photo_camera_rounded, color: Colors.white, size: 18),
+                      onPressed: _pickPhoto,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (p.photo != null)
+            Center(
+              child: TextButton(
+                onPressed: () async {
+                  final old = p.photo;
+                  p.photo = null;
+                  await d.save();
+                  if (old != null) {
+                    try {
+                      await File(old).delete();
+                    } catch (_) {}
+                  }
+                  if (mounted) setState(() {});
+                },
+                child: Text(tr('إزالة الصورة', 'Remove photo')),
+              ),
+            ),
+          const SizedBox(height: 12),
           TextField(
             controller: _name,
             decoration: InputDecoration(labelText: tr('اسمك', 'Your name'), prefixIcon: const Icon(Icons.person_rounded)),
@@ -208,6 +286,10 @@ class _ProfilePageState extends State<ProfilePage> {
               ],
             ),
           ),
+          const SizedBox(height: 16),
+          SectionTitle(tr('المظهر', 'Appearance')),
+          const SizedBox(height: 8),
+          const ThemePicker(),
           const SizedBox(height: 16),
           SectionTitle(tr('اللغة', 'Language')),
           const SizedBox(height: 8),

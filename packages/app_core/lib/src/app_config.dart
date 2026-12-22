@@ -24,7 +24,15 @@ class AppConfig {
     this.taglineEn,
     this.disclaimerEn,
     this.logoAsset,
+    this.usesCurrency = false,
+    this.englishReady = false,
   });
+
+  /// التطبيق يعرض مبالغ: نسأل عن العملة أول مرة، ونضع اختيارها في الإعدادات.
+  final bool usesCurrency;
+
+  /// واجهة التطبيق مترجمة للإنجليزية: نضع اختيار اللغة.
+  final bool englishReady;
 
   /// صورة شعار من ملفات التطبيق (مثل assets/logo.png) تظهر بدل الأيقونة في شاشة البداية والإعدادات.
   final String? logoAsset;

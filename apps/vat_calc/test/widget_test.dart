@@ -10,6 +10,7 @@ void main() {
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
+    Fmt.currency = 'ر.س';
     LocalStore.resetForTests();
     final store = await LocalStore.open();
     await tester.pumpWidget(MaterialApp(

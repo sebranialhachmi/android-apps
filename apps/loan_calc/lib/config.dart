@@ -2,6 +2,7 @@ import 'package:app_core/app_core.dart';
 import 'package:flutter/material.dart';
 
 const appConfig = AppConfig(
+  usesCurrency: true,
   appName: 'حاسبة التمويل',
   packageName: 'com.bilalapps.loancalc',
   privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/loan_calc.md',

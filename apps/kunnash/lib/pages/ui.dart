@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:app_core/app_core.dart';
@@ -165,6 +166,29 @@ class TxnTile extends StatelessWidget {
           style: TextStyle(fontWeight: FontWeight.w800, color: income ? incomeColor : expenseColor),
         ),
       ),
+    );
+  }
+}
+
+/// صورة المستخدم الشخصية، أو أول حرف من اسمه.
+class ProfileAvatar extends StatelessWidget {
+  const ProfileAvatar({super.key, required this.name, this.photo, this.radius = 24});
+  final String name;
+  final String? photo;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = photo == null ? null : File(photo!);
+    final has = f != null && f.existsSync();
+    return CircleAvatar(
+      radius: radius,
+      backgroundColor: Brand.mint,
+      foregroundColor: Brand.greenDeep,
+      backgroundImage: has ? FileImage(f) : null,
+      child: has
+          ? null
+          : Text(name.isEmpty ? '?' : name.characters.first, style: TextStyle(fontSize: radius * .8, fontWeight: FontWeight.w800)),
     );
   }
 }

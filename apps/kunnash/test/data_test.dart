@@ -1,6 +1,7 @@
 import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kunnash/data/app_data.dart';
+import 'package:kunnash/data/extras.dart';
 import 'package:kunnash/data/catalog.dart';
 import 'package:kunnash/data/debts.dart';
 import 'package:kunnash/data/models.dart';
@@ -82,7 +83,7 @@ void main() {
     expect(again.category('food').name, 'Food');
     await again.setLanguage('ar');
     expect(again.category('food').name, 'طعام');
-    expect(currencyOf('XXX').code, 'SAR');
+    expect(currencyOf('XXX').code, 'USD');
   });
 
   test('صندوق الطلعة: 3000 على كل واحد والمصاريف تنقص منه', () {
@@ -106,5 +107,21 @@ void main() {
     expect(d.txns, isEmpty);
     expect(d.isSetUp, isFalse);
     expect(d.balance, 0);
+  });
+
+  test('المشتريات والملاحظات والمحفظة تُحفظ وتُسترجع', () async {
+    final d = await fresh();
+    d.shopping.add(ShopItem(name: 'حليب', qty: 2, price: 120));
+    d.notes.add(Note(title: 'قائمة', body: 'شيء'));
+    d.accounts.add(Account(name: 'يورو', currency: 'EUR', moves: [AccountMove(amount: 300)]));
+    await d.save();
+    final m = d.exportMap();
+    await d.wipe();
+    expect(d.shopping, isEmpty);
+    await d.importMap(m);
+    expect(d.shopping.single.total, 240);
+    expect(d.notes.single.title, 'قائمة');
+    expect(d.accounts.single.balance, 300);
+    expect(parseQuickItem('طماطم ٣'), ('طماطم', 3));
   });
 }

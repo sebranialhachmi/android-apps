@@ -59,7 +59,7 @@ class _EditListPageState extends State<EditListPage> {
           onChanged: (_) => setState(() {}),
         ),
         const SizedBox(height: 8),
-        Text('${_parsed.length} خيارات', style: const TextStyle(color: Brand.inkSoft)),
+        Text('${_parsed.length} خيارات', style: TextStyle(color: Brand.inkSoft)),
         const SizedBox(height: 16),
         FilledButton.icon(onPressed: _save, icon: const Icon(Icons.check_rounded), label: const Text('حفظ')),
       ]),

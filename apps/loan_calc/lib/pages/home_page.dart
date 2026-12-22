@@ -214,7 +214,7 @@ class _InstallmentTabState extends State<InstallmentTab> with AutomaticKeepAlive
       ]),
       const SizedBox(height: 14),
       Text(
-        'البنوك في السعودية تعلن غالبًا "نسبة ثابتة" على أصل المبلغ، والنسبة الفعلية (APR) تكون أعلى منها. قارن بالنسبة الفعلية.',
+        'كثير من البنوك تعلن "نسبة ثابتة" على أصل المبلغ، والنسبة الفعلية (APR) تكون أعلى منها. قارن بالنسبة الفعلية.',
         style: t.bodySmall?.copyWith(color: Brand.inkSoft),
         textAlign: TextAlign.center,
       ),

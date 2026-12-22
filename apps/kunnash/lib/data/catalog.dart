@@ -4,38 +4,12 @@ library;
 import 'package:app_core/app_core.dart';
 import 'package:flutter/material.dart';
 
-class Currency {
-  const Currency(this.code, this.ar, this.en, this.nameAr, this.nameEn);
-  final String code;
-  final String ar; // الرمز في الواجهة العربية
-  final String en; // الرمز في الواجهة الإنجليزية
-  final String nameAr;
-  final String nameEn;
+/// العملات من القالب المشترك (مرتبة بلا تفضيل لبلد).
+typedef Currency = CoreCurrency;
 
-  String get symbol => CoreLang.isEn ? en : ar;
-  String get name => tr(nameAr, nameEn);
-}
+const currencies = coreCurrencies;
 
-const currencies = [
-  Currency('SAR', 'ر.س', 'SAR', 'ريال سعودي', 'Saudi riyal'),
-  Currency('AED', 'د.إ', 'AED', 'درهم إماراتي', 'UAE dirham'),
-  Currency('KWD', 'د.ك', 'KWD', 'دينار كويتي', 'Kuwaiti dinar'),
-  Currency('QAR', 'ر.ق', 'QAR', 'ريال قطري', 'Qatari riyal'),
-  Currency('BHD', 'د.ب', 'BHD', 'دينار بحريني', 'Bahraini dinar'),
-  Currency('OMR', 'ر.ع', 'OMR', 'ريال عماني', 'Omani rial'),
-  Currency('EGP', 'ج.م', 'EGP', 'جنيه مصري', 'Egyptian pound'),
-  Currency('DZD', 'د.ج', 'DZD', 'دينار جزائري', 'Algerian dinar'),
-  Currency('MAD', 'د.م', 'MAD', 'درهم مغربي', 'Moroccan dirham'),
-  Currency('TND', 'د.ت', 'TND', 'دينار تونسي', 'Tunisian dinar'),
-  Currency('JOD', 'د.أ', 'JOD', 'دينار أردني', 'Jordanian dinar'),
-  Currency('IQD', 'د.ع', 'IQD', 'دينار عراقي', 'Iraqi dinar'),
-  Currency('USD', '\$', '\$', 'دولار أمريكي', 'US dollar'),
-  Currency('EUR', '€', '€', 'يورو', 'Euro'),
-  Currency('GBP', '£', '£', 'جنيه إسترليني', 'British pound'),
-  Currency('TRY', '₺', '₺', 'ليرة تركية', 'Turkish lira'),
-];
-
-Currency currencyOf(String code) => currencies.firstWhere((c) => c.code == code, orElse: () => currencies.first);
+Currency currencyOf(String code) => coreCurrencyOf(code);
 
 /// أيقونات ثابتة تُحفظ برقمها في القائمة (حتى تبقى الأيقونات مضمّنة في التطبيق).
 const iconChoices = <IconData>[

@@ -14,6 +14,7 @@ class TermTab extends StatefulWidget {
 }
 
 class _TermTabState extends State<TermTab> {
+  int _gen = 0;
   late List<Subject> subjects;
 
   @override
@@ -99,6 +100,7 @@ class _TermTabState extends State<TermTab> {
     final r = weightedAverage(subjects);
     final avg = r.average;
     return ListView(
+      key: ValueKey(_gen),
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: [
         ResultCard(
@@ -132,6 +134,22 @@ class _TermTabState extends State<TermTab> {
           ),
         const SizedBox(height: 8),
         FilledButton.icon(onPressed: _add, icon: const Icon(Icons.add_rounded), label: const Text('أضف مادة')),
+        if (subjects.any((s) => s.note != null)) ...[
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () async {
+              final ok = await confirmDialog(context, title: 'تصفير الخانات؟', message: 'نمسح النقاط ونترك المواد ومعاملاتها.');
+              if (!ok) return;
+              for (final s in subjects) {
+                s.note = null;
+              }
+              _gen++;
+              _save();
+            },
+            icon: const Icon(Icons.restart_alt_rounded),
+            label: const Text('تصفير الخانات'),
+          ),
+        ],
       ],
     );
   }

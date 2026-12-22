@@ -15,8 +15,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [kunnash, domino, baloot, imsakiya, qibla, qr_scanner, grade_calc, notes, card_scores, countdown_days, saudi_calcs, jamiya, car_care, estimation_calc, vat_calc,
-              elec_bill, lucky_wheel, team_split, loan_calc, savings_goals, fuel_trip, hadith_daily, tasbih, hijri_age, shopping_list]
+        app: [kunnash, domino, baloot, imsakiya, qibla, qr_scanner, grade_calc, card_scores, countdown_days, saudi_calcs, jamiya, car_care, vat_calc,
+              lucky_wheel, loan_calc, hadith_daily, tasbih, hijri_age]
     defaults:
       run:
         working-directory: apps/${{ matrix.app }}
@@ -79,32 +79,26 @@ jobs:
           cat > notes.md <<'NOTES'
           افتح هذه الصفحة من هاتفك واضغط على اسم التطبيق لتنزيله، ثم افتح الملف واسمح بالتثبيت.
 
-          - kunnash.apk: كنّاش (المصاريف والديون والاشتراكات وتقسيم الفاتورة)
+          - kunnash.apk: كنّاش (المصاريف، الديون، الاشتراكات، الحصالة، المحفظة، المشتريات، مفكرتي، تقسيم الفاتورة)
           - domino.apk: حاسبة الدومينو
           - baloot.apk: حاسبة البلوت
           - imsakiya.apk: إمساكية رمضان 1448
           - qibla.apk: القبلة ومواقيت الصلاة
           - qr_scanner.apk: ماسح QR والباركود
           - grade_calc.apk: حاسبة المعدل
-          - notes.apk: مفكرتي
           - card_scores.apk: حاسبة الصكة
           - countdown_days.apk: كم باقي
           - saudi_calcs.apk: حاسبات سعودية
           - jamiya.apk: الجمعية
           - car_care.apk: صيانة السيارة
-          - estimation_calc.apk: حاسبة الإستيميشن
-          - vat_calc.apk: حاسبة الضريبة 15%
-          - elec_bill.apk: فاتورة الكهرباء
+          - vat_calc.apk: حاسبة الضريبة
           - lucky_wheel.apk: عجلة القرعة
-          - team_split.apk: مقسّم الفرق
           - loan_calc.apk: حاسبة التمويل
-          - savings_goals.apk: الحصّالة
-          - fuel_trip.apk: تكلفة الوقود
           - hadith_daily.apk: حديث اليوم
           - tasbih.apk: المسبحة
           - hijri_age.apk: التاريخ الهجري
-          - shopping_list.apk: قائمة المشتريات
 
+          الوضع الليلي في كل التطبيقات من زر القمر أعلى الشاشة أو من الإعدادات.
           إذا كان عندك نسخة قديمة من التطبيق، احذفها أولًا ثم ثبّت الجديدة.
           نسخ تجريبية موقّعة بمفتاح تجريبي، للتجربة فقط وليست للنشر في المتجر.
           NOTES

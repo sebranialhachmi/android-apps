@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('لعبة فريقين إلى 101 مع حساب الأحجار', (tester) async {
+  testWidgets('لعبة فريقين إلى 100 مع حساب الأحجار', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
