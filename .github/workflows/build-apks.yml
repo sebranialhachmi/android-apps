@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         app: [kunnash, domino, baloot, imsakiya, qibla, qr_scanner, grade_calc, card_scores, countdown_days, saudi_calcs, jamiya, car_care, vat_calc,
-              lucky_wheel, loan_calc, hadith_daily, tasbih, hijri_age]
+              lucky_wheel, loan_calc, hadith_daily, tasbih, hijri_age, unit_converter, shift_calendar, rakat_counter, discount_calc, toolbox]
     defaults:
       run:
         working-directory: apps/${{ matrix.app }}
@@ -106,6 +106,11 @@ jobs:
           - hadith_daily.apk: حديث اليوم
           - tasbih.apk: المسبحة
           - hijri_age.apk: التاريخ الهجري
+          - unit_converter.apk: محول الوحدات (جديد)
+          - shift_calendar.apk: تقويم الدوام والمناوبات (جديد)
+          - rakat_counter.apk: عداد الركعات (جديد)
+          - discount_calc.apk: حاسبة الخصم والنسبة المئوية (جديد)
+          - toolbox.apk: صندوق الأدوات (جديد)
 
           الوضع الليلي في كل التطبيقات من زر القمر أعلى الشاشة أو من الإعدادات.
           إذا كان عندك نسخة قديمة من التطبيق، احذفها أولًا ثم ثبّت الجديدة.

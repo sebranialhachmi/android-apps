@@ -1,0 +1,22 @@
+name: discount_calc
+description: "حاسبة الخصم والنسبة المئوية: السعر بعد الخصم، ونسبة من عدد، والزيادة والنقص، والضريبة."
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  app_core:
+    path: ../../packages/app_core
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  shared_preferences: ^2.5.6
+
+flutter:
+  uses-material-design: true
