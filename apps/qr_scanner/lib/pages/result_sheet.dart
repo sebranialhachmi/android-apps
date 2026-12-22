@@ -69,6 +69,10 @@ Future<void> showResult(BuildContext context, String raw, {String format = 'QR'}
                 ),
                 const SizedBox(height: 6),
                 Text('تأكد من اسم الموقع قبل فتحه، ولا تُدخل كلمات مرور في مواقع لا تعرفها.', style: t.bodySmall),
+                if (c.urlWarning != null) ...[
+                  const SizedBox(height: 4),
+                  Text(c.urlWarning!, style: t.bodySmall?.copyWith(color: Theme.of(ctx).colorScheme.error, fontWeight: FontWeight.w700)),
+                ],
               ] else if (c.kind == Kind.wifi) ...[
                 InfoRow('اسم الشبكة', wifi['S'] ?? '-', bold: true),
                 InfoRow('كلمة المرور', (wifi['P'] ?? '').isEmpty ? 'بلا كلمة مرور' : wifi['P']!),

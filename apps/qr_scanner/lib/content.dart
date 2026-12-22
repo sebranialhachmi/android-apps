@@ -37,6 +37,20 @@ class ScanContent {
 
   String? get host => Uri.tryParse(url)?.host;
 
+  /// تحذير إضافي قبل فتح الرابط: اتصال غير مشفّر، أو اسم موقع فيه حروف غير لاتينية
+  /// قد تُستعمل لتقليد موقع معروف (مثل بنك أو متجر).
+  String? get urlWarning {
+    if (kind != Kind.url) return null;
+    final h = host ?? '';
+    if (h.contains('%') || h.runes.any((r) => r > 127) || h.split('.').any((p) => p.startsWith('xn--'))) {
+      return 'انتبه: اسم هذا الموقع فيه حروف غير معتادة وقد يقلّد موقعًا معروفًا.';
+    }
+    if (url.toLowerCase().startsWith('http://')) {
+      return 'انتبه: هذا الرابط غير مشفّر (http)، فلا تُدخل فيه أي بيانات شخصية.';
+    }
+    return null;
+  }
+
   /// حقول شبكة الواي فاي: S=الاسم، P=كلمة المرور، T=نوع الحماية.
   Map<String, String> get wifi {
     final out = <String, String>{};

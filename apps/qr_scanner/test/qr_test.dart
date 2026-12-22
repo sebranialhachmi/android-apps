@@ -26,6 +26,13 @@ void main() {
     expect(w.wifi['P'], 'pa:ss');
   });
 
+  test('تحذير الروابط غير المشفرة والمقلدة', () {
+    expect(ScanContent('https://example.com/a').urlWarning, isNull);
+    expect(ScanContent('http://example.com').urlWarning, contains('غير مشفّر'));
+    expect(ScanContent('https://xn--pple-43d.com').urlWarning, contains('حروف غير معتادة'));
+    expect(ScanContent('hello').urlWarning, isNull);
+  });
+
   test('إنشاء رمز واي فاي ثم قراءته', () {
     final raw = wifiQr('بيت;1', 'a:b');
     final w = ScanContent(raw).wifi;

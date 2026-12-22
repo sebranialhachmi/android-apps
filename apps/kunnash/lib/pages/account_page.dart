@@ -44,7 +44,7 @@ class _AccountPageState extends State<AccountPage> {
     if (l.contains('already registered') || l.contains('already exists')) {
       return tr('هذا الإيميل مسجّل من قبل. سجّل الدخول بدل إنشاء حساب.', 'This email is already registered. Sign in instead.');
     }
-    if (l.contains('password should be')) return tr('كلمة المرور قصيرة: 6 أحرف على الأقل.', 'Password too short: at least 6 characters.');
+    if (l.contains('password should be')) return tr('كلمة المرور قصيرة: 8 أحرف على الأقل.', 'Password too short: at least 8 characters.');
     if (l.contains('not confirmed')) return tr('أكّد إيميلك أولًا من الرسالة التي وصلتك.', 'Confirm your email first from the message you received.');
     if (l.contains('rate limit')) return tr('محاولات كثيرة. حاول بعد قليل.', 'Too many attempts. Try again shortly.');
     if (l.contains('socket') || l.contains('network') || l.contains('failed host')) return tr('لا يوجد إنترنت.', 'No internet connection.');
@@ -53,8 +53,10 @@ class _AccountPageState extends State<AccountPage> {
 
   Future<void> _submit() async {
     final email = _email.text.trim();
-    if (!email.contains('@') || _pass.text.length < 6) {
-      showSnack(context, tr('اكتب إيميلًا صحيحًا وكلمة مرور من 6 أحرف على الأقل.', 'Enter a valid email and a password of 6+ characters.'));
+    // الحساب الجديد يحتاج 8 أحرف على الأقل. تسجيل الدخول يقبل 6 حتى لا يُقفل من سجّل قبل هذا التعديل.
+    final minLen = _signUp ? 8 : 6;
+    if (!email.contains('@') || _pass.text.length < minLen) {
+      showSnack(context, tr('اكتب إيميلًا صحيحًا وكلمة مرور من $minLen أحرف على الأقل.', 'Enter a valid email and a password of $minLen+ characters.'));
       return;
     }
     setState(() => _busy = true);
