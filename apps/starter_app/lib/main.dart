@@ -6,7 +6,7 @@ const appConfig = AppConfig(
   appName: 'تطبيق جديد',
   packageName: 'com.bilalapps.starter',
   privacyPolicyUrl: 'https://example.com/privacy-starter.html',
-  seedColor: Color(0xFF0E8A5F),
+  seedColor: Color(0xFF2F7A5C),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
 );

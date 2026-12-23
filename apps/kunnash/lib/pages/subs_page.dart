@@ -5,6 +5,7 @@ import '../data/app_data.dart';
 import '../data/catalog.dart';
 import '../data/models.dart';
 import '../data/subs.dart';
+import 'installment_pages.dart';
 import 'ui.dart';
 
 Future<void> showSubSheet(BuildContext context, AppData data, {Subscription? s}) async {
@@ -133,6 +134,30 @@ class SubsTab extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
+        Row(
+          children: [
+            Expanded(child: SectionTitle(tr('أهدافي بالأقساط', 'Instalment goals'))),
+            TextButton.icon(
+              onPressed: () => showInstallmentSheet(context, data),
+              icon: const Icon(Icons.add_rounded),
+              label: Text(tr('هدف بالأقساط', 'Instalment goal')),
+            ),
+          ],
+        ),
+        if (data.installments.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              tr('اشتريت شيئًا بالتقسيط؟ أضفه هنا، وأذكّرك بكل قسط وأريك كم بقي.', 'Bought something in instalments? Add it here and I will remind you and show what is left.'),
+              style: TextStyle(color: Brand.inkSoft),
+            ),
+          )
+        else
+          for (final i in [...data.installments]..sort((a, b) => (a.done ? 1 : 0).compareTo(b.done ? 1 : 0)))
+            InstallmentCard(data: data, item: i),
+        const SizedBox(height: 12),
+        SectionTitle(tr('اشتراكاتي', 'Subscriptions')),
+        const SizedBox(height: 6),
         if (list.isEmpty)
           EmptyState(
             icon: Icons.subscriptions_rounded,

@@ -6,8 +6,11 @@ import 'package:flutter/material.dart';
 
 import '../data/models.dart';
 
-const expenseColor = Color(0xFFE03131);
-const incomeColor = Color(0xFF2F9E44);
+/// في الوضع الداكن نفتّح الألوان قليلًا حتى تُقرأ على الخلفية الداكنة.
+Color vivid(Color c) => Brand.isDark ? Color.lerp(c, Colors.white, .3)! : c;
+
+Color get expenseColor => vivid(const Color(0xFFE03131));
+Color get incomeColor => vivid(const Color(0xFF2F9E44));
 
 String monthName(DateTime m) {
   const ar = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
@@ -34,8 +37,8 @@ class ColorBadge extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     width: size,
     height: size,
-    decoration: BoxDecoration(color: color.withValues(alpha: .14), borderRadius: BorderRadius.circular(size * .32)),
-    child: Icon(icon, color: color, size: size * .55),
+    decoration: BoxDecoration(color: color.withValues(alpha: Brand.isDark ? .26 : .14), borderRadius: BorderRadius.circular(size * .32)),
+    child: Icon(icon, color: vivid(color), size: size * .55),
   );
 }
 
@@ -184,11 +187,193 @@ class ProfileAvatar extends StatelessWidget {
     return CircleAvatar(
       radius: radius,
       backgroundColor: Brand.mint,
-      foregroundColor: Brand.greenDeep,
+      foregroundColor: Brand.onMint,
       backgroundImage: has ? FileImage(f) : null,
       child: has
           ? null
           : Text(name.isEmpty ? '?' : name.characters.first, style: TextStyle(fontSize: radius * .8, fontWeight: FontWeight.w800)),
     );
   }
+}
+
+/// تقدّم نحو هدف: شريط بعلامة عند المنتصف، والنسبة، وكم ينقصك.
+class GoalProgress extends StatelessWidget {
+  const GoalProgress({super.key, required this.done, required this.target, required this.color, this.compact = false});
+  final double done;
+  final double target;
+  final Color color;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final p = target <= 0 ? 0.0 : (done / target).clamp(0, 1).toDouble();
+    final pct = (p * 100).floor();
+    final left = (target - done).clamp(0, double.infinity).toDouble();
+    final c = vivid(color);
+    final bar = LayoutBuilder(
+      builder: (context, box) => Stack(
+        clipBehavior: Clip.none,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: LinearProgressIndicator(value: p, color: c, backgroundColor: c.withValues(alpha: .18), minHeight: compact ? 7 : 12),
+          ),
+          // علامة المنتصف
+          PositionedDirectional(
+            start: box.maxWidth / 2 - 1,
+            top: -3,
+            child: Container(width: 2, height: compact ? 13 : 18, color: p >= .5 ? Colors.white : Brand.inkSoft),
+          ),
+        ],
+      ),
+    );
+    if (compact) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          bar,
+          const SizedBox(height: 4),
+          Text(
+            p >= 1 ? tr('اكتمل 🎉', 'Done 🎉') : tr('$pct% · ينقصك ${Fmt.money(left)}', '$pct% · ${Fmt.money(left)} to go'),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: t.bodySmall,
+          ),
+        ],
+      );
+    }
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Text('$pct%', style: t.headlineSmall?.copyWith(color: c, fontWeight: FontWeight.w900)),
+                const Spacer(),
+                Text(p >= 1 ? tr('اكتمل الهدف', 'Goal reached') : tr('ينقصك ${Fmt.money(left)}', '${Fmt.money(left)} to go'), style: t.titleMedium),
+              ],
+            ),
+            const SizedBox(height: 10),
+            bar,
+            const SizedBox(height: 6),
+            Row(
+              children: [
+                Text('0', style: t.bodySmall),
+                const Spacer(),
+                Text('50%', style: t.bodySmall?.copyWith(fontWeight: p >= .5 ? FontWeight.w800 : null)),
+                const Spacer(),
+                Text(Fmt.money(target), style: t.bodySmall),
+              ],
+            ),
+            if (p >= .5 && p < 1) ...[
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Icon(Icons.arrow_upward_rounded, color: c),
+                  const SizedBox(width: 4),
+                  Expanded(child: Text(tr('تجاوزت نصف الطريق، واصل!', 'You are past halfway, keep going!'), style: t.titleSmall?.copyWith(color: c))),
+                ],
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// احتفال صغير: نافذة بقصاصات ملونة ورسالة.
+Future<void> celebrate(BuildContext context, String title, String message) {
+  return showDialog<void>(
+    context: context,
+    builder: (ctx) => Dialog(
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
+        children: [
+          const Positioned.fill(child: _Confetti()),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 28, 24, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text('🎉', style: TextStyle(fontSize: 54)),
+                const SizedBox(height: 8),
+                Text(title, textAlign: TextAlign.center, style: Theme.of(ctx).textTheme.titleLarge),
+                const SizedBox(height: 6),
+                Text(message, textAlign: TextAlign.center, style: Theme.of(ctx).textTheme.bodyLarge),
+                const SizedBox(height: 16),
+                FilledButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('شكرًا', 'Thanks'))),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class _Confetti extends StatefulWidget {
+  const _Confetti();
+
+  @override
+  State<_Confetti> createState() => _ConfettiState();
+}
+
+class _ConfettiState extends State<_Confetti> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 2400))..forward();
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: AnimatedBuilder(animation: _c, builder: (context, _) => CustomPaint(painter: _ConfettiPainter(_c.value))),
+  );
+}
+
+class _ConfettiPainter extends CustomPainter {
+  _ConfettiPainter(this.t);
+  final double t;
+  static const _colors = [Color(0xFFF59F00), Color(0xFF2F9E44), Color(0xFF1C7ED6), Color(0xFFE64980), Color(0xFF7950F2)];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rnd = math.Random(7);
+    for (var i = 0; i < 46; i++) {
+      final x = rnd.nextDouble() * size.width;
+      final speed = .6 + rnd.nextDouble() * .8;
+      final y = -20 + (size.height + 40) * ((t * speed + rnd.nextDouble() * .3) % 1.2);
+      final paint = Paint()..color = _colors[i % _colors.length].withValues(alpha: (1 - t).clamp(.25, 1));
+      canvas.save();
+      canvas.translate(x + math.sin(t * 8 + i) * 8, y);
+      canvas.rotate(t * 6 + i);
+      canvas.drawRect(const Rect.fromLTWH(-4, -2, 8, 4), paint);
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(_ConfettiPainter old) => old.t != t;
+}
+
+/// سطر يكلم المستخدم، مع أيقونة مبتسمة.
+class FriendlyNote extends StatelessWidget {
+  const FriendlyNote({super.key, required this.text, this.onTap});
+  final String text;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    child: ListTile(
+      onTap: onTap,
+      leading: CircleAvatar(backgroundColor: Brand.mint, child: const Text('😊', style: TextStyle(fontSize: 20))),
+      title: Text(text, style: const TextStyle(fontWeight: FontWeight.w600)),
+    ),
+  );
 }

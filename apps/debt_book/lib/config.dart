@@ -5,7 +5,7 @@ const appConfig = AppConfig(
   appName: 'دفتر الديون',
   packageName: 'com.bilalapps.debtbook',
   privacyPolicyUrl: 'https://example.com/privacy-debt-book.html',
-  seedColor: Color(0xFF0E8A5F),
+  seedColor: Color(0xFF2F7A5C),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
   icon: Icons.account_balance_wallet_rounded,

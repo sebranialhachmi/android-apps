@@ -6,6 +6,7 @@ import '../data/catalog.dart';
 import '../data/cloud.dart';
 import 'account_page.dart';
 import 'extras_pages.dart';
+import '../data/coach.dart';
 import 'pot_pages.dart';
 import 'split_pages.dart';
 import 'txn_sheet.dart';
@@ -37,9 +38,7 @@ class HomeTab extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                d.profile.name.isEmpty
-                    ? tr('رصيدك المتاح', 'Available balance')
-                    : tr('أهلًا ${d.profile.name} · رصيدك المتاح', 'Hi ${d.profile.name} · Available balance'),
+                '${greeting(d.profile.name, today)} · ${tr('رصيدك المتاح', 'Available balance')}',
                 style: t.titleSmall?.copyWith(color: Colors.white70),
               ),
               const SizedBox(height: 4),
@@ -92,7 +91,9 @@ class HomeTab extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 10),
+        FriendlyNote(text: coachLine(d, today)),
+        const SizedBox(height: 4),
         Row(
           children: [
             _Shortcut(

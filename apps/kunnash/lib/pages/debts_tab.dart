@@ -6,8 +6,8 @@ import '../data/app_data.dart';
 import '../data/debts.dart';
 import 'ui.dart';
 
-const _gaveColor = Color(0xFF2F9E44);
-const _gotColor = Color(0xFFE03131);
+Color get _gaveColor => vivid(const Color(0xFF2F9E44));
+Color get _gotColor => vivid(const Color(0xFFE03131));
 
 class DebtsTab extends StatelessWidget {
   const DebtsTab({super.key, required this.data});
@@ -202,6 +202,7 @@ class PersonPage extends StatelessWidget {
     final amount = TextEditingController(text: edit == null ? '' : Fmt.number(edit.amount));
     final note = TextEditingController(text: edit?.note ?? '');
     var wallet = edit?.wallet ?? true;
+    double? before;
     var k = edit?.kind ?? kind;
     final res = await showModalBottomSheet<String>(
       context: context,
@@ -261,6 +262,7 @@ class PersonPage extends StatelessWidget {
     } else if (res == 'save') {
       final v = Fmt.parse(amount.text) ?? 0;
       if (v <= 0) return;
+      before = data.ledger.balanceOf(person.id);
       if (edit == null) {
         data.ledger.entries.add(DebtEntry(personId: person.id, kind: k, amount: v, note: note.text.trim(), wallet: wallet));
       } else {
@@ -274,6 +276,13 @@ class PersonPage extends StatelessWidget {
       return;
     }
     await data.save();
+    if (before != null && before.abs() > 0.005 && data.ledger.balanceOf(person.id).abs() < 0.005 && context.mounted) {
+      await celebrate(
+        context,
+        tr('تسوّى الحساب مع ${person.name}', 'All settled with ${person.name}'),
+        tr('لا لك ولا عليك. ما أجمل الحساب الصافي!', 'Nobody owes anybody. Clean slate!'),
+      );
+    }
   }
 
   @override

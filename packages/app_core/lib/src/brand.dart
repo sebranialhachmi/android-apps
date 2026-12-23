@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 /// ألوان الهوية المشتركة. اللون الأساسي يتغير حسب التطبيق (Brand.use)، والباقي يُشتق منه.
 abstract final class Brand {
-  static const defaultSeed = Color(0xFF0E8A5F);
+  static const defaultSeed = Color(0xFF2F7A5C);
 
   static _Palette _p = _Palette.green;
 
@@ -25,7 +25,10 @@ abstract final class Brand {
   static Color get background => _p.background;
   static Color get line => _p.line;
   static Color get ink => isDark ? const Color(0xFFE9EFEC) : const Color(0xFF14201B);
-  static Color get inkSoft => isDark ? const Color(0xFFA3B0AA) : const Color(0xFF5E6A65);
+  static Color get inkSoft => isDark ? const Color(0xFFB4C0BA) : const Color(0xFF5E6A65);
+
+  /// لون الكتابة فوق الخلفيات الفاتحة بلون التطبيق (mint): داكن في الفاتح، فاتح في الداكن.
+  static Color get onMint => isDark ? Color.lerp(_p.primary, Colors.white, .7)! : _p.deep;
 
   /// لون البطاقات والحقول والقوائم (أبيض في الفاتح).
   static Color get surface => _p.surface;
@@ -78,11 +81,11 @@ ThemeData buildBrandTheme() {
     primary: Brand.green,
     onPrimary: Colors.white,
     primaryContainer: Brand.mint,
-    onPrimaryContainer: Brand.greenDeep,
+    onPrimaryContainer: Brand.onMint,
     secondary: Brand.greenLight,
     onSecondary: Colors.white,
     secondaryContainer: Brand.mintSoft,
-    onSecondaryContainer: Brand.greenDeep,
+    onSecondaryContainer: Brand.onMint,
     tertiary: Brand.gold,
     surface: Brand.surface,
     onSurface: Brand.ink,
@@ -294,17 +297,18 @@ class _Palette {
 
   final Color primary, dark, deep, light, mint, mintSoft, background, line, headerTop, deepTop, surface;
 
+  /// أخضر هادئ (أقل سطوعًا من الأول): مريح للعين في الاستعمال اليومي.
   static const green = _Palette(
-    primary: Color(0xFF0E8A5F),
-    dark: Color(0xFF07583D),
-    deep: Color(0xFF043B29),
-    light: Color(0xFF2FBF85),
-    mint: Color(0xFFDDF4E8),
-    mintSoft: Color(0xFFEEF8F2),
-    background: Color(0xFFF5FAF7),
-    line: Color(0xFFDCEBE2),
-    headerTop: Color(0xFF16A06E),
-    deepTop: Color(0xFF12A472),
+    primary: Color(0xFF2F7A5C),
+    dark: Color(0xFF1F5943),
+    deep: Color(0xFF143C2D),
+    light: Color(0xFF5E9E82),
+    mint: Color(0xFFE2EEE7),
+    mintSoft: Color(0xFFF0F6F2),
+    background: Color(0xFFF6F9F7),
+    line: Color(0xFFDDE8E1),
+    headerTop: Color(0xFF3B8768),
+    deepTop: Color(0xFF3A8667),
   );
 
   factory _Palette.from(Color c, {bool dark = false}) {
@@ -313,18 +317,19 @@ class _Palette {
     if (dark) {
       // الوضع الداكن: خلفيات داكنة فيها لمسة من لون التطبيق، واللون الأساسي أفتح قليلًا ليُقرأ.
       const base = Color(0xFF0F1412), card = Color(0xFF1A201D);
-      final p = mix(c, w, .12);
+      // اللون الأساسي أفتح بوضوح ليُقرأ على الخلفية الداكنة.
+      final p = mix(c, w, .28);
       return _Palette(
         primary: p,
-        dark: mix(c, k, .3),
-        deep: mix(c, k, .55),
-        light: mix(c, w, .35),
-        mint: mix(card, c, .32),
-        mintSoft: mix(card, c, .16),
+        dark: mix(c, k, .25),
+        deep: mix(c, k, .5),
+        light: mix(c, w, .45),
+        mint: mix(card, c, .28),
+        mintSoft: mix(card, c, .14),
         background: mix(base, c, .05),
         line: mix(const Color(0xFF2B3430), c, .14),
-        headerTop: mix(c, w, .06),
-        deepTop: mix(c, w, .08),
+        headerTop: mix(c, k, .02),
+        deepTop: mix(c, k, .05),
         surface: mix(card, c, .05),
       );
     }

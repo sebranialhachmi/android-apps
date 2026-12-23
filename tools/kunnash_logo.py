@@ -14,7 +14,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import make_icons  # noqa: E402
 
 FONT = pathlib.Path(__file__).parent / 'fonts/ArefRuqaa-Bold.ttf'
-GREEN_DEEP = (7, 88, 61, 255)
+GREEN_DEEP = (31, 89, 67, 255)
 CREAM = (255, 250, 238, 255)
 GOLD = (242, 179, 61, 255)
 GOLD_DARK = (201, 135, 22, 255)
@@ -104,7 +104,7 @@ def glyph_layer(size, glyph, scale, shadow=True, color=(255, 255, 255, 255)):
 if __name__ == '__main__':
     app = pathlib.Path(sys.argv[1])
     make_icons.glyph_layer = glyph_layer
-    make_icons.make(app, '#0E8A5F', 0)
+    make_icons.make(app, '#2F7A5C', 0)
     # صورة الشعار داخل التطبيق (شاشة البداية والإعداد)
     assets = app / 'assets'
     assets.mkdir(exist_ok=True)

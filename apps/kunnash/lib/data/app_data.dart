@@ -29,6 +29,7 @@ class AppData extends ChangeNotifier {
   late List<ShopItem> shopping;
   late List<Note> notes;
   late List<Account> accounts;
+  late List<Installment> installments;
 
   List<T> _list<T>(String key, T Function(Map<String, dynamic>) f) {
     final out = <T>[];
@@ -53,6 +54,7 @@ class AppData extends ChangeNotifier {
     shopping = _list('shopping', ShopItem.fromJson);
     notes = _list('notes', Note.fromJson);
     accounts = _list('accounts', Account.fromJson);
+    installments = _list('installments', Installment.fromJson);
     applyPrefs();
   }
 
@@ -66,7 +68,7 @@ class AppData extends ChangeNotifier {
   VoidCallback? onSaved;
 
   /// هل في الهاتف بيانات فعلية (غير الإعدادات)؟
-  bool get hasRecords => txns.isNotEmpty || pots.isNotEmpty || ledger.people.isNotEmpty || subs.isNotEmpty || groups.isNotEmpty || shopping.isNotEmpty || notes.isNotEmpty || accounts.isNotEmpty;
+  bool get hasRecords => txns.isNotEmpty || pots.isNotEmpty || ledger.people.isNotEmpty || subs.isNotEmpty || groups.isNotEmpty || shopping.isNotEmpty || notes.isNotEmpty || accounts.isNotEmpty || installments.isNotEmpty;
 
   Future<void> save() async {
     notifyListeners();
@@ -84,8 +86,42 @@ class AppData extends ChangeNotifier {
       _s.writeList('shopping', shopping.map((e) => e.toJson()).toList()),
       _s.writeList('notes', notes.map((e) => e.toJson()).toList()),
       _s.writeList('accounts', accounts.map((e) => e.toJson()).toList()),
+      _s.writeList('installments', installments.map((e) => e.toJson()).toList()),
     ]);
+    await syncInstallmentReminders();
   }
+
+  /// تذكير شهري بكل قسط في يومه الساعة 10 صباحًا، للأشهر الثلاثة القادمة.
+  Future<void> syncInstallmentReminders() async {
+    if (kIsWeb || testMode) return;
+    try {
+      for (final m in _s.readList('inst_reminders')) {
+        await Reminders.instance.cancel((m['id'] as num).toInt());
+      }
+      final ids = <Map<String, dynamic>>[];
+      final now = DateTime.now();
+      for (final i in installments.where((i) => i.remind && !i.done)) {
+        for (var k = 0; k < 3; k++) {
+          final at = DateTime(now.year, now.month + k, i.payDay, 10);
+          if (k == 0 && i.paidIn(now)) continue;
+          final id = Reminders.idFor('inst-${i.id}-${at.year}-${at.month}');
+          await Reminders.instance.schedule(
+            id: id,
+            title: tr('قسط ${i.name}: ${Fmt.money(i.monthly)}', '${i.name} instalment: ${Fmt.money(i.monthly)}'),
+            body: tr('باقي ${Fmt.money(i.left)}. سجّل القسط في كنّاش بعد دفعه.', '${Fmt.money(i.left)} left. Record it in Kunnash once paid.'),
+            at: at,
+          );
+          ids.add({'id': id});
+        }
+      }
+      await _s.writeList('inst_reminders', ids);
+    } catch (_) {
+      // التذكير إضافة، ولا يوقف الحفظ.
+    }
+  }
+
+  /// في الاختبارات لا نلمس الإشعارات.
+  static bool testMode = false;
 
   Future<void> setLanguage(String code) async {
     profile.language = code;
@@ -217,6 +253,7 @@ class AppData extends ChangeNotifier {
     shopping = [];
     notes = [];
     accounts = [];
+    installments = [];
     applyPrefs();
     await save();
   }
@@ -248,6 +285,7 @@ class AppData extends ChangeNotifier {
     shopping = list('shopping', ShopItem.fromJson);
     notes = list('notes', Note.fromJson);
     accounts = list('accounts', Account.fromJson);
+    installments = list('installments', Installment.fromJson);
     isSetUp = true;
     applyPrefs();
     await save();
@@ -266,6 +304,7 @@ class AppData extends ChangeNotifier {
         'shopping': shopping.map((e) => e.toJson()).toList(),
         'notes': notes.map((e) => e.toJson()).toList(),
         'accounts': accounts.map((e) => e.toJson()).toList(),
+        'installments': installments.map((e) => e.toJson()).toList(),
       };
 
   /// للنسخ الاحتياطي: كل البيانات كنص JSON.

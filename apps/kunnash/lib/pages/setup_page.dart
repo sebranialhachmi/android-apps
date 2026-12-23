@@ -128,7 +128,7 @@ class _SetupPageState extends State<SetupPage> {
           contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
           leading: CircleAvatar(
             backgroundColor: selected ? Brand.green : Brand.mint,
-            foregroundColor: selected ? Colors.white : Brand.greenDeep,
+            foregroundColor: selected ? Colors.white : Brand.onMint,
             child: Text(code.toUpperCase(), style: const TextStyle(fontWeight: FontWeight.w800)),
           ),
           title: Text(label, style: t.titleLarge),
@@ -145,6 +145,61 @@ class _SetupPageState extends State<SetupPage> {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
+        if (Cloud.instance.enabled)
+          ListenableBuilder(
+            listenable: Cloud.instance,
+            builder: (context, _) => Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Cloud.instance.signedIn
+                    ? Row(
+                        children: [
+                          Icon(Icons.cloud_done_rounded, color: Brand.green),
+                          const SizedBox(width: 10),
+                          Expanded(child: Text(tr('حسابك جاهز: ${Cloud.instance.email}', 'Your account is ready: ${Cloud.instance.email}'))),
+                        ],
+                      )
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(Icons.cloud_sync_rounded, color: Brand.green, size: 30),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Text(
+                                  tr('احفظ بياناتك في حساب بالإيميل، فلا تضيع إن غيّرت هاتفك.', 'Save your data to an email account so it is safe if you change phones.'),
+                                  style: const TextStyle(fontWeight: FontWeight.w700),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: FilledButton(
+                                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => AccountPage(data: d, startSignUp: true, popWhenDone: true))),
+                                  child: Text(tr('أنشئ حسابًا', 'Create account')),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: OutlinedButton(
+                                  onPressed: () async {
+                                    await Navigator.push(context, MaterialPageRoute(builder: (_) => AccountPage(data: d, fromSetup: true)));
+                                    if (d.isSetUp) widget.onDone();
+                                  },
+                                  child: Text(tr('عندي حساب', 'I have one')),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+              ),
+            ),
+          ),
         _title(
           t,
           tr('اختر اللغة', 'Choose your language'),
@@ -155,17 +210,6 @@ class _SetupPageState extends State<SetupPage> {
         option('en', 'English', 'الإنجليزية'),
         const SizedBox(height: 24),
         FilledButton(onPressed: () => _go(1), child: Text(tr('التالي', 'Next'))),
-        if (Cloud.instance.enabled) ...[
-          const SizedBox(height: 8),
-          TextButton.icon(
-            onPressed: () async {
-              await Navigator.push(context, MaterialPageRoute(builder: (_) => AccountPage(data: d, fromSetup: true)));
-              if (d.isSetUp) widget.onDone();
-            },
-            icon: const Icon(Icons.login_rounded),
-            label: Text(tr('عندي حساب: سجّل الدخول واسترجع بياناتي', 'I have an account: sign in and restore')),
-          ),
-        ],
       ],
     );
   }

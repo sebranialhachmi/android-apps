@@ -2,6 +2,7 @@ import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kunnash/data/app_data.dart';
 import 'package:kunnash/data/extras.dart';
+import 'package:kunnash/data/coach.dart';
 import 'package:kunnash/data/catalog.dart';
 import 'package:kunnash/data/debts.dart';
 import 'package:kunnash/data/models.dart';
@@ -123,5 +124,21 @@ void main() {
     expect(d.notes.single.title, 'قائمة');
     expect(d.accounts.single.balance, 300);
     expect(parseQuickItem('طماطم ٣'), ('طماطم', 3));
+  });
+
+  test('هدف بالأقساط: الباقي والنسبة والموعد', () async {
+    final d = await fresh();
+    final i = Installment(name: 'جوال', total: 10000, monthly: 1000, payDay: 5);
+    d.installments.add(i);
+    expect(i.monthsLeft, 10);
+    i.payments.add(AccountMove(amount: 5000, date: DateTime(2026, 12, 3)));
+    expect(i.progress, .5);
+    expect(i.left, 5000);
+    expect(i.nextDue(DateTime(2026, 12, 10)), DateTime(2027, 1, 5));
+    expect(i.nextDue(DateTime(2027, 1, 2)), DateTime(2027, 1, 5));
+    expect(coachLine(d, DateTime(2027, 1, 3)), contains('جوال'));
+    i.payments.add(AccountMove(amount: 5000));
+    expect(i.done, isTrue);
+    expect(Installment.fromJson(i.toJson()).paid, 10000);
   });
 }

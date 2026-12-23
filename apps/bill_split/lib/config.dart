@@ -5,7 +5,7 @@ const appConfig = AppConfig(
   appName: 'تقسيم الفاتورة',
   packageName: 'com.bilalapps.billsplit',
   privacyPolicyUrl: 'https://example.com/privacy-billsplit.html',
-  seedColor: Color(0xFF0E8A5F),
+  seedColor: Color(0xFF2F7A5C),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
   disclaimer: 'التطبيق يحسب فقط ولا يحوّل أي أموال. البيانات محفوظة على جهازك.',

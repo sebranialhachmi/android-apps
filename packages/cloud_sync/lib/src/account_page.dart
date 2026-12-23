@@ -54,7 +54,7 @@ class _CloudAccountPageState extends State<CloudAccountPage> {
 
   Future<void> _submit() async {
     final email = _email.text.trim();
-    // الحساب الجديد يحتاج 8 أحرف على الأقل، وتسجيل الدخول يقبل 6 لمن سجّل قبل ذلك.
+    // الحساب الجديد يحتاج 8 أحرف على الأقل. تسجيل الدخول يقبل 6 حتى لا يُقفل من سجّل قبل هذا التعديل.
     final minLen = _signUp ? 8 : 6;
     if (!email.contains('@') || _pass.text.length < minLen) {
       showSnack(context, tr('اكتب إيميلًا صحيحًا وكلمة مرور من $minLen أحرف على الأقل.', 'Enter a valid email and a password of $minLen+ characters.'));
@@ -65,25 +65,111 @@ class _CloudAccountPageState extends State<CloudAccountPage> {
     if (!mounted) return;
     if (err == 'confirm') {
       setState(() => _busy = false);
-      await showDialog<void>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: Text(tr('أكّد إيميلك', 'Confirm your email')),
-          content: Text(tr('أرسلنا رسالة إلى $email. افتحها واضغط الرابط، ثم ارجع وسجّل الدخول.',
-              'We sent a message to $email. Open it, tap the link, then come back and sign in.')),
-          actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('حسنًا', 'OK')))],
-        ),
-      );
-      setState(() => _signUp = false);
+      final ok = await _askCode(email);
+      if (!ok || !mounted) return;
+      setState(() => _busy = true);
+      await _afterSignIn();
+      if (mounted) setState(() => _busy = false);
+      
       return;
     }
     if (err != null) {
       setState(() => _busy = false);
-      showSnack(context, _msg(err));
-      return;
+      if (err.toLowerCase().contains('not confirmed')) {
+        await c.resendCode(email);
+        final ok = await _askCode(email);
+        if (!ok || !mounted) return;
+        // بعد التحقق نسجّل الدخول بكلمة المرور.
+        final again = await c.signIn(email, _pass.text);
+        if (again != null) {
+          if (mounted) showSnack(context, _msg(again));
+          return;
+        }
+      } else {
+        showSnack(context, _msg(err));
+        return;
+      }
     }
     await _afterSignIn();
     if (mounted) setState(() => _busy = false);
+    
+  }
+
+  /// نافذة رمز التحقق: المستخدم يكتب الرقم الذي وصله على الإيميل داخل التطبيق.
+  Future<bool> _askCode(String email) async {
+    final code = TextEditingController();
+    var busy = false;
+    String? error;
+    final ok = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, set) => AlertDialog(
+          title: Text(tr('اكتب رمز التحقق', 'Enter the verification code')),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(tr('أرسلنا رمزًا من أرقام إلى $email. اكتبه هنا، بدون فتح أي رابط.', 'We sent a numeric code to $email. Type it here, no link needed.')),
+              const SizedBox(height: 12),
+              TextField(
+                controller: code,
+                autofocus: true,
+                textAlign: TextAlign.center,
+                textDirection: TextDirection.ltr,
+                keyboardType: TextInputType.number,
+                maxLength: 8,
+                style: const TextStyle(fontSize: 26, letterSpacing: 8, fontWeight: FontWeight.w800),
+                decoration: InputDecoration(counterText: '', errorText: error),
+              ),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton(
+                  onPressed: busy
+                      ? null
+                      : () async {
+                          final e = await c.resendCode(email);
+                          if (ctx.mounted) set(() => error = e == null ? null : _msg(e));
+                          if (e == null && mounted) showSnack(context, tr('أرسلنا رمزًا جديدًا', 'A new code was sent'));
+                        },
+                  child: Text(tr('لم يصلني الرمز: أعد الإرسال', 'No code? Send again')),
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(onPressed: busy ? null : () => Navigator.pop(ctx, false), child: Text(tr('لاحقًا', 'Later'))),
+            FilledButton(
+              onPressed: busy
+                  ? null
+                  : () async {
+                      final v = code.text.replaceAll(RegExp(r'\s'), '');
+                      if (v.length < 6) {
+                        set(() => error = tr('الرمز من 6 أرقام على الأقل', 'The code has at least 6 digits'));
+                        return;
+                      }
+                      set(() => busy = true);
+                      final e = await c.verifyCode(email, v);
+                      if (!ctx.mounted) return;
+                      if (e == null) {
+                        Navigator.pop(ctx, true);
+                      } else {
+                        set(() {
+                          busy = false;
+                          error = e.toLowerCase().contains('expired') || e.toLowerCase().contains('invalid')
+                              ? tr('الرمز غير صحيح أو انتهت صلاحيته', 'The code is wrong or expired')
+                              : _msg(e);
+                        });
+                      }
+                    },
+              child: Text(tr('تحقق', 'Verify')),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (ok == true && mounted) showSnack(context, tr('تم التحقق، حسابك جاهز.', 'Verified, your account is ready.'));
+    return ok == true;
   }
 
   /// بعد الدخول: إن وُجدت نسخة في الحساب نسأل هل نسترجعها، وإلا نرفع بيانات الهاتف.

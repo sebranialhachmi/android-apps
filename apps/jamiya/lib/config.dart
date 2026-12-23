@@ -6,7 +6,7 @@ const appConfig = AppConfig(
   appName: 'الجمعية',
   packageName: 'com.bilalapps.jamiya',
   privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/jamiya.md',
-  seedColor: Color(0xFF0E8A5F),
+  seedColor: Color(0xFF2F7A5C),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
   disclaimer: 'التطبيق للمتابعة فقط ولا يحوّل أموالًا ولا يحتفظ بها. البيانات محفوظة على جهازك.',

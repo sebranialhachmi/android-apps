@@ -59,6 +59,16 @@ class CloudSync extends ChangeNotifier {
         return r.session == null ? 'confirm' : null;
       });
 
+  Future<String?> verifyCode(String email, String code) => _guard(() async {
+        await _c.auth.verifyOTP(email: email.trim(), token: code.trim(), type: OtpType.signup);
+        return null;
+      });
+
+  Future<String?> resendCode(String email) => _guard(() async {
+        await _c.auth.resend(type: OtpType.signup, email: email.trim());
+        return null;
+      });
+
   Future<String?> signIn(String email, String password) => _guard(() async {
         await _c.auth.signInWithPassword(email: email.trim(), password: password);
         return null;

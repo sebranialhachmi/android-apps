@@ -6,6 +6,7 @@ import '../data/app_data.dart';
 import 'activity_tab.dart';
 import 'debts_tab.dart';
 import 'home_tab.dart';
+import 'installment_pages.dart';
 import 'more_tab.dart';
 import 'subs_page.dart';
 import 'pot_pages.dart';
@@ -63,9 +64,35 @@ class _RootPageState extends State<RootPage> {
             label: Text(tr('شخص', 'Person')),
           ),
           4 => FloatingActionButton.extended(
-            onPressed: () => showSubSheet(context, d),
+            onPressed: () async {
+              final pick = await showModalBottomSheet<int>(
+                context: context,
+                builder: (ctx) => SafeArea(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      ListTile(
+                        leading: const Icon(Icons.autorenew_rounded),
+                        title: Text(tr('اشتراك يتجدد', 'Recurring subscription')),
+                        subtitle: Text(tr('Netflix، باقة الجوال، النادي…', 'Netflix, phone plan, gym…')),
+                        onTap: () => Navigator.pop(ctx, 0),
+                      ),
+                      ListTile(
+                        leading: const Icon(Icons.flag_rounded),
+                        title: Text(tr('هدف بالأقساط', 'Instalment goal')),
+                        subtitle: Text(tr('شيء تدفعه كل شهر حتى يكتمل', 'Something you pay monthly until done')),
+                        onTap: () => Navigator.pop(ctx, 1),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+              if (!context.mounted) return;
+              if (pick == 0) showSubSheet(context, d);
+              if (pick == 1) showInstallmentSheet(context, d);
+            },
             icon: const Icon(Icons.add_rounded),
-            label: Text(tr('اشتراك', 'Add')),
+            label: Text(tr('إضافة', 'Add')),
           ),
           _ => null,
         };

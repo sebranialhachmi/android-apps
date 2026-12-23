@@ -147,3 +147,70 @@ class Account {
     moves: [for (final m in (j['m'] as List? ?? const [])) AccountMove.fromJson(Map<String, dynamic>.from(m as Map))],
   );
 }
+
+// ———— هدف بالأقساط ————
+
+/// شيء تدفعه على أقساط شهرية (مثل جوال بـ10,000 تدفع منه 1,000 كل شهر).
+class Installment {
+  Installment({
+    String? id,
+    required this.name,
+    required this.total,
+    required this.monthly,
+    this.payDay = 1,
+    this.remind = true,
+    List<AccountMove>? payments,
+    DateTime? created,
+  }) : id = id ?? newId(),
+       payments = payments ?? [],
+       created = created ?? DateTime.now();
+
+  final String id;
+  String name;
+  double total;
+  double monthly;
+
+  /// يوم القسط في الشهر (1-28).
+  int payDay;
+  bool remind;
+  final List<AccountMove> payments;
+  final DateTime created;
+
+  double get paid => payments.fold(0.0, (a, p) => a + p.amount);
+  double get left => (total - paid).clamp(0, double.infinity).toDouble();
+  double get progress => total <= 0 ? 0 : (paid / total).clamp(0, 1).toDouble();
+  bool get done => total > 0 && paid >= total - 0.005;
+
+  /// عدد الأقساط الباقية بالقسط الحالي.
+  int get monthsLeft => monthly <= 0 ? 0 : (left / monthly).ceil();
+
+  /// هل دُفع قسط هذا الشهر؟
+  bool paidIn(DateTime month) => payments.any((p) => p.date.year == month.year && p.date.month == month.month);
+
+  /// موعد القسط القادم (اليوم إن لم يُدفع قسط هذا الشهر بعد).
+  DateTime? nextDue(DateTime now) {
+    if (done) return null;
+    return paidIn(now) ? DateTime(now.year, now.month + 1, payDay) : DateTime(now.year, now.month, payDay);
+  }
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'n': name,
+    't': total,
+    'm': monthly,
+    'd': payDay,
+    'r': remind,
+    'p': payments.map((e) => e.toJson()).toList(),
+    'c': created.toIso8601String(),
+  };
+  factory Installment.fromJson(Map<String, dynamic> j) => Installment(
+    id: j['id'] as String?,
+    name: j['n'] as String? ?? '',
+    total: _n(j['t']),
+    monthly: _n(j['m']),
+    payDay: ((j['d'] as num?)?.toInt() ?? 1).clamp(1, 28),
+    remind: j['r'] != false,
+    payments: [for (final m in (j['p'] as List? ?? const [])) AccountMove.fromJson(Map<String, dynamic>.from(m as Map))],
+    created: DateTime.tryParse(j['c']?.toString() ?? ''),
+  );
+}

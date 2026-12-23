@@ -97,7 +97,7 @@ void main() {
     await tester.ensureVisible(find.text('Start'));
     await tester.tap(find.text('Start'));
     await tester.pumpAndSettle();
-    expect(find.text('Available balance'), findsOneWidget);
+    expect(find.textContaining('Available balance'), findsOneWidget);
     for (final tab in ['Spending', 'Savings', 'Debts', 'Subscriptions', 'Home']) {
       await tester.tap(find.text(tab).last);
       await tester.pumpAndSettle();

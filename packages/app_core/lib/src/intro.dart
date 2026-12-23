@@ -390,7 +390,7 @@ class _OnboardPage extends StatelessWidget {
                     Text(
                       item.title,
                       textAlign: TextAlign.center,
-                      style: theme.textTheme.headlineSmall?.copyWith(color: Brand.greenDeep),
+                      style: theme.textTheme.headlineSmall?.copyWith(color: Brand.onMint),
                     ),
                     const SizedBox(height: 12),
                     Text(

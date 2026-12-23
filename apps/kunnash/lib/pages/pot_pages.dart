@@ -87,7 +87,7 @@ class _PotCard extends StatelessWidget {
     final bal = data.potBalance(pot);
     final c = pot.colorValue;
     return Material(
-      color: Colors.white,
+      color: Brand.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
         side: BorderSide(color: c.withValues(alpha: .35)),
@@ -118,20 +118,12 @@ class _PotCard extends StatelessWidget {
                 alignment: AlignmentDirectional.centerStart,
                 child: Text(
                   Fmt.money(bal),
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18, color: c),
+                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18, color: vivid(c)),
                 ),
               ),
               if (pot.target > 0) ...[
                 const SizedBox(height: 6),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: LinearProgressIndicator(
-                    value: (bal / pot.target).clamp(0, 1).toDouble(),
-                    color: c,
-                    backgroundColor: c.withValues(alpha: .15),
-                    minHeight: 6,
-                  ),
-                ),
+                GoalProgress(done: bal, target: pot.target, color: c, compact: true),
               ],
             ],
           ),
@@ -162,7 +154,7 @@ class _AddCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             tr('صندوق جديد', 'New pot'),
-            style: TextStyle(fontWeight: FontWeight.w700, color: Brand.greenDeep),
+            style: TextStyle(fontWeight: FontWeight.w700, color: Brand.onMint),
           ),
         ],
       ),
@@ -337,7 +329,26 @@ class PotPage extends StatelessWidget {
       ),
     );
     final v = Fmt.parse(c.text) ?? 0;
-    if (ok == true && v > 0) await data.movePot(pot, deposit ? v : -v);
+    if (ok != true || v <= 0) return;
+    final before = pot.target > 0 ? data.potBalance(pot) / pot.target : 0.0;
+    await data.movePot(pot, deposit ? v : -v);
+    if (!deposit || pot.target <= 0 || !context.mounted) return;
+    final after = data.potBalance(pot) / pot.target;
+    if (before < 1 && after >= 1) {
+      await celebrate(
+        context,
+        tr('مبروك! اكتملت ${pot.name}', 'Congrats! ${pot.name} is complete'),
+        tr('جمعت ${Fmt.money(pot.target)} كاملة. هدفك صار بين يديك.', 'You saved the full ${Fmt.money(pot.target)}. Your goal is within reach.'),
+      );
+    } else if (before < .5 && after >= .5) {
+      await celebrate(
+        context,
+        tr('تجاوزت النصف!', 'Past halfway!'),
+        tr('أنت في ${(after * 100).floor()}% من ${pot.name}. باقي ${Fmt.money(pot.target - data.potBalance(pot))}.', 'You are at ${(after * 100).floor()}% of ${pot.name}. ${Fmt.money(pot.target - data.potBalance(pot))} to go.'),
+      );
+    } else {
+      showSnack(context, tr('أحسنت! حطيت ${Fmt.money(v)} في ${pot.name}.', 'Nice! ${Fmt.money(v)} added to ${pot.name}.'));
+    }
   }
 
   @override
@@ -435,6 +446,10 @@ class PotPage extends StatelessWidget {
                   ],
                 ),
               ),
+              if (pot.target > 0) ...[
+                const SizedBox(height: 12),
+                GoalProgress(done: bal, target: pot.target, color: pot.colorValue),
+              ],
               const SizedBox(height: 12),
               Row(
                 children: [
