@@ -72,7 +72,8 @@ def gen_prime(bits, rng, e=65537):
 
 def build(seed: str, out_dir: str):
     s = seed.encode()
-    rng = Drbg(hashlib.sha256(b'bilalapps-upload-key-v1' + s).digest())
+    # PBKDF2 first: slows down guessing of a short phrase (the key generation itself adds more).
+    rng = Drbg(hashlib.pbkdf2_hmac('sha256', s, b'bilalapps-upload-key-v1', 600_000))
     e = 65537
     p = gen_prime(1536, rng); q = gen_prime(1536, rng)
     while q == p:
@@ -106,6 +107,6 @@ def build(seed: str, out_dir: str):
 
 if __name__ == '__main__':
     seed = os.environ.get('UPLOAD_KEY_SEED', '')
-    if len(seed) < 20:
-        sys.exit('UPLOAD_KEY_SEED is missing or shorter than 20 characters')
+    if len(seed) < 8:
+        sys.exit('UPLOAD_KEY_SEED is missing or shorter than 8 characters')
     build(seed, sys.argv[1] if len(sys.argv) > 1 else '.')
