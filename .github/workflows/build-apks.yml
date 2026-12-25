@@ -60,6 +60,45 @@ jobs:
           path: apps/${{ matrix.app }}/build/app/outputs/flutter-apk/app-release.apk
           retention-days: 14
 
+      - name: الأذونات النهائية في التطبيق
+        run: |
+          AAPT=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)aapt2
+          echo "### ${{ matrix.app }}" >> $GITHUB_STEP_SUMMARY
+          $AAPT dump permissions build/app/outputs/flutter-apk/app-release.apk | sed 's/^/    /' >> $GITHUB_STEP_SUMMARY || true
+          $AAPT dump badging build/app/outputs/flutter-apk/app-release.apk | grep -E "^(package|sdkVersion|targetSdkVersion)" | sed 's/^/    /' >> $GITHUB_STEP_SUMMARY || true
+
+      - name: بناء حزمة المتجر AAB
+        # نسخة Google Play: إعلانات حقيقية من store/admob.json (أو بلا إعلانات إن كانت فارغة)،
+        # ورقم إصدار يزيد تلقائيًا مع كل بناء، وتوقيع بمفتاح الرفع المشتق من السر UPLOAD_KEY_SEED.
+        if: github.ref == 'refs/heads/main'
+        env:
+          UPLOAD_KEY_SEED: ${{ secrets.UPLOAD_KEY_SEED }}
+        run: |
+          set -a; eval "$(python3 ../../tools/store_env.py ${{ matrix.app }})"; set +a
+          if [ -n "$UPLOAD_KEY_SEED" ]; then
+            pip install -q cryptography
+            python3 ../../tools/upload_key.py "$RUNNER_TEMP/signing"
+            cp "$RUNNER_TEMP/signing/key.properties" android/key.properties
+          else
+            echo "::warning::${{ matrix.app }}: السر UPLOAD_KEY_SEED غير موجود، فالحزمة موقّعة بمفتاح تجريبي ولا يقبلها Google Play."
+          fi
+          ORG_GRADLE_PROJECT_admobAppId="$ADMOB_APP_ID" flutter build appbundle --release \
+            --obfuscate --split-debug-info=build/symbols-aab \
+            --build-number=${{ github.run_number }} \
+            --dart-define=STORE_BUILD=true \
+            --dart-define=ADMOB_BANNER="$ADMOB_BANNER" \
+            --dart-define=ADMOB_INTERSTITIAL="$ADMOB_INTERSTITIAL"
+          rm -f android/key.properties
+          rm -rf "$RUNNER_TEMP/signing"
+
+      - name: رفع حزمة المتجر
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ${{ matrix.app }}-aab
+          path: apps/${{ matrix.app }}/build/app/outputs/bundle/release/app-release.aab
+          retention-days: 30
+
   release:
     # ينشر ملفات APK في صفحة Releases حتى تُنزَّل من الهاتف مباشرة بلا فك ضغط.
     needs: build
@@ -78,6 +117,11 @@ jobs:
           for d in artifacts/*-apk; do
             app=$(basename "$d" -apk)
             cp "$d/app-release.apk" "out/$app.apk"
+          done
+          for d in artifacts/*-aab; do
+            [ -f "$d/app-release.aab" ] || continue
+            app=$(basename "$d" -aab)
+            cp "$d/app-release.aab" "out/$app.aab"
           done
           ls -la out
 
@@ -114,9 +158,10 @@ jobs:
 
           الوضع الليلي في كل التطبيقات من زر القمر أعلى الشاشة أو من الإعدادات.
           إذا كان عندك نسخة قديمة من التطبيق، احذفها أولًا ثم ثبّت الجديدة.
-          نسخ تجريبية موقّعة بمفتاح تجريبي، للتجربة فقط وليست للنشر في المتجر.
+          ملفات apk للتجربة على الهاتف (إعلانات تجريبية). ملفات aab هي نسخ Google Play، تُرفع في Play Console ولا تُثبّت مباشرة.
           NOTES
-          gh release create "apks-${{ github.run_number }}" out/*.apk \
+          shopt -s nullglob
+          gh release create "apks-${{ github.run_number }}" out/*.apk out/*.aab \
             --repo "${{ github.repository }}" \
             --target "${{ github.sha }}" \
             --title "تطبيقات للتجربة (بناء ${{ github.run_number }})" \

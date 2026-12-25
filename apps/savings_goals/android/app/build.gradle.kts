@@ -39,6 +39,9 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // معرّف تطبيق AdMob: الحقيقي في نسخة المتجر (من store/admob.json عبر -PadmobAppId)، والتجريبي في غيرها.
+        manifestPlaceholders["admobAppId"] = (project.findProperty("admobAppId") as String?)
+            ?.takeIf { it.isNotBlank() } ?: "ca-app-pub-3940256099942544~3347511713"
     }
 
     signingConfigs {
@@ -48,6 +51,7 @@ android {
                 keyPassword = keystoreProperties["keyPassword"] as String
                 storeFile = file(keystoreProperties["storeFile"] as String)
                 storePassword = keystoreProperties["storePassword"] as String
+                storeType = (keystoreProperties["storeType"] as String?) ?: "jks"
             }
         }
     }

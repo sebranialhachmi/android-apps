@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../app_config.dart';
+import 'ad_ids.dart';
 
 /// يدير الموافقة على الإعلانات (UMP) وتحميل الإعلانات وعرضها.
 ///
@@ -30,11 +31,19 @@ class AdsService {
 
   AppConfig get config => _config;
 
+  /// معرّف البانر المستعمل فعلًا (الحقيقي في نسخة المتجر).
+  String get bannerId => StoreAds.banner(_config.bannerAdUnitId);
+
+  /// معرّف الإعلان البيني المستعمل فعلًا.
+  String get interstitialId => StoreAds.interstitial(_config.interstitialAdUnitId);
+
   /// يُستدعى مرة واحدة من [CoreApp] عند تشغيل التطبيق.
   Future<void> start(AppConfig config) async {
     if (_started) return;
     _started = true;
     _config = config;
+    // نسخة متجر بلا معرّفات AdMob حقيقية: لا إعلانات ولا نموذج موافقة.
+    if (!StoreAds.enabled) return;
 
     final params = ConsentRequestParameters();
     ConsentInformation.instance.requestConsentInfoUpdate(
@@ -77,12 +86,12 @@ class AdsService {
   }
 
   void _loadInterstitial() {
-    if (!canShowAds.value || _interstitial != null || _loadingInterstitial) {
+    if (!canShowAds.value || _interstitial != null || _loadingInterstitial || interstitialId.isEmpty) {
       return;
     }
     _loadingInterstitial = true;
     InterstitialAd.load(
-      adUnitId: _config.interstitialAdUnitId,
+      adUnitId: interstitialId,
       request: const AdRequest(),
       adLoadCallback: InterstitialAdLoadCallback(
         onAdLoaded: (ad) {

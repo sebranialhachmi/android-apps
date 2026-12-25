@@ -48,7 +48,7 @@ class _BannerAdSlotState extends State<BannerAdSlot> {
     await _ad?.dispose();
     _loaded = false;
     final ad = BannerAd(
-      adUnitId: _ads.config.bannerAdUnitId,
+      adUnitId: _ads.bannerId,
       size: size,
       request: const AdRequest(),
       listener: BannerAdListener(

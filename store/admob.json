@@ -1,0 +1,120 @@
+{
+ "_comment": "AdMob IDs for the Play Store builds (AAB). These IDs are not secret. Fill them once the AdMob account exists; the next build puts real ads in the store version. Empty = the store version shows no ads at all (never test ads).",
+ "apps": {
+  "kunnash": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "domino": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "baloot": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "imsakiya": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "qibla": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "qr_scanner": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "grade_calc": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "card_scores": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "countdown_days": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "saudi_calcs": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "jamiya": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "car_care": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "vat_calc": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "lucky_wheel": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "loan_calc": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "hadith_daily": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "tasbih": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "hijri_age": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "unit_converter": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "shift_calendar": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "rakat_counter": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "discount_calc": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  },
+  "toolbox": {
+   "appId": "",
+   "banner": "",
+   "interstitial": ""
+  }
+ }
+}

@@ -17,3 +17,24 @@ class TestAdIds {
   /// إعلان بيني تجريبي.
   static const interstitial = 'ca-app-pub-3940256099942544/1033173712';
 }
+
+/// معرّفات الإعلانات الحقيقية في نسخة المتجر.
+///
+/// نسخة المتجر (AAB) تُبنى بـ `--dart-define=STORE_BUILD=true` ومعها معرّفات AdMob
+/// الحقيقية من ملف `store/admob.json` في المستودع. نسخ التجربة (APK) تعرض الإعلانات
+/// التجريبية. إن بُنيت نسخة متجر بلا معرّفات حقيقية فلا تعرض أي إعلان أبدًا،
+/// حتى لا يصل إعلان تجريبي إلى المتجر.
+class StoreAds {
+  StoreAds._();
+
+  static const storeBuild = bool.fromEnvironment('STORE_BUILD');
+  static const _banner = String.fromEnvironment('ADMOB_BANNER');
+  static const _interstitial = String.fromEnvironment('ADMOB_INTERSTITIAL');
+
+  /// هل تُعرض الإعلانات في هذه النسخة؟
+  static bool get enabled => !storeBuild || _banner.isNotEmpty;
+
+  static String banner(String fromConfig) => _banner.isNotEmpty ? _banner : fromConfig;
+  static String interstitial(String fromConfig) =>
+      _interstitial.isNotEmpty ? _interstitial : (storeBuild ? '' : fromConfig);
+}
