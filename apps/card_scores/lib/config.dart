@@ -6,7 +6,7 @@ const appConfig = AppConfig(
   appName: 'حاسبة الصكة',
   packageName: 'com.bilalapps.cardscores',
   // ارفع ملف privacy-policy.html على موقعك وضع رابطه هنا.
-  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/card_scores.md',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/privacy/card_scores.html',
   seedColor: Color(0xFF7048E8),
   // ضع معرّفات وحداتك من AdMob هنا (احذف TestAdIds):
   bannerAdUnitId: TestAdIds.banner,

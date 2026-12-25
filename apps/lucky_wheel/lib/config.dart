@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'عجلة القرعة',
   packageName: 'com.bilalapps.luckywheel',
-  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/lucky_wheel.md',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/privacy/lucky_wheel.html',
   seedColor: Color(0xFF7048E8),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

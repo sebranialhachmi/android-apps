@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'عداد الركعات',
   packageName: 'com.bilalapps.rakat',
-  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/rakat_counter.md',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/privacy/rakat_counter.html',
   seedColor: Color(0xFF087F5B),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

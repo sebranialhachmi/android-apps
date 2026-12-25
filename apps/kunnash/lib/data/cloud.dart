@@ -8,6 +8,9 @@ import 'app_data.dart';
 
 /// الحساب بالإيميل وحفظ البيانات على الخادم، حتى تبقى عند تغيير الهاتف.
 /// كل مستخدم له صف واحد في جدول kunnash_backups، وقواعد قاعدة البيانات تمنع غيره من قراءته.
+/// الصفحة التي تفتح بعد الضغط على رابط تأكيد الإيميل.
+const confirmedPage = 'https://sebranialhachmi.github.io/confirmed.html';
+
 class Cloud extends ChangeNotifier {
   Cloud._();
   static final Cloud instance = Cloud._();
@@ -46,20 +49,14 @@ class Cloud extends ChangeNotifier {
 
   /// يرجع null عند النجاح، أو رسالة الخطأ.
   Future<String?> signUp(String email, String password) => _guard(() async {
-        final r = await _c.auth.signUp(email: email.trim(), password: password);
+        final r = await _c.auth.signUp(email: email.trim(), password: password, emailRedirectTo: confirmedPage);
         if (r.session == null) return 'confirm';
         return null;
       });
 
-  /// يتحقق من الرمز الذي وصل إلى الإيميل بعد إنشاء الحساب.
-  Future<String?> verifyCode(String email, String code) => _guard(() async {
-        await _c.auth.verifyOTP(email: email.trim(), token: code.trim(), type: OtpType.signup);
-        return null;
-      });
-
-  /// يرسل رمز التحقق من جديد.
-  Future<String?> resendCode(String email) => _guard(() async {
-        await _c.auth.resend(type: OtpType.signup, email: email.trim());
+  /// يرسل رسالة تأكيد الإيميل (الرابط) من جديد.
+  Future<String?> resendLink(String email) => _guard(() async {
+        await _c.auth.resend(type: OtpType.signup, email: email.trim(), emailRedirectTo: confirmedPage);
         return null;
       });
 

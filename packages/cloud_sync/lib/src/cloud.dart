@@ -9,6 +9,9 @@ const cloudUrl = 'https://ypdnvnhxasormgujzdmb.supabase.co';
 const cloudKey = 'sb_publishable_rOE4u8Rm7rLy0HiSf8Wvqw_op-H33pC';
 
 /// الحساب بالإيميل، وحفظ بيانات التطبيق في صف واحد لكل (مستخدم، تطبيق).
+/// الصفحة التي تفتح بعد الضغط على رابط تأكيد الإيميل.
+const confirmedPage = 'https://sebranialhachmi.github.io/confirmed.html';
+
 class CloudSync extends ChangeNotifier {
   CloudSync._();
   static final CloudSync instance = CloudSync._();
@@ -55,17 +58,13 @@ class CloudSync extends ChangeNotifier {
 
   /// يرجع null عند النجاح، أو 'confirm' إن احتاج تأكيد الإيميل، أو رسالة الخطأ.
   Future<String?> signUp(String email, String password) => _guard(() async {
-        final r = await _c.auth.signUp(email: email.trim(), password: password);
+        final r = await _c.auth.signUp(email: email.trim(), password: password, emailRedirectTo: confirmedPage);
         return r.session == null ? 'confirm' : null;
       });
 
-  Future<String?> verifyCode(String email, String code) => _guard(() async {
-        await _c.auth.verifyOTP(email: email.trim(), token: code.trim(), type: OtpType.signup);
-        return null;
-      });
-
-  Future<String?> resendCode(String email) => _guard(() async {
-        await _c.auth.resend(type: OtpType.signup, email: email.trim());
+  /// يرسل رسالة تأكيد الإيميل (الرابط) من جديد.
+  Future<String?> resendLink(String email) => _guard(() async {
+        await _c.auth.resend(type: OtpType.signup, email: email.trim(), emailRedirectTo: confirmedPage);
         return null;
       });
 

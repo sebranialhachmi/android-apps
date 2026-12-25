@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'فاتورة الكهرباء',
   packageName: 'com.bilalapps.elecbill',
-  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/elec_bill.md',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/',
   seedColor: Color(0xFF1C7ED6),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'الحصّالة',
   packageName: 'com.bilalapps.savings',
-  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/savings_goals.md',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/',
   seedColor: Color(0xFF2F7A5C),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

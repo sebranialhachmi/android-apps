@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'ماسح QR والباركود',
   packageName: 'com.bilalapps.qrscanner',
-  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/qr_scanner.md',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/privacy/qr_scanner.html',
   seedColor: Color(0xFF1C7ED6),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

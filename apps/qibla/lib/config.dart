@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'القبلة ومواقيت الصلاة',
   packageName: 'com.bilalapps.qibla',
-  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/qibla.md',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/privacy/qibla.html',
   seedColor: Color(0xFF0C8599),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

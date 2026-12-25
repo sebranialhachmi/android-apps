@@ -68,41 +68,26 @@ class _AccountPageState extends State<AccountPage> {
     setState(() => _busy = true);
     final err = _signUp ? await c.signUp(email, _pass.text) : await c.signIn(email, _pass.text);
     if (!mounted) return;
-    if (err == 'confirm') {
+    if (err == 'confirm' || (err != null && err.toLowerCase().contains('not confirmed'))) {
       setState(() => _busy = false);
-      final ok = await _askCode(email);
+      // تسجيل دخول بإيميل لم يتأكد بعد: نعيد إرسال رابط التأكيد.
+      if (err != 'confirm') await c.resendLink(email);
+      if (!mounted) return;
+      final ok = await _waitForLink(email);
       if (!ok || !mounted) return;
-      setState(() => _busy = true);
-      await _afterSignIn();
-      if (mounted) setState(() => _busy = false);
-      if (widget.popWhenDone && mounted && c.signedIn) Navigator.pop(context);
+    } else if (err != null) {
+      setState(() => _busy = false);
+      showSnack(context, _msg(err));
       return;
     }
-    if (err != null) {
-      setState(() => _busy = false);
-      if (err.toLowerCase().contains('not confirmed')) {
-        await c.resendCode(email);
-        final ok = await _askCode(email);
-        if (!ok || !mounted) return;
-        // بعد التحقق نسجّل الدخول بكلمة المرور.
-        final again = await c.signIn(email, _pass.text);
-        if (again != null) {
-          if (mounted) showSnack(context, _msg(again));
-          return;
-        }
-      } else {
-        showSnack(context, _msg(err));
-        return;
-      }
-    }
+    setState(() => _busy = true);
     await _afterSignIn();
     if (mounted) setState(() => _busy = false);
     if (widget.popWhenDone && mounted && c.signedIn) Navigator.pop(context);
   }
 
-  /// نافذة رمز التحقق: المستخدم يكتب الرقم الذي وصله على الإيميل داخل التطبيق.
-  Future<bool> _askCode(String email) async {
-    final code = TextEditingController();
+  /// نافذة التأكيد: المستخدم يفتح الإيميل ويضغط الرابط، ثم يرجع ويضغط «أكّدت إيميلي».
+  Future<bool> _waitForLink(String email) async {
     var busy = false;
     String? error;
     final ok = await showDialog<bool>(
@@ -110,34 +95,30 @@ class _AccountPageState extends State<AccountPage> {
       barrierDismissible: false,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, set) => AlertDialog(
-          title: Text(tr('اكتب رمز التحقق', 'Enter the verification code')),
+          title: Text(tr('أكّد إيميلك', 'Confirm your email')),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(tr('أرسلنا رمزًا من أرقام إلى $email. اكتبه هنا، بدون فتح أي رابط.', 'We sent a numeric code to $email. Type it here, no link needed.')),
-              const SizedBox(height: 12),
-              TextField(
-                controller: code,
-                autofocus: true,
-                textAlign: TextAlign.center,
-                textDirection: TextDirection.ltr,
-                keyboardType: TextInputType.number,
-                maxLength: 8,
-                style: const TextStyle(fontSize: 26, letterSpacing: 8, fontWeight: FontWeight.w800),
-                decoration: InputDecoration(counterText: '', errorText: error),
-              ),
+              Text(tr(
+                'أرسلنا رسالة إلى $email. افتحها واضغط الرابط الذي فيها، ثم ارجع هنا واضغط «أكّدت إيميلي». إن لم تجدها فابحث في الرسائل غير المرغوب فيها (Spam).',
+                'We sent a message to $email. Open it and tap the link inside, then come back and tap "I confirmed". If you can\'t find it, check your Spam folder.',
+              )),
+              if (error != null) ...[
+                const SizedBox(height: 10),
+                Text(error!, style: TextStyle(color: Theme.of(ctx).colorScheme.error, fontWeight: FontWeight.w600)),
+              ],
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: TextButton(
                   onPressed: busy
                       ? null
                       : () async {
-                          final e = await c.resendCode(email);
+                          final e = await c.resendLink(email);
                           if (ctx.mounted) set(() => error = e == null ? null : _msg(e));
-                          if (e == null && mounted) showSnack(context, tr('أرسلنا رمزًا جديدًا', 'A new code was sent'));
+                          if (e == null && mounted) showSnack(context, tr('أرسلنا الرسالة من جديد', 'We sent the message again'));
                         },
-                  child: Text(tr('لم يصلني الرمز: أعد الإرسال', 'No code? Send again')),
+                  child: Text(tr('لم تصلني الرسالة: أعد الإرسال', 'No message? Send again')),
                 ),
               ),
             ],
@@ -148,32 +129,27 @@ class _AccountPageState extends State<AccountPage> {
               onPressed: busy
                   ? null
                   : () async {
-                      final v = code.text.replaceAll(RegExp(r'\s'), '');
-                      if (v.length < 6) {
-                        set(() => error = tr('الرمز من 6 أرقام على الأقل', 'The code has at least 6 digits'));
-                        return;
-                      }
                       set(() => busy = true);
-                      final e = await c.verifyCode(email, v);
+                      final e = await c.signIn(email, _pass.text);
                       if (!ctx.mounted) return;
                       if (e == null) {
                         Navigator.pop(ctx, true);
                       } else {
                         set(() {
                           busy = false;
-                          error = e.toLowerCase().contains('expired') || e.toLowerCase().contains('invalid')
-                              ? tr('الرمز غير صحيح أو انتهت صلاحيته', 'The code is wrong or expired')
+                          error = e.toLowerCase().contains('not confirmed')
+                              ? tr('لم يتأكد الإيميل بعد. اضغط الرابط في الرسالة أولًا.', 'Not confirmed yet. Tap the link in the message first.')
                               : _msg(e);
                         });
                       }
                     },
-              child: Text(tr('تحقق', 'Verify')),
+              child: Text(tr('أكّدت إيميلي', 'I confirmed')),
             ),
           ],
         ),
       ),
     );
-    if (ok == true && mounted) showSnack(context, tr('تم التحقق، حسابك جاهز.', 'Verified, your account is ready.'));
+    if (ok == true && mounted) showSnack(context, tr('تم تأكيد إيميلك، حسابك جاهز.', 'Email confirmed, your account is ready.'));
     return ok == true;
   }
 

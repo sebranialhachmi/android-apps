@@ -5,7 +5,7 @@ const appConfig = AppConfig(
   usesCurrency: true,
   appName: 'صيانة السيارة',
   packageName: 'com.bilalapps.carcare',
-  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/car_care.md',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/privacy/car_care.html',
   seedColor: Color(0xFFE8590C),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

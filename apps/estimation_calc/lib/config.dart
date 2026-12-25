@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'حاسبة الإستيميشن',
   packageName: 'com.bilalapps.estimation',
-  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/estimation_calc.md',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/',
   seedColor: Color(0xFF7048E8),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

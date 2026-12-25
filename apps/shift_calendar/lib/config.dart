@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'تقويم الدوام',
   packageName: 'com.bilalapps.shifts',
-  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/shift_calendar.md',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/privacy/shift_calendar.html',
   seedColor: Color(0xFF5F3DC4),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

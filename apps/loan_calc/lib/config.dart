@@ -5,7 +5,7 @@ const appConfig = AppConfig(
   usesCurrency: true,
   appName: 'حاسبة التمويل',
   packageName: 'com.bilalapps.loancalc',
-  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/loan_calc.md',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/privacy/loan_calc.html',
   seedColor: Color(0xFF2F7A5C),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

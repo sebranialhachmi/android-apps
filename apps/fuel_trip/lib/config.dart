@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'تكلفة الوقود',
   packageName: 'com.bilalapps.fueltrip',
-  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/fuel_trip.md',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/',
   seedColor: Color(0xFFE8590C),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

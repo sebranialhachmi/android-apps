@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'المسبحة',
   packageName: 'com.bilalapps.tasbih',
-  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/tasbih.md',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/privacy/tasbih.html',
   seedColor: Color(0xFF0C8599),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

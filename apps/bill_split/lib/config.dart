@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'تقسيم الفاتورة',
   packageName: 'com.bilalapps.billsplit',
-  privacyPolicyUrl: 'https://example.com/privacy-billsplit.html',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/',
   seedColor: Color(0xFF2F7A5C),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

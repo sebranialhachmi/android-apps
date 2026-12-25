@@ -5,7 +5,7 @@ const appConfig = AppConfig(
   usesCurrency: true,
   appName: 'حاسبة الخصم',
   packageName: 'com.bilalapps.discount',
-  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/discount_calc.md',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/privacy/discount_calc.html',
   seedColor: Color(0xFFE8590C),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

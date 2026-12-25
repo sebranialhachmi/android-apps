@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'حاسبة الدومينو',
   packageName: 'com.bilalapps.domino',
-  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/domino.md',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/privacy/domino.html',
   seedColor: Color(0xFFC92A2A),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

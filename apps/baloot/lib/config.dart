@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'حاسبة البلوت',
   packageName: 'com.bilalapps.baloot',
-  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/baloot.md',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/privacy/baloot.html',
   seedColor: Color(0xFF7048E8),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

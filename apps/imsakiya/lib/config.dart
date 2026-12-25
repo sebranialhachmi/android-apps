@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'إمساكية رمضان',
   packageName: 'com.bilalapps.imsakiya',
-  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/imsakiya.md',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/privacy/imsakiya.html',
   seedColor: Color(0xFF364FC7),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

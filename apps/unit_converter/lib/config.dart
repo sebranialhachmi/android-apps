@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'محول الوحدات',
   packageName: 'com.bilalapps.units',
-  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/unit_converter.md',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/privacy/unit_converter.html',
   seedColor: Color(0xFF1971C2),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

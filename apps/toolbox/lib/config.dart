@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'صندوق الأدوات',
   packageName: 'com.bilalapps.toolbox',
-  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/toolbox.md',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/privacy/toolbox.html',
   seedColor: Color(0xFF495057),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

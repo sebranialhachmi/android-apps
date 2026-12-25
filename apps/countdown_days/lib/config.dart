@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const appConfig = AppConfig(
   appName: 'كم باقي',
   packageName: 'com.bilalapps.countdown',
-  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/countdown_days.md',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/privacy/countdown_days.html',
   seedColor: Color(0xFFD6336C),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,

@@ -68,7 +68,7 @@
    - معرّف التطبيق (فيه علامة ~) في `android/app/src/main/AndroidManifest.xml` مكان `ca-app-pub-3940256099942544~3347511713`.
    - معرّف وحدة البانر ووحدة الإعلان البيني في `lib/config.dart` مكان `TestAdIds.banner` و`TestAdIds.interstitial`.
    - لا تضغط على إعلاناتك الحقيقية أثناء التجربة، أضف هاتفك كجهاز اختبار في AdMob.
-3. **رابط سياسة الخصوصية** في `lib/config.dart` (`privacyPolicyUrl`). قالب جاهز في `docs/privacy-policy-template.html`، ارفعه على موقعك أو Google Sites.
+3. **رابط سياسة الخصوصية** في `lib/config.dart` (`privacyPolicyUrl`). السياسات منشورة في https://sebranialhachmi.github.io/ (مستودع sebranialhachmi.github.io).
 4. **نافذة الموافقة (GDPR)**: في AdMob > الخصوصية والرسائل، أنشئ رسالة GDPR. التطبيق يعرضها تلقائيًا للمستخدمين في أوروبا.
 
 ## 3) مفتاح التوقيع والبناء

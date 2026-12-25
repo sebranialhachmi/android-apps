@@ -5,7 +5,7 @@ const appConfig = AppConfig(
   usesCurrency: true,
   appName: 'الجمعية',
   packageName: 'com.bilalapps.jamiya',
-  privacyPolicyUrl: 'https://github.com/sebranialhachmi/android-apps/blob/main/docs/privacy/jamiya.md',
+  privacyPolicyUrl: 'https://sebranialhachmi.github.io/privacy/jamiya.html',
   seedColor: Color(0xFF2F7A5C),
   bannerAdUnitId: TestAdIds.banner,
   interstitialAdUnitId: TestAdIds.interstitial,
