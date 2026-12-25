@@ -1,0 +1,143 @@
+== baloot (com.bilalapps.baloot)
+Performing Streamed Install
+Success
+RESULT baloot: RUNNING
+12-25 22:19:16.731  1276  1617 W SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-25 22:19:16.733  1276  1617 W SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-25 22:19:17.393  1276  1617 W SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-25 22:19:19.704  3526  3553 W Safetyhub.EmergencySearchIndexablesProvider: Caused by: java.lang.IllegalStateException: No account, cannot provide search indexables
+12-25 22:19:19.734  3526  3553 W Safetyhub.EmergencySearchIndexablesProvider: Caused by: java.lang.IllegalStateException: No account, cannot provide search indexables
+12-25 22:19:21.921  1158  1170 W SliceDataConverter: Caused by: java.lang.reflect.InvocationTargetException
+12-25 22:19:21.921  1158  1170 W SliceDataConverter: Caused by: java.lang.RuntimeException: Can't create handler inside thread Thread[binder:1158_2,5,main] that has not called Looper.prepare()
+12-25 22:19:22.048  1158  1170 W SliceDataConverter: Caused by: java.lang.ClassNotFoundException: com.android.settings.development.DevelopmentMemtagFooterPreferenceController
+12-25 22:19:22.048  1158  1170 W SliceDataConverter: Caused by: java.lang.ClassNotFoundException: com.android.settings.development.DevelopmentMemtagFooterPreferenceController
+12-25 22:19:22.107  1158  1170 W SliceDataConverter: Caused by: java.lang.reflect.InvocationTargetException
+12-25 22:19:22.107  1158  1170 W SliceDataConverter: Caused by: java.lang.RuntimeException: Can't create handler inside thread Thread[binder:1158_2,5,main] that has not called Looper.prepare()
+12-25 22:19:22.122  1158  1170 W SliceDataConverter: Caused by: java.lang.ClassNotFoundException: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+12-25 22:19:22.122  1158  1170 W SliceDataConverter: Caused by: java.lang.ClassNotFoundException: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+12-25 22:19:22.213  1158  1170 W SliceDataConverter: Caused by: java.lang.reflect.InvocationTargetException
+12-25 22:19:22.213  1158  1170 W SliceDataConverter: Caused by: java.lang.RuntimeException: Can't create handler inside thread Thread[binder:1158_2,5,main] that has not called Looper.prepare()
+12-25 22:19:22.221  1158  1170 W SliceDataConverter: Caused by: java.lang.NoSuchMethodException: com.android.settings.fuelgauge.batteryusage.BatteryChartPreferenceController.<init> [class android.content.Context, class java.lang.String]
+12-25 22:19:22.225  1158  1170 W SliceDataConverter: Caused by: java.lang.reflect.InvocationTargetException
+12-25 22:19:22.225  1158  1170 W SliceDataConverter: Caused by: java.lang.RuntimeException: Can't create handler inside thread Thread[binder:1158_2,5,main] that has not called Looper.prepare()
+12-25 22:19:22.750   580  1290 E RecoverySnapshotStorage: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-25 22:19:23.045   580  1832 E RecoverySnapshotStorage: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-25 22:19:24.919  1276  1617 W SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-25 22:19:25.056  1276  1617 W SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-25 22:19:26.256  1696  1696 E A       : Caused by: com.google.android.apps.gsa.shared.speech.b.n: errorCode: 65586, engine: 2
+12-25 22:19:26.256  1696  1696 E A       : Caused by: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 401, engine: 2
+12-25 22:19:26.928  1276  2293 W PhenotypeFlagCommitter: Caused by: alqy: 29501: Stale snapshot for com.google.android.gms.platformconfigurator(change count changed - expected 3  but was 2)
+== car_care (com.bilalapps.carcare)
+Performing Streamed Install
+Success
+RESULT car_care: RUNNING
+12-25 22:20:07.685  1696  1696 E A       : Caused by: com.google.android.apps.gsa.shared.speech.b.n: errorCode: 65586, engine: 2
+12-25 22:20:07.685  1696  1696 E A       : Caused by: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 401, engine: 2
+12-25 22:20:12.964  1420  4746 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+12-25 22:20:14.195  1276  2478 W GLSUser : Caused by: bpcw: Parse Proto Exception with response code 400
+12-25 22:20:14.195  1276  2478 W GLSUser : Caused by: fkhe: Protocol message contained an invalid tag (zero).
+== card_scores (com.bilalapps.cardscores)
+Performing Streamed Install
+Success
+RESULT card_scores: RUNNING
+== countdown_days (com.bilalapps.countdown)
+Performing Streamed Install
+Success
+RESULT countdown_days: RUNNING
+12-25 22:21:17.274  1696  1696 E A       : Caused by: com.google.android.apps.gsa.shared.speech.b.n: errorCode: 65586, engine: 2
+12-25 22:21:17.274  1696  1696 E A       : Caused by: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 401, engine: 2
+== discount_calc (com.bilalapps.discount)
+Performing Streamed Install
+Success
+RESULT discount_calc: RUNNING
+== domino (com.bilalapps.domino)
+Performing Streamed Install
+Success
+RESULT domino: RUNNING
+== grade_calc (com.bilalapps.gradecalc)
+Performing Streamed Install
+Success
+RESULT grade_calc: RUNNING
+== hadith_daily (com.bilalapps.hadith)
+Performing Streamed Install
+Success
+RESULT hadith_daily: RUNNING
+== hijri_age (com.bilalapps.hijriage)
+Performing Streamed Install
+Success
+RESULT hijri_age: RUNNING
+== imsakiya (com.bilalapps.imsakiya)
+Performing Streamed Install
+Success
+RESULT imsakiya: RUNNING
+12-25 22:24:45.157  1276  2067 W GLSUser : Caused by: bpcw: Parse Proto Exception with response code 400
+12-25 22:24:45.157  1276  2067 W GLSUser : Caused by: fkhe: Protocol message contained an invalid tag (zero).
+== jamiya (com.bilalapps.jamiya)
+Performing Streamed Install
+Success
+RESULT jamiya: RUNNING
+== kunnash (com.bilalapps.kunnash)
+Performing Streamed Install
+Success
+RESULT kunnash: RUNNING
+== loan_calc (com.bilalapps.loancalc)
+Performing Streamed Install
+Success
+RESULT loan_calc: RUNNING
+== lucky_wheel (com.bilalapps.luckywheel)
+Performing Streamed Install
+Success
+RESULT lucky_wheel: RUNNING
+== qibla (com.bilalapps.qibla)
+Performing Streamed Install
+Success
+RESULT qibla: RUNNING
+== qr_scanner (com.bilalapps.qrscanner)
+Performing Streamed Install
+Success
+RESULT qr_scanner: RUNNING
+12-25 22:27:43.564  1696  1696 E A       : Caused by: com.google.android.apps.gsa.shared.speech.b.n: errorCode: 65586, engine: 2
+12-25 22:27:43.564  1696  1696 E A       : Caused by: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 401, engine: 2
+12-25 22:27:52.419  9520  9845 W CameraX : Caused by: java.lang.IllegalArgumentException: No available camera can be found. Cams:1 Id:1  Lens:1 PhyId:null  Filters:1 Id:Identifier{value=java.lang.Object@355f4f1} LensFilter:0
+12-25 22:27:52.926  9520  9845 W CameraX : Caused by: java.lang.IllegalArgumentException: No available camera can be found. Cams:1 Id:1  Lens:1 PhyId:null  Filters:1 Id:Identifier{value=java.lang.Object@355f4f1} LensFilter:0
+12-25 22:27:53.433  9520  9845 W CameraX : Caused by: java.lang.IllegalArgumentException: No available camera can be found. Cams:1 Id:1  Lens:1 PhyId:null  Filters:1 Id:Identifier{value=java.lang.Object@355f4f1} LensFilter:0
+12-25 22:27:53.943  9520  9845 W CameraX : Caused by: java.lang.IllegalArgumentException: No available camera can be found. Cams:1 Id:1  Lens:1 PhyId:null  Filters:1 Id:Identifier{value=java.lang.Object@355f4f1} LensFilter:0
+12-25 22:27:54.458  9520  9845 W CameraX : Caused by: java.lang.IllegalArgumentException: No available camera can be found. Cams:1 Id:1  Lens:1 PhyId:null  Filters:1 Id:Identifier{value=java.lang.Object@355f4f1} LensFilter:0
+12-25 22:27:54.968  9520  9845 W CameraX : Caused by: java.lang.IllegalArgumentException: No available camera can be found. Cams:1 Id:1  Lens:1 PhyId:null  Filters:1 Id:Identifier{value=java.lang.Object@355f4f1} LensFilter:0
+12-25 22:27:55.475  9520  9845 W CameraX : Caused by: java.lang.IllegalArgumentException: No available camera can be found. Cams:1 Id:1  Lens:1 PhyId:null  Filters:1 Id:Identifier{value=java.lang.Object@355f4f1} LensFilter:0
+12-25 22:27:55.985  9520  9845 W CameraX : Caused by: java.lang.IllegalArgumentException: No available camera can be found. Cams:1 Id:1  Lens:1 PhyId:null  Filters:1 Id:Identifier{value=java.lang.Object@355f4f1} LensFilter:0
+12-25 22:27:56.490  9520  9845 W CameraX : Caused by: java.lang.IllegalArgumentException: No available camera can be found. Cams:1 Id:1  Lens:1 PhyId:null  Filters:1 Id:Identifier{value=java.lang.Object@355f4f1} LensFilter:0
+12-25 22:27:56.997  9520  9845 W CameraX : Caused by: java.lang.IllegalArgumentException: No available camera can be found. Cams:1 Id:1  Lens:1 PhyId:null  Filters:1 Id:Identifier{value=java.lang.Object@355f4f1} LensFilter:0
+12-25 22:27:57.503  9520  9845 W CameraX : Caused by: java.lang.IllegalArgumentException: No available camera can be found. Cams:1 Id:1  Lens:1 PhyId:null  Filters:1 Id:Identifier{value=java.lang.Object@355f4f1} LensFilter:0
+== rakat_counter (com.bilalapps.rakat)
+Performing Streamed Install
+Success
+RESULT rakat_counter: RUNNING
+== saudi_calcs (com.bilalapps.saudicalc)
+Performing Streamed Install
+Success
+RESULT saudi_calcs: RUNNING
+== shift_calendar (com.bilalapps.shifts)
+Performing Streamed Install
+Success
+RESULT shift_calendar: RUNNING
+12-25 22:29:27.704  1276  1466 W GLSUser : Caused by: bpcw: Parse Proto Exception with response code 400
+12-25 22:29:27.704  1276  1466 W GLSUser : Caused by: fkhe: Protocol message contained an invalid tag (zero).
+== tasbih (com.bilalapps.tasbih)
+Performing Streamed Install
+Success
+RESULT tasbih: RUNNING
+== toolbox (com.bilalapps.toolbox)
+Performing Streamed Install
+Success
+RESULT toolbox: RUNNING
+== unit_converter (com.bilalapps.units)
+Performing Streamed Install
+Success
+RESULT unit_converter: RUNNING
+12-25 22:31:17.000  1276  9396 W GLSUser : Caused by: bpcw: Parse Proto Exception with response code 400
+12-25 22:31:17.000  1276  9396 W GLSUser : Caused by: fkhe: Protocol message contained an invalid tag (zero).
+== vat_calc (com.bilalapps.vat)
+Performing Streamed Install
+Success
+RESULT vat_calc: RUNNING
