@@ -1,0 +1,23 @@
+{
+ "app": "grade_calc",
+ "package": "com.bilalapps.gradecalc",
+ "color": "#E67700",
+ "category": "Education",
+ "title_ar": "حاسبة المعدل: بكالوريا وبيام",
+ "short_ar": "احسب معدل البكالوريا حسب شعبتك، ومعدل البيام والفصل، والمعدل الجامعي GPA.",
+ "full_ar": "حاسبة المعدل تحسب لك معدلك بسرعة وبالمعاملات، من المتوسط إلى الجامعة.\n\n• معدل البكالوريا: اختر شعبتك (علوم تجريبية، رياضيات، تقني رياضي، تسيير واقتصاد، آداب وفلسفة، لغات أجنبية)، واكتب نقاطك من 20، فيظهر معدلك والتقدير ونتيجة النجاح، مع الأمازيغية كمادة اختيارية.\n• معدل البيام (شهادة التعليم المتوسط): بالمعاملات المعتمدة، مع التربية التشكيلية والموسيقية كنقاط إضافية فوق 10، وحساب معدل الإنقاذ بالمعدل السنوي.\n• معدل الفصل: أضف موادك ومعاملاتها لأي مستوى، واحسب معدل أي مادة من التقويم المستمر والفروض والاختبار.\n• المعدل الجامعي GPA: بنظام الساعات من 5 أو من 4، مع المعدل التراكمي إن كتبت معدلك السابق وساعاتك المجتازة، وسلم التقديرات أمامك.\n• يمكنك تعديل أي معامل بلمسة، وتصفير الخانات متى شئت.\n• شارك معدلك مع أهلك وأصدقائك.\n• نقاطك تبقى محفوظة على هاتفك، والوضع الليلي متاح.\n\nالتطبيق غير تابع لوزارة التربية أو لأي جهة حكومية أو جامعة. النتائج تقديرية: المعاملات مأخوذة من القرارات المنشورة ويمكنك تعديلها، فتحقق دائمًا من كشف نقاطك الرسمي.",
+ "tagline_ar": "معدلك في البكالوريا والبيام والجامعة",
+ "title_en": "Grade Calc: BAC, BEM & GPA",
+ "short_en": "Work out your BAC average by stream, your BEM and term averages, and your GPA.",
+ "full_en": "Grade Calc works out your average with the right coefficients, from middle school to university.\n\n• BAC average: pick your stream (experimental sciences, mathematics, technical maths, management and economics, literature and philosophy, foreign languages), enter your marks out of 20 and see your average, grade and pass result. Tamazight can be added as an optional subject.\n• BEM average: with the published coefficients, art and music counted as bonus points above 10, and the rescue average using your yearly average.\n• Term average: add your own subjects and coefficients for any level, and work out a subject's average from continuous assessment, tests and the exam.\n• University GPA: credit hours on a 5 or 4 scale, with your cumulative GPA if you enter your previous GPA and hours, and the grade scale on screen.\n• Edit any coefficient with a tap and clear the fields at any time.\n• Share your average.\n• Your marks stay saved on your phone. Dark mode included.\n\nThis app is not affiliated with the Ministry of Education or any government body or university. Results are estimates: coefficients come from published decisions and can be edited, so always check your official report card.",
+ "shots": [
+  ["01_bac", "معدل البكالوريا حسب شعبتك"],
+  ["02_bem", "معدل البيام ومعدل الإنقاذ"],
+  ["03_term", "معدل الفصل بموادك ومعاملاتك"],
+  ["05_subject", "معدل المادة من الفروض والاختبار"],
+  ["04_gpa", "المعدل الجامعي والتراكمي"]
+ ],
+ "features": {"account": false, "notifications": false, "location": false, "camera": false, "photos_local": false, "widget": false},
+ "target_age": "13+",
+ "notes": "Grade calculator for Algerian BAC/BEM exams and university GPA. Works fully offline with no account; marks are stored only on the device. Not affiliated with any government body."
+}

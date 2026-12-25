@@ -1,0 +1,45 @@
+{
+ "app": "toolbox",
+ "package": "com.bilalapps.toolbox",
+ "color": "#495057",
+ "category": "Tools",
+ "title_ar": "صندوق الأدوات: ميزان وبوصلة",
+ "short_ar": "ميزان ماء ومسطرة وبوصلة وكشاف في تطبيق واحد خفيف يعمل بلا إنترنت.",
+ "full_ar": "صندوق الأدوات يجمع أربع أدوات يومية في تطبيق واحد خفيف.\n\n• ميزان الماء: ضع الهاتف على السطح لترى الفقاعة وميلان الاتجاهين بالدرجات، أو ضع حافته على السطح لقياس ميل واحد. يهتز خفيفًا عندما يصبح مستويًا، ويمكنك ضبط الصفر على وضع الهاتف الحالي.\n• المسطرة: بالسنتيمتر أو الإنش على حافة الشاشة، مع ضبط دقتها ببطاقة بنكية (8.56 سم).\n• البوصلة: الدرجة واسم الاتجاه (شمال، شمال شرق…) مع تعويض ميلان الهاتف.\n• الكشاف: شغّل فلاش الهاتف بضغطة، أو استعمل ضوء الشاشة الأبيض إن لم يكن في هاتفك فلاش.\n• يتذكر آخر أداة فتحتها.\n• يعمل بلا إنترنت، والوضع الليلي متاح.\n\nالقراءات تقريبية وتعتمد على حساسات هاتفك. للأعمال الدقيقة استعمل أدوات القياس الحقيقية.",
+ "tagline_ar": "ميزان ومسطرة وبوصلة وكشاف في جيبك",
+ "title_en": "Toolbox: Level & Compass",
+ "short_en": "Spirit level, ruler, compass and flashlight in one light app that works offline.",
+ "full_en": "Toolbox brings four everyday tools together in one light app.\n\n• Spirit level: lay the phone flat to see the bubble and the tilt on both axes in degrees, or stand it on its edge to measure one angle. A light vibration tells you when it is level, and you can set zero to the current position.\n• Ruler: centimetres or inches along the screen edge, with calibration using a bank card (8.56 cm).\n• Compass: heading in degrees and the direction name, with tilt compensation.\n• Flashlight: turn on the phone's flash in one tap, or use a white screen light if your phone has no flash.\n• Remembers the last tool you used.\n• Works offline, with dark mode.\n\nReadings are approximate and depend on your phone's sensors. For precise work, use real measuring tools.",
+ "shots": [
+  [
+   "01_level",
+   "ميزان ماء بالدرجات"
+  ],
+  [
+   "04_ruler",
+   "مسطرة بالسنتيمتر والإنش"
+  ],
+  [
+   "05_compass",
+   "بوصلة تعرف الشمال بدقة"
+  ],
+  [
+   "02_level_edge",
+   "قِس ميل أي سطح بحافة الهاتف"
+  ],
+  [
+   "03_torch",
+   "كشاف بضغطة واحدة"
+  ]
+ ],
+ "features": {
+  "account": false,
+  "notifications": false,
+  "location": false,
+  "camera": false,
+  "photos_local": false,
+  "widget": false
+ },
+ "target_age": "18+",
+ "notes": "The flashlight only switches the camera flash LED on and off (torch mode); the app does not take photos or video. The level and compass use the accelerometer and magnetometer (no permission needed). No account, no location."
+}

@@ -1,0 +1,45 @@
+{
+ "app": "card_scores",
+ "package": "com.bilalapps.cardscores",
+ "color": "#7048E8",
+ "category": "Tools",
+ "title_ar": "حاسبة الصكة لألعاب الورق",
+ "short_ar": "احسب نقاط بلوت وطرنيب وكوت وهاند وتركس وغيرها، والتطبيق يعرف الفائز.",
+ "full_ar": "حاسبة الصكة تجمع حساب ألعاب الورق والدومينو في تطبيق واحد: اختر اللعبة، وأدخل نتيجة كل جولة، والحاسبة تجمع وتعرف الفائز.\n\n• ألعاب جاهزة: بلوت، طرنيب، كوت، دومينو، هاند، كونكان، تركس، إستيميشن، سكرو، أو لعبة أخرى بقوانينك.\n• فرق أو لاعبون (من 2 إلى 8)، مع كتابة الأسماء.\n• قوانين الفوز حسب اللعبة: أول من يصل للحد، أو الأعلى أو الأقل بعد عدد جولات، أو الخروج عند الحد وآخر من يبقى يفوز.\n• تغيير الحد أو عدد الجولات قبل البدء.\n• أزرار سريعة للقيم الشائعة في كل لعبة، ودعم النقاط السالبة.\n• عدّل جولة بالضغط عليها، واحذفها بالضغط المطوّل، وتراجع عن آخر جولة مع إمكانية إرجاعها.\n• تنبيه عند التعادل في الصدارة لتلعبوا جولة فاصلة.\n• إعلان الفائز، ومشاركة لوحة النتيجة كصورة.\n• صكة جديدة بنفس اللاعبين مع عدّ الصكات لكل طرف.\n• سجل الصكات المنتهية، وتقدر تفتح أي صكة سابقة للاطلاع.\n• أكمل الصكة الحالية من الشاشة الرئيسية في أي وقت.\n\nكل البيانات محفوظة على هاتفك، ولا يحتاج التطبيق إلى حساب.",
+ "tagline_ar": "احسب صكتك بدون ورقة وقلم",
+ "title_en": "Card Game Score Keeper",
+ "short_en": "Scores for Baloot, Tarneeb, Kout, Hand, Trix and more. The app finds the winner.",
+ "full_en": "Card Game Score Keeper brings scoring for many card games and dominoes into one app: pick the game, enter each round, and the app totals the points and finds the winner.\n\n• Presets: Baloot, Tarneeb, Kout, Domino, Hand, Konkan, Trix, Estimation, Screw, or another game with your own rules.\n• Teams or 2 to 8 players, with custom names.\n• Win rules per game: first to the target, highest or lowest after a set number of rounds, or elimination at the limit with the last player standing.\n• Change the target or number of rounds before you start.\n• Quick buttons for common values in each game, and negative points.\n• Tap a round to edit it, long-press to delete it, and undo the last round with a restore option.\n• Tie-break notice when the lead is tied.\n• Winner announcement, and share the scoreboard as an image.\n• Rematch with the same players and a game counter per side.\n• History of finished games, each viewable read-only.\n• Resume the current game from the home screen.\n• The app interface is in Arabic.\n\nAll data stays on your phone. No account needed.",
+ "shots": [
+  [
+   "02_match",
+   "النتيجة لكل لاعب أمامك"
+  ],
+  [
+   "01_home",
+   "بلوت وطرنيب وكوت وهاند والمزيد"
+  ],
+  [
+   "03_round",
+   "أدخل الجولة بأزرار سريعة"
+  ],
+  [
+   "04_winner",
+   "الحاسبة تعرف الفائز"
+  ],
+  [
+   "05_history",
+   "سجل كل صكاتك"
+  ]
+ ],
+ "features": {
+  "account": false,
+  "notifications": false,
+  "location": false,
+  "camera": false,
+  "photos_local": false,
+  "widget": false
+ },
+ "target_age": "18+",
+ "notes": "Score keeper for card games and dominoes played offline with real cards. No gameplay, no betting, no prizes."
+}

@@ -1,0 +1,41 @@
+{
+ "app": "jamiya",
+ "package": "com.bilalapps.jamiya",
+ "color": "#2F7A5C",
+ "category": "Finance",
+ "title_ar": "الجمعية: الأدوار والدفعات",
+ "short_ar": "نظّم جمعيتك الشهرية: الأعضاء وأدوار الاستلام، من دفع ومن تأخر، وتذكير بالموعد.",
+ "full_ar": "الجمعية (القطة الشهرية) تطبيق بسيط لمتابعة جمعيتك مع الأهل أو الزملاء أو الجيران، بدون دفتر ولا نسيان.\n\n• أنشئ جمعية بالاسم والقسط الشهري لكل عضو وأول شهر ويوم الاستلام.\n• أضف الأعضاء دفعة واحدة بأسماء مفصولة بفاصلة، ورتّب أدوار الاستلام بالسحب.\n• شاشة لكل جمعية: كم يستلم صاحب كل دور، ومن الدور الحالي، وتاريخ كل دور، وكم دفع في كل شهر.\n• في كل شهر علّم من دفع ومن لم يدفع، وسجّل أن المبلغ سُلّم لصاحب الدور.\n• شارك حالة الشهر في رسالة: من يستلم ومن لم يُسجَّل دفعه.\n• تذكير يوم الاستلام الساعة 10 صباحًا، ويمكنك إيقافه لكل جمعية.\n• تابع أكثر من جمعية في وقت واحد، مع عملات الخليج والدول العربية.\n• بياناتك محفوظة على هاتفك فقط، والوضع الليلي متاح.\n\nالتطبيق للمتابعة فقط: لا يحوّل أموالًا ولا يحتفظ بها، ولا يتصل بأي بنك.",
+ "tagline_ar": "نظّم جمعيتك بدون نسيان",
+ "title_en": "Jamiya: Group Savings Tracker",
+ "short_en": "Track your savings circle: members, payout order, who paid, and reminders.",
+ "full_en": "Jamiya helps you keep track of a monthly savings circle (jamiya) with family, colleagues or neighbours, without a paper notebook.\n\n• Create a circle with its name, monthly amount per member, first month and payout day.\n• Add members in one go with comma-separated names, and drag to set the payout order.\n• A page per circle: the payout per turn, the current turn, the date of each turn and how many paid each month.\n• Each month, tick who paid and mark when the money was handed to that turn's member.\n• Share the month's status as a message: who receives and who hasn't paid yet.\n• Payout day reminder at 10 am, which you can turn off per circle.\n• Track several circles at once, with Gulf and Arab currencies.\n• Your data stays on your phone. Dark mode included.\n\nThis app only tracks: it never holds or moves money and does not connect to any bank.",
+ "shots": [
+  [
+   "02_detail",
+   "كل الأدوار ومن استلم أمامك"
+  ],
+  [
+   "03_month",
+   "علّم من دفع ومن تأخر كل شهر"
+  ],
+  [
+   "01_home",
+   "تابع كل جمعياتك في مكان واحد"
+  ],
+  [
+   "04_new",
+   "أضف الأعضاء ورتّب الأدوار"
+  ]
+ ],
+ "features": {
+  "account": false,
+  "notifications": true,
+  "location": false,
+  "camera": false,
+  "photos_local": false,
+  "widget": false
+ },
+ "target_age": "18+",
+ "notes": "Tracker for informal rotating savings circles (jamiya). The app only records who paid and whose turn it is; it never holds, moves or transfers money and has no payment features. Data is stored on the device only. Notifications are used for the optional payout day reminder."
+}

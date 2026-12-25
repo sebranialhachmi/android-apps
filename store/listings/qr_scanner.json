@@ -1,0 +1,41 @@
+{
+ "app": "qr_scanner",
+ "package": "com.bilalapps.qrscanner",
+ "color": "#1C7ED6",
+ "category": "Tools",
+ "title_ar": "ماسح QR والباركود",
+ "short_ar": "امسح رموز QR والباركود بالكاميرا أو من صورة، واحفظ السجل، وأنشئ رمزك وشاركه.",
+ "full_ar": "ماسح QR والباركود يقرأ الرمز في لحظة، ويعرض لك محتواه بوضوح قبل أن تفتحه.\n\n• امسح بالكاميرا رموز QR وأنواع الباركود الشائعة (EAN وUPC وCode 128 وData Matrix وغيرها)، مع زر الفلاش في المكان المظلم.\n• امسح من صورة: اختر صورة فيها رمز من المعرض.\n• افتح بأمان: نعرض اسم الموقع والرابط كاملًا قبل فتحه، وننبّهك إن كان الرابط غير مشفّر أو فيه حروف قد تقلّد موقعًا معروفًا.\n• شبكات الواي فاي: اسم الشبكة وكلمة المرور ونوع الحماية، وانسخ كلمة المرور بضغطة.\n• إجراء مناسب لكل نوع: اتصل بالرقم، افتح البريد أو الرسالة أو الموقع على الخريطة، أو ابحث عن رقم المنتج.\n• السجل: كل ما تمسحه أو تنشئه محفوظ على هاتفك، مع المفضلة والحذف بالسحب.\n• أنشئ رمز QR لرابط أو شبكة واي فاي أو رقم هاتف أو نص، وشاركه صورة.\n• انسخ أو شارك أي نتيجة.\n• الوضع الليلي.",
+ "tagline_ar": "امسح وأنشئ رموز QR بسرعة وأمان",
+ "title_en": "QR & Barcode Scanner",
+ "short_en": "Scan QR codes and barcodes with the camera or from a photo, and create your own.",
+ "full_en": "QR & Barcode Scanner reads a code in a moment and shows you clearly what it contains before you open it.\n\n• Scan QR codes and common barcodes (EAN, UPC, Code 128, Data Matrix and more) with the camera, with a flashlight button for dark places.\n• Scan from a photo: pick an image with a code from your gallery.\n• Open safely: see the site name and full link before opening, with a warning for unencrypted links or names that may imitate a known site.\n• Wi-Fi codes: network name, password and security type, copy the password in one tap.\n• The right action for each type: call a number, open an email, message or map location, or search a product number.\n• History: everything you scan or create is kept on your phone, with favourites and swipe to delete.\n• Create a QR code for a link, Wi-Fi network, phone number or text, and share it as an image.\n• Copy or share any result.\n• Dark mode.",
+ "shots": [
+  [
+   "01_create",
+   "أنشئ رمز QR وشاركه صورة"
+  ],
+  [
+   "03_wifi",
+   "كلمة مرور الواي فاي بضغطة"
+  ],
+  [
+   "04_link",
+   "اعرف الموقع قبل أن تفتحه"
+  ],
+  [
+   "02_history",
+   "سجل كل ما مسحته مع المفضلة"
+  ]
+ ],
+ "features": {
+  "account": false,
+  "notifications": false,
+  "location": false,
+  "camera": true,
+  "photos_local": true,
+  "widget": false
+ },
+ "target_age": "18+",
+ "notes": "The camera is used only to scan QR codes and barcodes on the device; no photos or video are saved or uploaded. 'Scan from photo' uses the system image picker to read a code from one image the user selects, processed on the device. Scan history is stored locally. No account is needed."
+}

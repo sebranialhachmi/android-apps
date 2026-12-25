@@ -84,6 +84,7 @@ class _JamiyaSheetState extends State<_JamiyaSheet> {
             ),
             const SizedBox(width: 8),
             const Text('يوم الاستلام'),
+            const SizedBox(width: 10),
             DropdownButton<int>(
               value: _day,
               items: [for (var d = 1; d <= 31; d++) DropdownMenuItem(value: d, child: Text('$d'))],

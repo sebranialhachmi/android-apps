@@ -266,7 +266,7 @@ class _RulerPainter extends CustomPainter {
         final len = mm % 10 == 0 ? 42.0 : (mm % 5 == 0 ? 28.0 : 16.0);
         canvas.drawLine(Offset(0, y), Offset(len, y), p);
         if (mm % 10 == 0) {
-          tp.text = TextSpan(text: '${mm ~/ 10}', style: TextStyle(color: ink, fontSize: 15, fontWeight: FontWeight.w700));
+          tp.text = TextSpan(text: '${mm ~/ 10}', style: TextStyle(fontFamily: Brand.fontFamily, color: ink, fontSize: 15, fontWeight: FontWeight.w700));
           tp.layout();
           tp.paint(canvas, Offset(48, y - tp.height / 2));
         }
@@ -279,7 +279,7 @@ class _RulerPainter extends CustomPainter {
         final len = s % 16 == 0 ? 42.0 : (s % 8 == 0 ? 32.0 : (s % 4 == 0 ? 24.0 : (s % 2 == 0 ? 16.0 : 10.0)));
         canvas.drawLine(Offset(0, y), Offset(len, y), p);
         if (s % 16 == 0) {
-          tp.text = TextSpan(text: '${s ~/ 16}', style: TextStyle(color: ink, fontSize: 15, fontWeight: FontWeight.w700));
+          tp.text = TextSpan(text: '${s ~/ 16}', style: TextStyle(fontFamily: Brand.fontFamily, color: ink, fontSize: 15, fontWeight: FontWeight.w700));
           tp.layout();
           tp.paint(canvas, Offset(48, y - tp.height / 2));
         }
@@ -396,7 +396,7 @@ class _DialPainter extends CustomPainter {
     final tp = TextPainter(textDirection: TextDirection.rtl);
     names.forEach((d, n) {
       final a = d * math.pi / 180;
-      tp.text = TextSpan(text: n, style: TextStyle(color: d == 0 ? const Color(0xFFE03131) : ink, fontSize: 24, fontWeight: FontWeight.w800));
+      tp.text = TextSpan(text: n, style: TextStyle(fontFamily: Brand.fontFamily, color: d == 0 ? const Color(0xFFE03131) : ink, fontSize: 24, fontWeight: FontWeight.w800));
       tp.layout();
       final o = c + Offset(math.sin(a), -math.cos(a)) * (r - 38);
       tp.paint(canvas, o - Offset(tp.width / 2, tp.height / 2));

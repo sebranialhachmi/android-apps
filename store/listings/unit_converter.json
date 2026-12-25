@@ -1,0 +1,45 @@
+{
+ "app": "unit_converter",
+ "package": "com.bilalapps.units",
+ "color": "#1971C2",
+ "category": "Tools",
+ "title_ar": "محول الوحدات",
+ "short_ar": "حوّل الطول والوزن والمساحة والحجم والحرارة والسرعة، مع الدونم والفدان والقيراط.",
+ "full_ar": "محول الوحدات يحوّل أي قيمة في ثانية، ويعمل بلا إنترنت.\n\n• ست فئات: الطول والوزن والمساحة والحجم والحرارة والسرعة.\n• وحدات الأرض العربية: الدونم (1000 م²) والدونم العراقي (2500 م²) والفدان والقيراط المصريين، بجانب الهكتار والمتر المربع والإيكر.\n• وحدات يومية: المليمتر والقدم والإنش والميل، والغرام والرطل والأونصة وقيراط الذهب، واللتر والغالون والكوب والملعقة، والعقدة والميل في الساعة.\n• النتيجة كبيرة وواضحة، مع القيمة نفسها في كل وحدات الفئة دفعة واحدة.\n• اعكس الوحدتين بضغطة، وانسخ النتيجة.\n• المفضلة: احفظ التحويلات التي تستعملها كثيرًا وارجع إليها بضغطة.\n• يتذكر آخر فئة ووحدات استعملتها.\n• الوضع الليلي.",
+ "tagline_ar": "حوّل أي وحدة في ثانية، بلا إنترنت",
+ "title_en": "Unit Converter",
+ "short_en": "Convert length, weight, area, volume, temperature and speed, incl. dunam.",
+ "full_en": "Unit Converter converts any value in a second, and works offline.\n\n• Six categories: length, weight, area, volume, temperature and speed.\n• Arab land units: dunam (1000 m²), Iraqi dunam (2500 m²), and the Egyptian feddan and qirat, alongside hectare, square metre and acre.\n• Everyday units: millimetre, foot, inch and mile; gram, pound, ounce and gold carat; litre, gallon, cup and spoon; knot and mph.\n• A large, clear result, plus the same value in every unit of the category at once.\n• Swap units in one tap and copy the result.\n• Favourites: save the conversions you use most and open them in one tap.\n• Remembers your last category and units.\n• Dark mode.",
+ "shots": [
+  [
+   "01_area",
+   "حوّل الفدان والدونم والمتر"
+  ],
+  [
+   "05_land",
+   "القيمة في كل الوحدات معًا"
+  ],
+  [
+   "02_length",
+   "الكيلومتر والقدم والميل والإنش"
+  ],
+  [
+   "03_weight",
+   "مفضلتك بضغطة واحدة"
+  ],
+  [
+   "04_volume",
+   "اللتر والغالون والكوب والملعقة"
+  ]
+ ],
+ "features": {
+  "account": false,
+  "notifications": false,
+  "location": false,
+  "camera": false,
+  "photos_local": false,
+  "widget": false
+ },
+ "target_age": "18+",
+ "notes": "Simple offline unit converter. No permissions beyond internet for ads, no account."
+}

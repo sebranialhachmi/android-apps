@@ -135,6 +135,7 @@ class _HomePageState extends State<HomePage> {
                 Text('${v == null ? '' : formatNumber(v)} ${from.name} =', textAlign: TextAlign.center, style: t.titleSmall?.copyWith(color: Colors.white70)),
                 const SizedBox(height: 4),
                 FittedBox(
+                  fit: BoxFit.scaleDown,
                   child: Text(
                     result == null ? '--' : formatNumber(result),
                     textDirection: TextDirection.ltr,

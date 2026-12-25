@@ -1,0 +1,45 @@
+{
+ "app": "countdown_days",
+ "package": "com.bilalapps.countdown",
+ "color": "#D6336C",
+ "category": "Productivity",
+ "title_ar": "كم باقي: عداد المناسبات",
+ "short_ar": "عدّ تنازلي لرمضان والعيد والراتب والسفر، بالتاريخ الهجري أو الميلادي، مع ويدجت.",
+ "full_ar": "كم باقي يعرض لك كم يومًا بقي على كل مناسبة تهمك، مرتبة من الأقرب للأبعد.\n\n• أضف أي مناسبة: السفر، الزواج، الاختبارات، أو أي موعد.\n• أنواع التكرار: مرة واحدة، أو كل سنة ميلادية، أو كل سنة هجرية، أو كل شهر في يوم محدد مثل الراتب.\n• مناسبات جاهزة: رمضان، عيد الفطر، يوم عرفة، عيد الأضحى، رأس السنة الهجرية، الراتب، اليوم الوطني السعودي، يوم التأسيس.\n• أقرب مناسبة تظهر في بطاقة كبيرة أعلى الشاشة.\n• أيقونة لكل مناسبة من 12 أيقونة.\n• ويدجت للشاشة الرئيسية يعرض العدّ لمناسبة تختارها.\n• عدّل أو احذف أي مناسبة بضغطة.\n• الوضع الليلي.\n\nمناسباتك محفوظة على هاتفك بلا حساب.\n\nالتواريخ الهجرية محسوبة بتقويم أم القرى، وقد تختلف يومًا عن الإعلان الرسمي برؤية الهلال.",
+ "tagline_ar": "عدّ تنازلي لأيامك المهمة",
+ "title_en": "Countdown Days: Event Timer",
+ "short_en": "Countdowns to Ramadan, Eid, payday and trips, Hijri or Gregorian, with a widget.",
+ "full_en": "Countdown Days shows how many days are left until every event that matters to you, sorted from nearest to farthest.\n\n• Add any event: a trip, a wedding, exams or any date.\n• Repeat options: once, every Gregorian year, every Hijri year, or monthly on a set day such as payday.\n• Ready events: Ramadan, Eid al-Fitr, Day of Arafah, Eid al-Adha, Hijri New Year, payday, Saudi National Day and Founding Day.\n• The nearest event is highlighted at the top.\n• Pick an icon for each event from 12 icons.\n• Home screen widget showing the countdown for the event you choose.\n• Edit or delete any event with a tap.\n• Dark mode. The app interface is in Arabic.\n\nYour events stay on your phone. No account needed.\n\nHijri dates use the Umm al-Qura calendar and may differ by a day from the official moon-sighting announcement.",
+ "shots": [
+  [
+   "01_home",
+   "كم باقي على كل مناسبة"
+  ],
+  [
+   "02_new",
+   "بالتاريخ الهجري أو الميلادي"
+  ],
+  [
+   "03_presets",
+   "رمضان والعيد جاهزة"
+  ],
+  [
+   "05_edit",
+   "سفرك وموعدك بعدّاد خاص"
+  ],
+  [
+   "04_actions",
+   "اعرضها في ويدجت الشاشة"
+  ]
+ ],
+ "features": {
+  "account": false,
+  "notifications": false,
+  "location": false,
+  "camera": false,
+  "photos_local": false,
+  "widget": true
+ },
+ "target_age": "18+",
+ "notes": "Home screen widget (CountdownWidgetProvider). No reminders or notifications are sent."
+}

@@ -1,0 +1,41 @@
+{
+ "app": "loan_calc",
+ "package": "com.bilalapps.loancalc",
+ "color": "#2F7A5C",
+ "category": "Finance",
+ "title_ar": "حاسبة التمويل: القسط والأرباح",
+ "short_ar": "احسب القسط الشهري وإجمالي الأرباح والنسبة الفعلية، واعرف كم تقدر تتموّل براتبك.",
+ "full_ar": "حاسبة التمويل تساعدك تفهم أي عرض تمويل قبل أن توقّع.\n\n• القسط الشهري: اكتب مبلغ التمويل ونسبة الربح السنوية والمدة بالسنوات، واختر نسبة ثابتة أو رصيدًا متناقصًا، فيظهر القسط الشهري وإجمالي الأرباح وإجمالي السداد.\n• النسبة الفعلية السنوية (APR): قارن النسبة الثابتة التي تُعلن بالنسبة الفعلية التي تدفعها حقًا.\n• الرسوم الإدارية: أضف نسبتها (بحد أعلى 5,000) واعرف التكلفة الكاملة للتمويل.\n• جدول السداد: لكل شهر الأصل والربح والرصيد المتبقي.\n• كم أقدر أتموّل؟: من صافي راتبك وأقساطك الحالية ونسبة الاستقطاع، اعرف أقصى قسط وأقصى مبلغ تمويل تقريبي.\n• شارك ملخص الحساب بلمسة.\n• أرقامك تبقى محفوظة على هاتفك، والوضع الليلي متاح.\n\nالتطبيق ليس بنكًا ولا جهة تمويل ولا يقدّم عروضًا أو قروضًا. الحساب تقديري للمقارنة فقط، فاطلب عرض السعر الرسمي من جهة التمويل قبل التوقيع.",
+ "tagline_ar": "اعرف قسطك قبل البنك",
+ "title_en": "Loan Calc: Installment & APR",
+ "short_en": "Monthly installment, total profit and real APR, plus how much you can borrow.",
+ "full_en": "Loan Calc helps you understand any finance offer before you sign.\n\n• Monthly installment: enter the amount, annual profit rate and term in years, choose flat rate or reducing balance, and see the monthly installment, total profit and total repayment.\n• Effective annual rate (APR): compare the advertised flat rate with the rate you really pay.\n• Admin fee: add its percentage (capped at 5,000) and see the full cost of the finance.\n• Repayment schedule: principal, profit and remaining balance for every month.\n• How much can I borrow?: from your net salary, current installments and deduction ratio, see the maximum installment and the approximate maximum amount.\n• Share a summary with a tap.\n• Your numbers stay saved on your phone. Dark mode included.\n\nThis app is not a bank or lender and does not offer loans. Results are estimates for comparison only; ask the lender for an official quote before signing.",
+ "shots": [
+  [
+   "01_installment",
+   "قسطك الشهري والنسبة الفعلية"
+  ],
+  [
+   "03_afford",
+   "كم تقدر تتموّل من راتبك؟"
+  ],
+  [
+   "02_cost",
+   "التكلفة الكاملة مع الرسوم"
+  ],
+  [
+   "04_schedule",
+   "جدول السداد شهرًا بشهر"
+  ]
+ ],
+ "features": {
+  "account": false,
+  "notifications": false,
+  "location": false,
+  "camera": false,
+  "photos_local": false,
+  "widget": false
+ },
+ "target_age": "18+",
+ "notes": "Offline loan/finance calculator only. It does not offer, broker or advertise loans, collects no personal or financial data, and has no account. The listing and the app state that it is not a bank and results are estimates."
+}

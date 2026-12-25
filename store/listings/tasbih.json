@@ -1,0 +1,45 @@
+{
+ "app": "tasbih",
+ "package": "com.bilalapps.tasbih",
+ "color": "#0C8599",
+ "category": "Lifestyle",
+ "title_ar": "المسبحة: عداد الأذكار",
+ "short_ar": "مسبحة إلكترونية: اضغط في أي مكان للعدّ، مع هدف واهتزاز وإحصاء يومي.",
+ "full_ar": "المسبحة عداد بسيط للأذكار: دائرة كبيرة تعدّ مع كل ضغطة، وتقدر تضغط في أي مكان منها بدون ما تنظر.\n\n• أذكار جاهزة: سبحان الله، الحمد لله، الله أكبر، لا إله إلا الله، أستغفر الله، وغيرها.\n• أضف أذكارك الخاصة، واحذفها بالضغط المطوّل.\n• الهدف: 33 أو 100 أو 1000 أو بلا هدف، أو أي عدد تكتبه، مع حلقة تقدّم ورقم الدورة.\n• تنبيه عند إكمال الهدف، واهتزاز خفيف مع كل ضغطة يمكنك إيقافه.\n• زر تصفير للعداد.\n• إحصاء: كم ذكرت اليوم، وخلال آخر سبعة أيام، وعدد الأيام المتتالية.\n• يحفظ العدّ تلقائيًا، فتكمل من حيث توقفت.\n• الوضع الليلي.\n\nكل شيء محفوظ على هاتفك بلا حساب.",
+ "tagline_ar": "ألا بذكر الله تطمئن القلوب",
+ "title_en": "Tasbih: Dhikr Counter",
+ "short_en": "Digital tasbih: tap anywhere to count, with targets, vibration and daily stats.",
+ "full_en": "Tasbih is a simple dhikr counter: a large circle counts with every tap, and you can tap anywhere on it without looking.\n\n• Ready adhkar such as Subhan Allah, Alhamdulillah, Allahu Akbar, La ilaha illallah and Astaghfirullah.\n• Add your own adhkar, and long-press to delete them.\n• Target: 33, 100, 1000, none, or any number, with a progress ring and round number.\n• Notice when you complete the target, and a light vibration on each tap that you can turn off.\n• Reset button.\n• Stats: count today, over the last seven days, and your streak of days.\n• Your count is saved automatically so you continue where you stopped.\n• Dark mode. The app interface is in Arabic.\n\nEverything stays on your phone. No account needed.",
+ "shots": [
+  [
+   "01_counter",
+   "اضغط في أي مكان للعدّ"
+  ],
+  [
+   "04_long",
+   "أذكار جاهزة وأذكارك الخاصة"
+  ],
+  [
+   "02_rounds",
+   "هدف ودورات وحلقة تقدّم"
+  ],
+  [
+   "03_target",
+   "اختر هدفك: 33 أو 100 أو أكثر"
+  ],
+  [
+   "05_add",
+   "أضف ذكرك الخاص"
+  ]
+ ],
+ "features": {
+  "account": false,
+  "notifications": false,
+  "location": false,
+  "camera": false,
+  "photos_local": false,
+  "widget": false
+ },
+ "target_age": "18+",
+ "notes": ""
+}

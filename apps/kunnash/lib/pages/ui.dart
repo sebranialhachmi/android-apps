@@ -372,7 +372,7 @@ class FriendlyNote extends StatelessWidget {
   Widget build(BuildContext context) => Card(
     child: ListTile(
       onTap: onTap,
-      leading: CircleAvatar(backgroundColor: Brand.mint, child: const Text('😊', style: TextStyle(fontSize: 20))),
+      leading: CircleAvatar(backgroundColor: Brand.mint, child: Icon(Icons.sentiment_satisfied_alt_rounded, color: Brand.onMint)),
       title: Text(text, style: const TextStyle(fontWeight: FontWeight.w600)),
     ),
   );

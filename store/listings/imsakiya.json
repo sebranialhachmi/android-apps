@@ -1,0 +1,45 @@
+{
+ "app": "imsakiya",
+ "package": "com.bilalapps.imsakiya",
+ "color": "#364FC7",
+ "category": "Lifestyle",
+ "title_ar": "إمساكية رمضان 1448",
+ "short_ar": "أوقات الإمساك والإفطار لمدينتك بلا إنترنت، مع عد تنازلي وختمة القرآن وأدعية.",
+ "full_ar": "إمساكية رمضان 1448 لمدينتك على هاتفك، تعمل بلا إنترنت.\n\n• اليوم: عدّ تنازلي للإمساك والإفطار، ورقم اليوم من رمضان، ونسبة ما مضى من صيام اليوم، وأوقات الصلوات الخمس مع إبراز الصلاة التالية.\n• الإمساكية كاملة: جدول ثلاثين يومًا فيه الإمساك والفجر والمغرب لكل يوم، مع تمييز اليوم الحالي، ومشاركة الجدول نصًا مع أهلك.\n• مدينتك أو موقعك: اختر من مدن الدول العربية، أو استعمل موقعك التقريبي مرة واحدة لحساب الأوقات.\n• طريقة الحساب: أم القرى ورابطة العالم الإسلامي والهيئة المصرية ووزارات الجزائر والمغرب وغيرها، مع خيار العصر على المذهب الحنفي ونظام 24 ساعة.\n• تعديل بالدقائق: الإمساك قبل الفجر، وتعديل الفجر والمغرب، وتقديم بداية رمضان أو تأخيرها يومًا حسب إعلان بلدك.\n• تنبيه السحور وتنبيه قرب الإفطار بالوقت الذي تختاره.\n• ختمتي: تابع ختمة القرآن جزءًا جزءًا، واحفظ عدد ختماتك.\n• أحاديث وأدعية رمضان مع مصدرها، تنسخها أو تشاركها.\n• ودجت للشاشة الرئيسية يعرض إمساك اليوم وإفطاره.\n• الوضع الليلي.\n\nالأوقات محسوبة فلكيًا لمدينتك وقد تختلف دقائق قليلة عن المسجد أو الإمساكية الرسمية في بلدك، فقارنها معها، ويمكنك تعديلها بالدقائق من الإعدادات.",
+ "tagline_ar": "الإمساك والإفطار لمدينتك، بلا إنترنت",
+ "title_en": "Ramadan Imsakiya 1448",
+ "short_en": "Imsak and iftar times for your city, offline, plus a countdown and khatma log.",
+ "full_en": "The Ramadan 1448 timetable for your city, working offline on your phone.\n\n• Today: a countdown to imsak and iftar, the day of Ramadan, how much of today's fast has passed, and the five prayer times with the next one highlighted.\n• Full timetable: 30 days of imsak, fajr and maghrib, today highlighted, shareable as text.\n• Your city or your location: pick from cities across the Arab world, or use your approximate location once.\n• Calculation methods: Umm al-Qura, Muslim World League, Egyptian Authority, Algeria, Morocco and more, plus Hanafi asr and 24-hour clock.\n• Adjust by minutes: imsak before fajr, fajr and maghrib offsets, and shift the start of Ramadan by a day to match your country's announcement.\n• Suhoor and near-iftar reminders at the time you choose.\n• Khatma tracker: mark each juz of the Quran as you finish it and keep count of completed khatmas.\n• Ramadan hadiths and duas with their sources, to copy or share.\n• Home screen widget with today's imsak and iftar.\n• Dark mode.\n\nTimes are calculated astronomically for your city and may differ by a few minutes from your local mosque or your country's official timetable. Compare them and adjust by minutes in settings.",
+ "shots": [
+  [
+   "01_today",
+   "كم بقي على الإفطار؟"
+  ],
+  [
+   "02_table",
+   "إمساكية الشهر كاملة لمدينتك"
+  ],
+  [
+   "03_khatma",
+   "تابع ختمتك جزءًا جزءًا"
+  ],
+  [
+   "05_settings",
+   "تنبيه السحور والإفطار"
+  ],
+  [
+   "04_duas",
+   "أدعية رمضان مع مصدرها"
+  ]
+ ],
+ "features": {
+  "account": false,
+  "notifications": true,
+  "location": true,
+  "camera": false,
+  "photos_local": false,
+  "widget": true
+ },
+ "target_age": "18+",
+ "notes": "Approximate location (ACCESS_COARSE_LOCATION) is optional and used only on the device to calculate prayer times when the user taps 'use my location'; a city can be picked from a list instead. Notifications are optional suhoor/iftar reminders. No account is needed."
+}

@@ -1,0 +1,22 @@
+{
+ "app": "vat_calc",
+ "package": "com.bilalapps.vat",
+ "color": "#1C7ED6",
+ "category": "Finance",
+ "title_ar": "حاسبة الضريبة: القيمة المضافة",
+ "short_ar": "أضف ضريبة القيمة المضافة أو استخرجها من السعر في ثانية، مع فاتورة بعدة أصناف.",
+ "full_ar": "حاسبة الضريبة تحسب لك ضريبة القيمة المضافة بسرعة ووضوح.\n\n• إضافة الضريبة: اكتب المبلغ قبل الضريبة فيظهر مبلغ الضريبة والإجمالي مباشرة.\n• استخراج الضريبة: من المبلغ الشامل، اعرف قيمة الضريبة والمبلغ الأصلي.\n• نسب جاهزة للدول العربية (السعودية 15%، الإمارات وعُمان 5%، البحرين 10%، مصر 14%، الأردن 16%، الجزائر وتونس 19%، المغرب 20%، لبنان 11%، موريتانيا 16%)، أو اكتب أي نسبة أخرى.\n• فاتورة بعدة أصناف: أضف الأصناف بالسعر والكمية، وحدد لكل صنف إن كان سعره شاملًا للضريبة أو قبلها، وأضف خصمًا قبل الضريبة، فيظهر المجموع قبل الضريبة والضريبة والإجمالي.\n• انسخ النتيجة أو شاركها، أو شارك الفاتورة كاملة.\n• آخر الحسابات محفوظة أمامك، ويمكنك مسحها.\n• يقبل الأرقام العربية والإنجليزية، والوضع الليلي متاح.\n\nالتطبيق غير تابع لأي جهة حكومية أو ضريبية. النتائج تقديرية للاسترشاد، وتحقق دائمًا من فاتورتك الرسمية.",
+ "tagline_ar": "ضريبة القيمة المضافة في ثانية",
+ "title_en": "VAT Calculator: Add & Remove",
+ "short_en": "Add VAT to a price or extract it in a second, plus a quick multi-item invoice.",
+ "full_en": "VAT Calculator works out value added tax quickly and clearly.\n\n• Add VAT: enter the amount before VAT and see the VAT and the total at once.\n• Extract VAT: from a VAT-inclusive amount, see the VAT and the original amount.\n• Ready rates for Arab countries (Saudi Arabia 15%, UAE and Oman 5%, Bahrain 10%, Egypt 14%, Jordan 16%, Algeria and Tunisia 19%, Morocco 20%, Lebanon 11%, Mauritania 16%), or type any other rate.\n• Multi-item invoice: add items with price and quantity, mark each price as VAT-inclusive or not, add a discount before VAT, and see the subtotal, VAT and total.\n• Copy or share the result, or share the whole invoice.\n• Your recent calculations are kept on screen and can be cleared.\n• Accepts Arabic and English digits. Dark mode included.\n\nThis app is not affiliated with any government or tax authority. Results are estimates for guidance; always check your official invoice.",
+ "shots": [
+  ["01_add", "أضف الضريبة واعرف الإجمالي"],
+  ["02_extract", "استخرج الضريبة من السعر الشامل"],
+  ["04_invoice", "فاتورة بعدة أصناف وخصم"],
+  ["03_rates", "نسب الدول العربية أو نسبتك"]
+ ],
+ "features": {"account": false, "notifications": false, "location": false, "camera": false, "photos_local": false, "widget": false},
+ "target_age": "18+",
+ "notes": "Offline VAT calculator. No account and no data leaves the device. Not affiliated with any government or tax authority; results are labelled as estimates."
+}

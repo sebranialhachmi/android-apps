@@ -81,7 +81,7 @@ class _Big extends StatelessWidget {
         children: [
           Text(title, textAlign: TextAlign.center, style: t.titleSmall?.copyWith(color: Colors.white70)),
           const SizedBox(height: 4),
-          FittedBox(child: Text(value, style: t.displaySmall?.copyWith(color: Colors.white, fontWeight: FontWeight.w800))),
+          FittedBox(fit: BoxFit.scaleDown, child: Text(value, style: t.displaySmall?.copyWith(color: Colors.white, fontWeight: FontWeight.w800))),
           if (sub != null) Text(sub!, textAlign: TextAlign.center, style: t.titleSmall?.copyWith(color: Colors.white)),
         ],
       ),

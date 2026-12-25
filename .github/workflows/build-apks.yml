@@ -64,8 +64,8 @@ jobs:
         run: |
           AAPT=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)aapt2
           echo "### ${{ matrix.app }}" >> $GITHUB_STEP_SUMMARY
-          $AAPT dump permissions build/app/outputs/flutter-apk/app-release.apk | sed 's/^/    /' >> $GITHUB_STEP_SUMMARY || true
-          $AAPT dump badging build/app/outputs/flutter-apk/app-release.apk | grep -E "^(package|sdkVersion|targetSdkVersion)" | sed 's/^/    /' >> $GITHUB_STEP_SUMMARY || true
+          $AAPT dump permissions build/app/outputs/flutter-apk/app-release.apk | sed 's/^/    /' | tee -a $GITHUB_STEP_SUMMARY || true
+          $AAPT dump badging build/app/outputs/flutter-apk/app-release.apk | grep -E "^(package|sdkVersion|targetSdkVersion)" | sed 's/^/    /' | tee -a $GITHUB_STEP_SUMMARY || true
 
       - name: بناء حزمة المتجر AAB
         # نسخة Google Play: إعلانات حقيقية من store/admob.json (أو بلا إعلانات إن كانت فارغة)،

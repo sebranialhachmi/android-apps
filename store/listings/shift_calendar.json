@@ -1,0 +1,41 @@
+{
+ "app": "shift_calendar",
+ "package": "com.bilalapps.shifts",
+ "color": "#5F3DC4",
+ "category": "Productivity",
+ "title_ar": "تقويم الدوام: دوامك وراحتك",
+ "short_ar": "تقويم ورديات بالألوان: اعرف أيام دوامك وراحتك لأشهر قادمة، مع تذكير وودجت.",
+ "full_ar": "تقويم الدوام لكل من يعمل بنظام الورديات: تمريض، أمن، مصانع، شركات النفط، الدفاع المدني وغيرها.\n\n• اختر نمطًا جاهزًا: 4 أيام دوام و4 راحة، يوم ويوم، نهار وليل ثم يومان راحة، يومان نهار ويومان ليل و4 راحة، صباحي ومسائي وليلي بالتناوب، 5 أيام ويومان، 6 أيام ويوم، أو 24 ساعة ثم يومان راحة.\n• أو كوّن نمطك يومًا بيوم (حتى 42 يومًا في الدورة).\n• حدد اليوم الأول في الدورة، ويُحسب دوامك لأي شهر قادم.\n• الصفحة الرئيسية تخبرك: دوامك اليوم ووقته، وغدًا، وأقرب يوم راحة.\n• شهرك بالألوان: نهاري ومسائي وليلي وراحة، مع عدد أيام كل نوع في الشهر.\n• اضغط أي يوم لتغييره إلى إجازة أو مبادلة، واكتب ملاحظة (مثل: بدّلت مع زميل).\n• حدد وقت بداية كل وردية، وخذ تذكيرًا قبل الدوام بنصف ساعة أو ساعة أو ساعتين أو 12 ساعة.\n• ودجت على الشاشة الرئيسية يعرض دوام اليوم والأيام القادمة.\n• سمِّ تقويمك (مثل: دوام المستشفى)، والوضع الليلي متاح.\n• بياناتك محفوظة على هاتفك فقط، دون حساب.",
+ "tagline_ar": "اعرف دوامك وراحتك لأشهر قادمة",
+ "title_en": "Shift Calendar: Work & Off",
+ "short_en": "A colour shift calendar: your work and off days months ahead, with reminders.",
+ "full_en": "Shift Calendar is for anyone who works shifts: nurses, security, factories, oil and gas, civil defence and more.\n\n• Pick a ready pattern: 4 on 4 off, one on one off, day then night then 2 off, 2 days 2 nights 4 off, rotating morning, evening and night, 5 on 2 off, 6 on 1 off, or 24 hours then 2 off.\n• Or build your own pattern day by day (up to 42 days per cycle).\n• Set the first day of the cycle and your shifts are worked out for any month ahead.\n• The home screen shows today's shift and start time, tomorrow, and your next day off.\n• Your month in colour: day, evening, night and off, with a count of each per month.\n• Tap any day to change it to leave or a swap, and add a note.\n• Set each shift's start time and get a reminder 30 minutes, 1 hour, 2 hours or 12 hours before.\n• Home screen widget showing today's shift and the next days.\n• Name your calendar. Dark mode included.\n• Your data stays on your phone, with no account.",
+ "shots": [
+  [
+   "01_home",
+   "دوامك وراحتك بالألوان"
+  ],
+  [
+   "02_day",
+   "إجازة أو مبادلة بلمسة"
+  ],
+  [
+   "03_patterns",
+   "أنماط جاهزة أو نمطك الخاص"
+  ],
+  [
+   "04_times",
+   "وقت كل وردية وتذكير قبلها"
+  ]
+ ],
+ "features": {
+  "account": false,
+  "notifications": true,
+  "location": false,
+  "camera": false,
+  "photos_local": false,
+  "widget": true
+ },
+ "target_age": "18+",
+ "notes": "Offline shift calendar with no account. Notifications are used only for optional reminders before shifts (user turns them on). Includes a home screen widget that shows today's shift and the next days."
+}

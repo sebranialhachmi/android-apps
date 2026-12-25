@@ -1,0 +1,22 @@
+{
+ "app": "saudi_calcs",
+ "package": "com.bilalapps.saudicalc",
+ "color": "#1C7ED6",
+ "category": "Finance",
+ "title_ar": "حاسبات سعودية",
+ "short_ar": "احسب مكافأة نهاية الخدمة وضريبة القيمة المضافة 15% وخصم التأمينات وصافي راتبك.",
+ "full_ar": "حاسبات سعودية تجمع لك ثلاث حاسبات يومية في تطبيق واحد خفيف، بالريال السعودي.\n\n• مكافأة نهاية الخدمة: اكتب آخر أجر شهري وتاريخ المباشرة وتاريخ الانتهاء، واختر سبب انتهاء العلاقة (انتهاء العقد أو إنهاء صاحب العمل، الاستقالة، أو حالات المادة 87)، فتظهر لك مدة الخدمة والمكافأة الكاملة والنسبة المستحقة والمبلغ التقريبي.\n• ضريبة القيمة المضافة 15%: أضف الضريبة إلى السعر، أو استخرجها من سعر شامل للضريبة، مع قيمة الضريبة والسعر قبلها وبعدها.\n• التأمينات وصافي الراتب: اكتب الراتب الأساسي وبدل السكن والبدلات الأخرى، واختر سعودي أو غير سعودي، والنظام القديم أو الجديد لمن سُجل أول مرة من 3 يوليو 2024، فتعرف خصم الموظف ونصيب صاحب العمل ومجموع الاشتراك وصافي راتبك.\n• يقبل الأرقام العربية والإنجليزية.\n• يعمل دون إنترنت ودون حساب، والوضع الليلي متاح.\n\nالتطبيق غير تابع لأي جهة حكومية، والنتائج تقديرية للاسترشاد فقط. تحقق من المبالغ الرسمية في منصات وزارة الموارد البشرية والتأمينات الاجتماعية وهيئة الزكاة والضريبة والجمارك.",
+ "tagline_ar": "حاسبات يومية تهمك في السعودية",
+ "title_en": "Saudi Calcs: EOS, VAT & GOSI",
+ "short_en": "End of service award, 15% VAT, GOSI deductions and net salary in Saudi riyals.",
+ "full_en": "Saudi Calcs puts three everyday calculators in one light app, in Saudi riyals.\n\n• End of service award: enter your last monthly wage, start and end dates and the reason the job ended (contract end or employer termination, resignation, or Article 87 cases) to see your service length, the full award, the share you are entitled to and the estimated amount.\n• 15% VAT: add VAT to a price or extract it from a VAT-inclusive price, with the VAT amount and the price before and after.\n• GOSI and net salary: enter basic salary, housing and other allowances, choose Saudi or non-Saudi and the old or new system (first registered from 3 July 2024) to see the employee deduction, the employer share, the total contribution and your net salary.\n• Accepts Arabic and English digits.\n• Works offline with no account. Dark mode included.\n\nThis app is not affiliated with any government body. Results are estimates for guidance only. Check official amounts on the platforms of the Ministry of Human Resources, GOSI and ZATCA.",
+ "shots": [
+  ["02_eos", "مكافأة نهاية الخدمة بدقائق"],
+  ["04_gosi", "صافي راتبك بعد التأمينات"],
+  ["03_vat", "أضف الضريبة أو استخرجها"],
+  ["01_home", "ثلاث حاسبات تهمك في مكان واحد"]
+ ],
+ "features": {"account": false, "notifications": false, "location": false, "camera": false, "photos_local": false, "widget": false},
+ "target_age": "18+",
+ "notes": "Offline calculators for Saudi end of service award, 15% VAT and GOSI contributions. No account and no data collected. Not affiliated with any government body; the app and listing say results are estimates."
+}

@@ -1,0 +1,41 @@
+{
+ "app": "car_care",
+ "package": "com.bilalapps.carcare",
+ "color": "#E8590C",
+ "category": "Auto & Vehicles",
+ "title_ar": "صيانة السيارة: مواعيد وتذكير",
+ "short_ar": "تابع الزيت والإطارات والفحص التقني والتأمين ورخصة السير، مع تذكير قبل كل موعد.",
+ "full_ar": "صيانة السيارة يذكّرك بكل ما تحتاجه سيارتك في وقته، ويحفظ سجل صيانتها.\n\n• أضف سيارة أو أكثر مع قراءة العداد، وحدّثها بلمسة.\n• بنود جاهزة: تغيير الزيت، الإطارات، الفحص التقني، رخصة السير، التأمين، البطارية، الفرامل، أو بند باسمك.\n• لكل بند موعد بالتاريخ أو بالكيلومترات أو بالاثنين، ويتكرر كل عدد أشهر أو كيلومترات تختاره.\n• ألوان واضحة: المتأخر بالأحمر، والقريب بالبرتقالي، والسليم بالأخضر، مع عدد الأيام والكيلومترات الباقية.\n• تذكير قبل الموعد بيوم أو 3 أو 7 أو 14 أو 30 يومًا.\n• اضغط \"تم الآن\" بعد الصيانة فيُحسب الموعد التالي تلقائيًا، ويُحفظ في السجل مع العداد والتكلفة.\n• حساب اختياري بالإيميل لحفظ نسخة من سياراتك وسجلها واسترجاعها على هاتف جديد، ويمكنك حذفه في أي وقت.\n• الوضع الليلي، وعملات الدول العربية.\n\nالمواعيد الافتراضية تقريبية. ارجع لدليل سيارتك وللمواعيد الرسمية للفحص التقني ورخصة السير والتأمين.",
+ "tagline_ar": "صيانة سيارتك في موعدها",
+ "title_en": "Car Care: Service Reminders",
+ "short_en": "Track oil, tyres, inspection, insurance and registration with reminders.",
+ "full_en": "Car Care reminds you of everything your car needs on time and keeps its service history.\n\n• Add one or more cars with the odometer reading, and update it with a tap.\n• Ready items: oil change, tyres, inspection, registration, insurance, battery, brakes, or your own item.\n• Each item can be due by date, by kilometres or both, and repeat every chosen number of months or kilometres.\n• Clear colours: overdue in red, due soon in orange, fine in green, with days and kilometres left.\n• Reminders 1, 3, 7, 14 or 30 days before the due date.\n• Tap \"Done now\" after a service and the next due date is set for you, saved in the log with odometer and cost.\n• Optional email account to back up your cars and their history and restore them on a new phone, deletable at any time.\n• Dark mode and Arab currencies.\n\nDefault intervals are approximate. Check your car's manual and the official dates for inspection, registration and insurance.",
+ "shots": [
+  [
+   "02_car",
+   "كل مواعيد سيارتك بالألوان"
+  ],
+  [
+   "01_home",
+   "كل سياراتك في مكان واحد"
+  ],
+  [
+   "03_log",
+   "سجل الصيانة مع العداد والتكلفة"
+  ],
+  [
+   "04_item",
+   "موعد بالتاريخ أو بالكيلومترات"
+  ]
+ ],
+ "features": {
+  "account": true,
+  "notifications": true,
+  "location": false,
+  "camera": false,
+  "photos_local": false,
+  "widget": false
+ },
+ "target_age": "18+",
+ "notes": "The email account is optional and only used to back up and restore the user's car data (Supabase). Users can delete the account and its server data from inside the app (account page). Notifications are used for maintenance reminders."
+}

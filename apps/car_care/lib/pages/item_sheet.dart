@@ -136,6 +136,7 @@ class _ItemSheetState extends State<_ItemSheet> {
             },
           ),
           if (!expiry) ...[
+            const SizedBox(height: 12),
             TextField(
               controller: _dueKm,
               keyboardType: TextInputType.number,

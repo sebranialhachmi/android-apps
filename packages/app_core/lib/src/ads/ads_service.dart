@@ -18,6 +18,9 @@ class AdsService {
   late AppConfig _config;
   bool _started = false;
 
+  /// لاختبارات الواجهة ولقطات المتجر: لا موافقة ولا إعلانات.
+  static bool disabled = false;
+
   /// هل يمكن طلب الإعلانات الآن؟ الواجهة تستمع لهذا المتغير.
   final ValueNotifier<bool> canShowAds = ValueNotifier(false);
 
@@ -39,7 +42,7 @@ class AdsService {
 
   /// يُستدعى مرة واحدة من [CoreApp] عند تشغيل التطبيق.
   Future<void> start(AppConfig config) async {
-    if (_started) return;
+    if (_started || disabled) return;
     _started = true;
     _config = config;
     // نسخة متجر بلا معرّفات AdMob حقيقية: لا إعلانات ولا نموذج موافقة.

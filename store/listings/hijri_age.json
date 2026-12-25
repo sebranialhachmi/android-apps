@@ -1,0 +1,41 @@
+{
+ "app": "hijri_age",
+ "package": "com.bilalapps.hijriage",
+ "color": "#0C8599",
+ "category": "Tools",
+ "title_ar": "التاريخ الهجري وحساب العمر",
+ "short_ar": "تاريخ اليوم بالهجري والميلادي، وتحويل التاريخ، وحساب عمرك بالضبط بالتقويمين.",
+ "full_ar": "التاريخ الهجري يجمع لك تاريخ اليوم وتحويل التواريخ وحساب العمر في مكان واحد.\n\n• تاريخ اليوم بالهجري بتقويم أم القرى مع الميلادي واسم اليوم.\n• المناسبات القادمة وكم يومًا بقي عليها: رأس السنة الهجرية، عاشوراء، بداية رمضان، عيد الفطر، يوم عرفة، عيد الأضحى.\n• تحويل من الميلادي إلى الهجري، ومن الهجري إلى الميلادي، مع اسم اليوم (من 1356 إلى 1500 هـ).\n• حساب العمر بالسنوات والشهور والأيام بالميلادي والهجري.\n• كم يومًا وأسبوعًا عشت، واليوم الذي ولدت فيه.\n• عيد ميلادك القادم وكم يومًا بقي عليه.\n• مشاركة عمرك مع الأصحاب.\n• الوضع الليلي.\n\nتاريخ ميلادك محفوظ على هاتفك فقط.\n\nالتواريخ محسوبة بتقويم أم القرى، وقد تختلف المناسبات يومًا حسب رؤية الهلال.",
+ "tagline_ar": "التاريخ الهجري والميلادي وعمرك بالضبط",
+ "title_en": "Hijri Date & Age Calculator",
+ "short_en": "Today's Hijri and Gregorian date, a date converter, and your exact age.",
+ "full_en": "Hijri Date brings today's date, a date converter and an age calculator together.\n\n• Today's Hijri date (Umm al-Qura calendar) with the Gregorian date and weekday.\n• Upcoming occasions with days left: Hijri New Year, Ashura, start of Ramadan, Eid al-Fitr, Day of Arafah, Eid al-Adha.\n• Convert Gregorian to Hijri and Hijri to Gregorian, with the weekday (1356 to 1500 AH).\n• Exact age in years, months and days, in both calendars.\n• Days and weeks lived, and the weekday you were born.\n• Your next birthday and days left until it.\n• Share your age.\n• Dark mode. The app interface is in Arabic.\n\nYour birth date stays on your phone only.\n\nDates use the Umm al-Qura calendar; occasions may differ by a day depending on moon sighting.",
+ "shots": [
+  [
+   "01_today",
+   "تاريخ اليوم بالهجري والميلادي"
+  ],
+  [
+   "03_age",
+   "عمرك بالضبط بالتقويمين"
+  ],
+  [
+   "02_convert",
+   "حوّل أي تاريخ بضغطة"
+  ],
+  [
+   "04_picker",
+   "اختر تاريخ ميلادك"
+  ]
+ ],
+ "features": {
+  "account": false,
+  "notifications": false,
+  "location": false,
+  "camera": false,
+  "photos_local": false,
+  "widget": false
+ },
+ "target_age": "18+",
+ "notes": ""
+}

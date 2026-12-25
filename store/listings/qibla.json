@@ -1,0 +1,45 @@
+{
+ "app": "qibla",
+ "package": "com.bilalapps.qibla",
+ "color": "#0C8599",
+ "category": "Lifestyle",
+ "title_ar": "القبلة ومواقيت الصلاة",
+ "short_ar": "بوصلة القبلة وأوقات الصلاة لمدينتك بلا إنترنت، مع جدول الشهر وتنبيه دخول الوقت.",
+ "full_ar": "اتجاه القبلة وأوقات الصلاة لمدينتك على هاتفك، والحساب كله يتم بلا إنترنت.\n\n• مواقيت اليوم: الفجر والشروق والظهر والعصر والمغرب والعشاء، والصلاة القادمة بعدّ تنازلي، مع التاريخ الهجري.\n• اتجاه القبلة: بوصلة تدور مع هاتفك وسهم يشير إلى الكعبة، مع زاوية القبلة من الشمال والمسافة إلى مكة، واهتزاز خفيف عندما تصبح باتجاه القبلة. إن لم يكن في هاتفك حساس بوصلة نعرض لك الزاوية لتستعملها.\n• جدول الشهر: أوقات الصلوات لكل أيام الشهر، تتنقل بين الأشهر وتشارك الجدول نصًا.\n• تنبيه دخول الوقت: اختر الصلوات التي تريد التنبيه لها.\n• مدينتك أو موقعك: اختر بلدك ومدينتك من القائمة، أو استعمل موقعك التقريبي.\n• طريقة الحساب: أم القرى ورابطة العالم الإسلامي والهيئة المصرية ووزارات الجزائر والمغرب وغيرها، مع العصر على المذهب الحنفي ونظام 24 ساعة.\n• تعديل الفجر والمغرب بالدقائق ليوافق تقويم بلدك.\n• الوضع الليلي.\n\nالأوقات محسوبة فلكيًا لمدينتك وقد تختلف دقائق قليلة عن المسجد أو التقويم الرسمي في بلدك، ويمكنك تعديلها بالدقائق. البوصلة تتأثر بالمعادن والمغناطيس القريب، فابتعد عنها للحصول على اتجاه أدق.",
+ "tagline_ar": "اتجاه القبلة وأوقات الصلاة، بلا إنترنت",
+ "title_en": "Qibla & Prayer Times",
+ "short_en": "Qibla compass and prayer times for your city, offline, with monthly timetable.",
+ "full_en": "Qibla direction and prayer times for your city, all calculated on your phone without internet.\n\n• Today's times: fajr, sunrise, dhuhr, asr, maghrib and isha, with a countdown to the next prayer and the Hijri date.\n• Qibla direction: a compass that turns with your phone and an arrow pointing to the Kaaba, with the qibla angle from north, the distance to Makkah, and a light vibration when you face the qibla. If your phone has no compass sensor, the angle is shown so you can still use it.\n• Monthly timetable: prayer times for every day of the month, browse months and share the table as text.\n• Prayer alerts: choose which prayers notify you when their time begins.\n• Your city or location: pick your country and city from the list, or use your approximate location.\n• Calculation methods: Umm al-Qura, Muslim World League, Egyptian Authority, Algeria, Morocco and more, plus Hanafi asr and 24-hour clock.\n• Adjust fajr and maghrib by minutes to match your local timetable.\n• Dark mode.\n\nTimes are calculated astronomically for your city and may differ by a few minutes from your local mosque or official timetable; you can adjust them by minutes. The compass is affected by nearby metal and magnets, so keep away from them for a more accurate direction.",
+ "shots": [
+  [
+   "02_qibla",
+   "اتجاه القبلة بدقة من مدينتك"
+  ],
+  [
+   "01_prayers",
+   "مواقيت اليوم والصلاة القادمة"
+  ],
+  [
+   "03_month",
+   "جدول الصلاة للشهر كاملًا"
+  ],
+  [
+   "04_alerts",
+   "تنبيه عند دخول وقت الصلاة"
+  ],
+  [
+   "05_city",
+   "مدن الدول العربية أو موقعك"
+  ]
+ ],
+ "features": {
+  "account": false,
+  "notifications": true,
+  "location": true,
+  "camera": false,
+  "photos_local": false,
+  "widget": false
+ },
+ "target_age": "18+",
+ "notes": "Approximate location (ACCESS_COARSE_LOCATION) is optional and used only on the device to compute prayer times and qibla direction when the user taps 'use my current location'; a city can be picked from a list instead. The compass uses the phone's magnetometer and accelerometer (no permission needed). Notifications are optional prayer-time alerts. No account is needed."
+}

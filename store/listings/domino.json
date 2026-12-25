@@ -1,0 +1,45 @@
+{
+ "app": "domino",
+ "package": "com.bilalapps.domino",
+ "color": "#C92A2A",
+ "category": "Tools",
+ "title_ar": "حاسبة الدومينو: سجل النقاط",
+ "short_ar": "سجّل نقاط الدومينو للفرق أو الأفراد، واحسب نقاط الأحجار الباقية بضغطة.",
+ "full_ar": "حاسبة الدومينو تغنيك عن الورقة والقلم في جلسات الدومينو: سجّل نقاط كل جولة، ويعلن التطبيق الفائز عند الوصول للحد.\n\n• فريقان، أو لاعبان، أو 3 أو 4 لاعبين، مع كتابة الأسماء.\n• الحد للفوز: 50 أو 100 أو 150 أو 200 أو 300، أو أي رقم تختاره.\n• أضف النقاط بلمسة تحت الطرف الفائز، مع أزرار سريعة (+5 حتى +50).\n• احسب من الأحجار الباقية: اضغط على أحجار الخاسرين من بين 28 حجرًا ويجمع التطبيق نقاطها.\n• خيار تقريب نقاط الأحجار لأقرب 5 كما في بعض المجالس.\n• علامة القفلة للجولة التي انتهت لأن لا أحد يقدر يلعب.\n• عدّل أي جولة بالضغط عليها، أو تراجع عن آخر جولة.\n• إعلان الفائز، ثم صكة ثانية بنفس الأسماء مع عدّ مرات فوز كل طرف.\n• الصكات السابقة محفوظة مع النتيجة والتاريخ وعدد الجولات.\n• مشاركة النتيجة نصًا مع الأصحاب.\n• الوضع الليلي.\n\nكل البيانات محفوظة على هاتفك، ولا يحتاج التطبيق إلى حساب.",
+ "tagline_ar": "سجّل نقاط الدومينو بلا ورقة ولا قلم",
+ "title_en": "Domino Score Keeper",
+ "short_en": "Keep domino scores for teams or players and count leftover tiles in one tap.",
+ "full_en": "Domino Score Keeper replaces pen and paper at your domino table: log each round and the app announces the winner when the target is reached.\n\n• Two teams, or 2, 3 or 4 players, with custom names.\n• Target of 50, 100, 150, 200 or 300 points, or any number you choose.\n• Add points with one tap under the round winner, with quick buttons (+5 to +50).\n• Count from leftover tiles: tap the losers' tiles out of all 28 and the app adds up the pips.\n• Optional rounding of tile points to the nearest 5.\n• Mark blocked rounds.\n• Tap any round to edit it, or undo the last one.\n• Winner announcement, then a rematch with the same names and a win counter per side.\n• Past games saved with score, date and number of rounds.\n• Share the score as text.\n• Dark mode. The app interface is in Arabic.\n\nAll data stays on your phone. No account needed.",
+ "shots": [
+  [
+   "01_game",
+   "نقاط كل فريق أمامك"
+  ],
+  [
+   "02_tiles",
+   "احسب من الأحجار الباقية"
+  ],
+  [
+   "04_winner",
+   "الفائز وصكة ثانية بضغطة"
+  ],
+  [
+   "03_players",
+   "فرق أو 2 أو 3 أو 4 لاعبين"
+  ],
+  [
+   "05_history",
+   "كل صكاتك محفوظة"
+  ]
+ ],
+ "features": {
+  "account": false,
+  "notifications": false,
+  "location": false,
+  "camera": false,
+  "photos_local": false,
+  "widget": false
+ },
+ "target_age": "18+",
+ "notes": "Score keeper for a physical domino game played offline. No gameplay, no betting, no prizes."
+}

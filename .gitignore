@@ -6,3 +6,6 @@ build/
 .dart_tool/
 local.properties
 .flutter-plugins-dependencies
+
+# raw store screenshots (rebuild with flutter test test_store)
+store/screenshots/

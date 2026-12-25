@@ -1,0 +1,41 @@
+{
+ "app": "hadith_daily",
+ "package": "com.bilalapps.hadith",
+ "color": "#0C8599",
+ "category": "Books & Reference",
+ "title_ar": "حديث اليوم",
+ "short_ar": "حديث نبوي قصير كل يوم مع من رواه، وأداة للشاشة الرئيسية، واحفظ وشارك ما تحب.",
+ "full_ar": "حديث اليوم يضع أمامك كل يوم حديثًا نبويًا قصيرًا تقرؤه في لحظة وتعمل به.\n\n• حديث جديد كل يوم، مع ذكر من رواه كما في التطبيق: متفق عليه، رواه البخاري، رواه مسلم، رواه الترمذي، رواه أبو داود، رواه ابن ماجه.\n• أداة للشاشة الرئيسية تعرض حديث اليوم دون فتح التطبيق.\n• تنقّل بين الأحاديث بالسابق والتالي، وارجع إلى حديث اليوم بضغطة.\n• كل الأحاديث في قائمة واحدة مع البحث بكلمة.\n• احفظ الأحاديث التي تحبها في محفوظاتك.\n• انسخ الحديث أو شاركه مع أهلك وأصحابك.\n• يعمل بلا إنترنت، ولا يحتاج حسابًا.\n• الوضع الليلي.\n\nالأحاديث مختارة من الصحيحين والسنن مع ذكر من رواها، وقد تختلف ألفاظ بعض الروايات يسيرًا.",
+ "tagline_ar": "حديث نبوي جديد كل يوم",
+ "title_en": "Daily Hadith",
+ "short_en": "A short hadith every day with its narrator, a home screen widget and favourites.",
+ "full_en": "Daily Hadith shows you a short hadith of the Prophet every day, in Arabic, quick to read and act on.\n\n• A new hadith each day, with the collection it is narrated in as shown in the app (agreed upon, Bukhari, Muslim, Tirmidhi, Abu Dawud, Ibn Majah).\n• Home screen widget that shows today's hadith without opening the app.\n• Browse with previous and next, and jump back to today's hadith in one tap.\n• All hadiths in one list with word search.\n• Save the hadiths you love to your favourites.\n• Copy or share a hadith with family and friends.\n• Works offline, no account needed.\n• Dark mode.\n\nThe hadiths are selected from the two Sahihs and the Sunan, with their narrators named. The wording of some narrations may differ slightly.",
+ "shots": [
+  [
+   "01_today",
+   "حديث نبوي جديد كل يوم"
+  ],
+  [
+   "02_saved",
+   "احفظ الأحاديث التي تحبها"
+  ],
+  [
+   "03_all",
+   "كل الأحاديث مع من رواها"
+  ],
+  [
+   "04_search",
+   "ابحث عن حديث بكلمة"
+  ]
+ ],
+ "features": {
+  "account": false,
+  "notifications": false,
+  "location": false,
+  "camera": false,
+  "photos_local": false,
+  "widget": true
+ },
+ "target_age": "18+",
+ "notes": "Content is in Arabic. The app works offline and requests no special permissions. Includes a home screen widget showing the hadith of the day."
+}

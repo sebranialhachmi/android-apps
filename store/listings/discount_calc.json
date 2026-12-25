@@ -1,0 +1,41 @@
+{
+ "app": "discount_calc",
+ "package": "com.bilalapps.discount",
+ "color": "#E8590C",
+ "category": "Tools",
+ "title_ar": "حاسبة الخصم والنسبة المئوية",
+ "short_ar": "اعرف السعر بعد الخصم وكم وفّرت، مع خصم إضافي والضريبة، وحسابات النسبة المئوية.",
+ "full_ar": "حاسبة الخصم تجيبك في ثانية: كم ستدفع بعد التخفيض؟\n\n• السعر بعد الخصم: اكتب السعر الأصلي ونسبة الخصم، أو اختر نسبة جاهزة (10% إلى 70%)، فيظهر السعر الجديد وكم وفّرت ونسبة التوفير.\n• خصم إضافي فوق الخصم: مثل 50% ثم 20% إضافية، فتعرف الخصم الحقيقي.\n• أضف الضريبة: اكتب نسبة الضريبة في بلدك لترى المبلغ النهائي الذي ستدفعه، مع تفصيل السعر الأصلي وقيمة الخصم والضريبة والمجموع.\n• النسبة المئوية: كم يساوي 15% من عدد، وعدد كم بالمئة من عدد آخر.\n• الزيادة والنقص: نسبة التغيّر بين قيمتين، وزيادة عدد أو إنقاصه بنسبة، والسعر الأصلي قبل الخصم إذا عرفت السعر بعده.\n• يقبل الأرقام العربية والإنجليزية، ويعمل بعملات الدول العربية.\n• الوضع الليلي متاح، ولا حاجة لحساب.",
+ "tagline_ar": "كم ستدفع بعد التخفيض؟",
+ "title_en": "Discount & Percent Calculator",
+ "short_en": "See the price after discount and what you save, with extra discount, tax and %.",
+ "full_en": "Discount Calculator answers in a second: how much will you pay after the discount?\n\n• Price after discount: enter the original price and discount, or tap a ready rate (10% to 70%), and see the new price, how much you save and the saving percentage.\n• Extra discount on top: like 50% then an extra 20%, so you know the real discount.\n• Add tax: enter your country's tax rate to see the final amount, with a breakdown of original price, discount, tax and total.\n• Percentages: what is 15% of a number, and what percent one number is of another.\n• Increase and decrease: percentage change between two values, increase or decrease a number by a percentage, and the original price before a discount.\n• Accepts Arabic and English digits and works with Arab currencies.\n• Dark mode included, no account needed.",
+ "shots": [
+  [
+   "01_discount",
+   "كم ستدفع بعد التخفيض؟"
+  ],
+  [
+   "02_breakdown",
+   "خصم إضافي والضريبة بالتفصيل"
+  ],
+  [
+   "03_percent",
+   "كل حسابات النسبة المئوية"
+  ],
+  [
+   "04_change",
+   "الزيادة والنقص بنسبة مئوية"
+  ]
+ ],
+ "features": {
+  "account": false,
+  "notifications": false,
+  "location": false,
+  "camera": false,
+  "photos_local": false,
+  "widget": false
+ },
+ "target_age": "18+",
+ "notes": "Offline discount and percentage calculator. No account and no data leaves the device."
+}

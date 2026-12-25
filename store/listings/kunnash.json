@@ -1,0 +1,23 @@
+{
+ "app": "kunnash",
+ "package": "com.bilalapps.kunnash",
+ "color": "#2F7A5C",
+ "category": "Finance",
+ "title_ar": "كنّاش: مصروفي وديوني",
+ "short_ar": "سجّل مصروفك وديونك واشتراكاتك وحصالتك، مع تذكير الأقساط. بلا ربط بنكي.",
+ "full_ar": "كنّاش دفترك المالي في جيبك: تعرف كم معك، وأين ذهب مصروفك، ومن لك عنده ومن له عندك.\n\n• المصاريف والدخل: سجّل أي مصروف بلمستين، واعرف رصيدك المتاح ومصروف الشهر، مع رسم يوضح أين ذهب مالك.\n• الحصالة: اجمع لهدف (عمرة، سفر، جوال، طوارئ)، وشاهد النسبة وكم ينقصك، مع علامة عند تجاوز النصف واحتفال عند الاكتمال.\n• الديون: سجّل ما لك وما عليك لكل شخص، وأرسل تذكيرًا مهذبًا عبر واتساب.\n• اشتراكاتي: اعرف كم تدفع شهريًا وسنويًا، وموعد كل تجديد.\n• أهداف بالأقساط: اشتريت هاتفًا بالتقسيط؟ يذكّرك كل شهر بالقسط ويريك المتبقي.\n• المحفظة والمشتريات ومفكرتي وتقسيم الفاتورة مع الأصدقاء.\n• راتبك يُضاف تلقائيًا كل شهر إن أردت.\n• الوضع الليلي، والعربية والإنجليزية، وعملات الدول العربية.\n• حساب اختياري بالإيميل لحفظ نسخة من بياناتك واسترجاعها على هاتف جديد، ويمكنك حذفه في أي وقت.\n\nكنّاش لا يتصل بأي بنك ولا ينقل أي أموال، وبياناتك على هاتفك.",
+ "tagline_ar": "مصروفك وديونك واشتراكاتك في مكان واحد",
+ "title_en": "Kunnash: Spending & Debts",
+ "short_en": "Track spending, debts, subscriptions and savings goals. No bank link needed.",
+ "full_en": "Kunnash is your money notebook: see how much you have, where it went, and who owes whom.\n\n• Spending and income in two taps, with your available balance and a monthly chart.\n• Piggy bank goals with progress, what's left, a 50% marker and a celebration when you finish.\n• Debts per person, with a polite WhatsApp reminder.\n• Subscriptions: monthly and yearly totals and renewal dates.\n• Instalment goals: a monthly reminder and what's left to pay.\n• Wallet, shopping list, notes and bill splitting.\n• Dark mode, Arabic and English, Arab currencies.\n• Optional email account to back up and restore your data, deletable anytime.\n\nKunnash never connects to a bank or moves money.",
+ "shots": [
+  ["01_home", "كل مالك في شاشة واحدة"],
+  ["03_savings", "حصالة لكل هدف، وتعرف كم ينقصك"],
+  ["04_debts", "ديونك محفوظة، لك وعليك"],
+  ["05_subs", "اشتراكاتك وأقساطك بتذكير شهري"],
+  ["02_spending", "اعرف أين ذهب مصروفك"]
+ ],
+ "features": {"account": true, "notifications": true, "location": false, "camera": false, "photos_local": true},
+ "target_age": "18+",
+ "notes": ""
+}

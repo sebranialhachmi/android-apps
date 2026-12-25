@@ -1,0 +1,45 @@
+{
+ "app": "lucky_wheel",
+ "package": "com.bilalapps.luckywheel",
+ "color": "#7048E8",
+ "category": "Entertainment",
+ "title_ar": "عجلة القرعة: قرّر بلفّة",
+ "short_ar": "مين يدفع؟ وش نتغدى؟ اكتب الخيارات ولفّ العجلة، أو اسحب قرعة بعدة فائزين.",
+ "full_ar": "عجلة القرعة تساعدك تقرر بعدل في المواقف اليومية: اكتب الأسماء أو الخيارات، واضغط لفّ، وتتوقف العجلة على النتيجة.\n\n• عجلة ملوّنة تدور مع اهتزاز خفيف عند كل قطعة، ونافذة تعرض النتيجة.\n• قوائم جاهزة للبداية: مين يدفع الحساب؟ وش نتغدى اليوم؟ نعم أو لا.\n• أنشئ قوائمك الخاصة واحفظ أكثر من قائمة، وعدّلها أو احذفها متى شئت.\n• خيار إخراج الفائز بعد كل لفّة، مفيد للقرعة والترتيب، مع إرجاع كل الأسماء بضغطة.\n• قرعة بعدة فائزين: اختر عدد الفائزين واسحب، أو رتّب كل الأسماء عشوائيًا.\n• مشاركة نتيجة القرعة مع الأصحاب.\n• الوضع الليلي.\n\nقوائمك محفوظة على هاتفك بلا حساب.\n\nالعجلة للتسلية واتخاذ القرارات البسيطة فقط، ولا تُستعمل في المراهنات أو القمار.",
+ "tagline_ar": "قرّر بلفّة واحدة",
+ "title_en": "Decision Wheel & Name Picker",
+ "short_en": "Who pays? What to eat? Add your options and spin, or draw several winners.",
+ "full_en": "Decision Wheel helps you decide fairly in everyday moments: type names or options, tap spin, and the wheel stops on the result.\n\n• Colorful spinning wheel with light haptic ticks and a result dialog.\n• Starter lists: who pays the bill, what to eat today, yes or no.\n• Create and save your own lists, edit or delete them anytime.\n• Optional removal of the winner after each spin, handy for draws and ordering, with one tap to restore all names.\n• Multi-winner draw: choose how many winners, or shuffle the whole list.\n• Share the draw result.\n• Dark mode. The app interface is in Arabic.\n\nYour lists stay on your phone. No account needed.\n\nThe wheel is for fun and simple decisions only. It must not be used for betting or gambling.",
+ "shots": [
+  [
+   "01_wheel",
+   "اكتب الخيارات ولفّ العجلة"
+  ],
+  [
+   "02_result",
+   "النتيجة بعدل في ثوانٍ"
+  ],
+  [
+   "03_remove",
+   "أخرج الفائز وكمّل القرعة"
+  ],
+  [
+   "04_draw",
+   "قرعة بعدة فائزين"
+  ],
+  [
+   "05_edit",
+   "قوائمك الخاصة محفوظة"
+  ]
+ ],
+ "features": {
+  "account": false,
+  "notifications": false,
+  "location": false,
+  "camera": false,
+  "photos_local": false,
+  "widget": false
+ },
+ "target_age": "18+",
+ "notes": "Random picker for everyday decisions. No betting, no stakes, no prizes, no real money or virtual currency."
+}

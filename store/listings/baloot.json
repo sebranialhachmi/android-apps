@@ -1,0 +1,45 @@
+{
+ "app": "baloot",
+ "package": "com.bilalapps.baloot",
+ "color": "#7048E8",
+ "category": "Tools",
+ "title_ar": "حاسبة البلوت: قيد الصكة",
+ "short_ar": "قيد البلوت لنا ولهم: صن وحكم والمشاريع والدبل والكبوت محسوبة لك حتى 152.",
+ "full_ar": "حاسبة البلوت تقيّد الصكة بدل الورقة: سمِّ الفريقين، وأدخل كل جولة، ويجمع التطبيق النقاط حتى 152 ويعلن الفائز.\n\n• نوع اللعب: صن أو حكم، واختيار الفريق المشتري.\n• المضاعفة: عادي، دبل، ثري، فور (في الحكم)، وقهوة تنهي الصكة.\n• الكبوت عند أخذ كل الأكلات.\n• المشاريع لكل فريق: سرا، خمسين، مية، أربعمية، وبلوت، وتُحسب قيمتها حسب نوع اللعب.\n• يحسب التطبيق نتيجة الجولة، بما فيها خسارة المشتري، ويعرضها قبل الحفظ.\n• عند التعادل تختار الفريق الذي كسب الجولة.\n• إدخال يدوي للنقاط إن أردت.\n• جدول الجولات مع نوع كل جولة، وزر تراجع عن آخر جولة.\n• إعلان الفائز، ثم صكة ثانية مع عدّ الصكات لكل فريق.\n• الصكات السابقة محفوظة، ومشاركة النتيجة نصًا.\n• الوضع الليلي.\n\nالحساب مبني على القواعد السعودية الشائعة، وكل البيانات محفوظة على هاتفك بلا حساب.",
+ "tagline_ar": "قيد البلوت بلا ورقة ولا قلم",
+ "title_en": "Baloot Score Calculator",
+ "short_en": "Baloot scoring for two teams: Sun, Hokum, projects, doubles, Kaboot, up to 152.",
+ "full_en": "Baloot Score Calculator keeps the score sheet for you: name the two teams, enter each hand, and the app adds the points up to 152 and announces the winner.\n\n• Game type: Sun or Hokum, and the buying team.\n• Doubling: normal, double, triple, four (Hokum) and Gahwa, which ends the game.\n• Kaboot when one team takes every trick.\n• Projects per team: Sira, Fifty, Hundred, Four Hundred and Baloot, valued by game type.\n• The hand result is calculated for you, including a lost buy, and shown before saving.\n• On a tie you choose who won the hand.\n• Optional manual entry.\n• Table of hands with their type, and undo for the last hand.\n• Winner announcement, then a rematch with a game counter per team.\n• Past games saved; share the score as text.\n• Dark mode. The app interface is in Arabic.\n\nScoring follows common Saudi rules. All data stays on your phone, no account needed.",
+ "shots": [
+  [
+   "01_game",
+   "قيد الصكة لنا ولهم"
+  ],
+  [
+   "02_hand",
+   "صن وحكم والمشاريع محسوبة"
+  ],
+  [
+   "03_winner",
+   "الفائز وصكة ثانية"
+  ],
+  [
+   "04_history",
+   "صكاتك السابقة محفوظة"
+  ],
+  [
+   "05_setup",
+   "سمِّ الفريقين وابدأ"
+  ]
+ ],
+ "features": {
+  "account": false,
+  "notifications": false,
+  "location": false,
+  "camera": false,
+  "photos_local": false,
+  "widget": false
+ },
+ "target_age": "18+",
+ "notes": "Score keeper for the Baloot card game played offline with real cards. No gameplay, no betting, no prizes."
+}

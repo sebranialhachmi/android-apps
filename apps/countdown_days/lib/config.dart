@@ -26,7 +26,7 @@ const appConfig = AppConfig(
     OnboardingItem(
       icon: Icons.notifications_active_rounded,
       title: 'ما يفوتك شيء',
-      body: 'تذكير قبل الموعد، وعداد على الشاشة الرئيسية.',
+      body: 'عداد على الشاشة الرئيسية يتحدث كل يوم.',
     ),
   ],
 );

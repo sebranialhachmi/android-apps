@@ -1,0 +1,41 @@
+{
+ "app": "rakat_counter",
+ "package": "com.bilalapps.rakat",
+ "color": "#087F5B",
+ "category": "Lifestyle",
+ "title_ar": "عداد الركعات",
+ "short_ar": "ضع الهاتف أمامك والمس الشاشة عند كل سجدة، فيعرض لك رقم الركعة ويهتز عند كل ركعة.",
+ "full_ar": "عداد الركعات يساعدك على تذكّر عدد الركعات في صلاتك، خاصة إن كنت تسهو كثيرًا أو تعلّم أطفالك الصلاة.\n\n• اختر الصلاة: الفجر والظهر والعصر والمغرب والعشاء، والسنة أو النافلة، والوتر، أو أدخل عددًا آخر من الركعات.\n• ضع الهاتف أمامك على السجادة، والشاشة كلها زر كبير: المسها عند كل سجدة، وكل سجدتين ركعة.\n• رقم الركعة الحالية كبير وواضح، مع دائرتين تبيّنان السجدات في الركعة.\n• يخبرك بالتشهد الأول بعد الركعة الثانية في الصلاة الثلاثية والرباعية، وبالتشهد الأخير عند إكمال الصلاة.\n• اهتزاز عند كل ركعة واهتزاز أقوى عند نهاية الصلاة.\n• الشاشة لا تنطفئ أثناء الصلاة.\n• تراجع عن سجدة أو ابدأ من جديد بضغطة.\n• عدد الصلوات التي عددتها اليوم.\n• يعمل بلا إنترنت، والوضع الليلي متاح.\n\nالعداد يساعد على التذكر فقط. عند الشك في الصلاة اتبع ما تعلمته من أحكام سجود السهو.",
+ "tagline_ar": "لا تسهُ عن عدد الركعات",
+ "title_en": "Rakat Counter",
+ "short_en": "Place your phone in front of you and tap at each sujood to keep count of rakat.",
+ "full_en": "Rakat Counter helps you remember how many rakat you have prayed, useful if you often forget or while teaching children to pray.\n\n• Choose the prayer: fajr, dhuhr, asr, maghrib, isha, a sunnah or voluntary prayer, witr, or any other number of rakat.\n• Place the phone in front of you on the prayer mat; the whole screen is one big button. Tap at each sujood, and every two make a rakah.\n• The current rakah is shown large and clear, with two circles for the sujood in that rakah.\n• Tells you when to sit for the first tashahhud in three and four rakah prayers, and for the final tashahhud at the end.\n• A vibration at each rakah and a stronger one when the prayer is complete.\n• The screen stays on during the prayer.\n• Undo a sujood or start over in one tap.\n• See how many prayers you counted today.\n• Works offline, with dark mode.\n\nThe counter is only a memory aid. If in doubt during prayer, follow the rulings you have learned about sujood as-sahw.",
+ "shots": [
+  [
+   "01_tashahhud",
+   "يذكّرك بالركعة والتشهد"
+  ],
+  [
+   "02_home",
+   "اختر الصلاة وضع الهاتف أمامك"
+  ],
+  [
+   "03_sajda",
+   "المس الشاشة عند كل سجدة"
+  ],
+  [
+   "04_done",
+   "يخبرك عند إكمال الصلاة"
+  ]
+ ],
+ "features": {
+  "account": false,
+  "notifications": false,
+  "location": false,
+  "camera": false,
+  "photos_local": false,
+  "widget": false
+ },
+ "target_age": "18+",
+ "notes": "The app keeps the screen awake (wake lock) only while the counter screen is open during prayer, and uses vibration feedback. No account, no location, no notifications."
+}
