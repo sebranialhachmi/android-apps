@@ -1,0 +1,145 @@
+== baloot (com.bilalapps.baloot)
+Performing Streamed Install
+Success
+RESULT baloot: RUNNING
+12-25 22:19:16.212  1893  1893 W SnapshotHandler: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-25 22:19:16.425  1893  2537 W SnapshotHandler: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-25 22:19:21.487  1587  3556 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+12-25 22:19:24.316   547  2218 E RecoverySnapshotStorage: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-25 22:19:24.429  1532  2310 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-25 22:19:24.439  1532  2310 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-25 22:19:24.512   547  2157 E RecoverySnapshotStorage: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-25 22:19:24.560   177   188 E keystore2: Caused by:
+12-25 22:19:24.566  1587  3556 W RecoverableKeyStoreGms: Caused by: android.os.ServiceSpecificException: Failed to import secret key. (code 22)
+12-25 22:19:24.675   547  2435 E RecoverySnapshotStorage: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-25 22:19:24.678   177   188 E keystore2: Caused by:
+12-25 22:19:24.679  1587  4940 W RecoverableKeyStoreGms: Caused by: android.os.ServiceSpecificException: Failed to import secret key. (code 22)
+12-25 22:19:24.936  1532  2310 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-25 22:19:25.823  1864  2612 W YouTubeMusic: Caused by: zvm: Precondition check failed.
+12-25 22:19:25.823  1864  2612 W YouTubeMusic: Caused by: efc
+12-25 22:19:26.292  1532  2310 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-25 22:19:26.346  1532  2310 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-25 22:19:27.357   547  2164 E RecoverySnapshotStorage: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-25 22:19:27.359   177   188 E keystore2: Caused by:
+12-25 22:19:27.360  1587  4940 W RecoverableKeyStoreGms: Caused by: android.os.ServiceSpecificException: Failed to import secret key. (code 22)
+12-25 22:19:27.384  1864  2612 W YouTubeMusic: Caused by: zvm: Precondition check failed.
+12-25 22:19:27.384  1864  2612 W YouTubeMusic: Caused by: efc
+12-25 22:19:29.871  1864  2612 W YouTubeMusic: Caused by: zvm: Precondition check failed.
+12-25 22:19:29.871  1864  2612 W YouTubeMusic: Caused by: efc
+12-25 22:19:30.003  1893  1893 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+== car_care (com.bilalapps.carcare)
+Performing Streamed Install
+Success
+RESULT car_care: RUNNING
+12-25 22:19:55.721  5803  6046 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-25 22:19:55.972  5803  6046 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-25 22:19:57.134  5803  6115 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-25 22:19:57.134  5803  6115 W GLSUser : Caused by: dzfz: Protocol message contained an invalid tag (zero).
+12-25 22:20:01.639  1893  1893 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+12-25 22:20:01.639  1893  1893 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+12-25 22:20:04.852  5902  6348 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+12-25 22:20:07.533  5902  6450 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+12-25 22:20:11.121  1864  2612 W YouTubeMusic: Caused by: zvm: Precondition check failed.
+12-25 22:20:11.121  1864  2612 W YouTubeMusic: Caused by: efc
+12-25 22:20:11.169  1864  2612 W YouTubeMusic: Caused by: zvm: Precondition check failed.
+12-25 22:20:11.169  1864  2612 W YouTubeMusic: Caused by: efc
+12-25 22:20:12.555  1864  2612 W YouTubeMusic: Caused by: zvm: Precondition check failed.
+12-25 22:20:12.555  1864  2612 W YouTubeMusic: Caused by: efc
+12-25 22:20:16.424  1864  2612 W YouTubeMusic: Caused by: zvm: Precondition check failed.
+12-25 22:20:16.424  1864  2612 W YouTubeMusic: Caused by: efc
+== card_scores (com.bilalapps.cardscores)
+Performing Streamed Install
+Success
+RESULT card_scores: RUNNING
+== countdown_days (com.bilalapps.countdown)
+Performing Streamed Install
+Success
+RESULT countdown_days: RUNNING
+12-25 22:21:01.870  1893  1893 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+12-25 22:21:01.870  1893  1893 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+== discount_calc (com.bilalapps.discount)
+Performing Streamed Install
+Success
+RESULT discount_calc: RUNNING
+12-25 22:21:58.229  5803  5847 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-25 22:21:58.229  5803  5847 W GLSUser : Caused by: dzfz: Protocol message contained an invalid tag (zero).
+== domino (com.bilalapps.domino)
+Performing Streamed Install
+Success
+RESULT domino: RUNNING
+== grade_calc (com.bilalapps.gradecalc)
+Performing Streamed Install
+Success
+RESULT grade_calc: RUNNING
+== hadith_daily (com.bilalapps.hadith)
+Performing Streamed Install
+Success
+RESULT hadith_daily: RUNNING
+== hijri_age (com.bilalapps.hijriage)
+Performing Streamed Install
+Success
+RESULT hijri_age: RUNNING
+== imsakiya (com.bilalapps.imsakiya)
+Performing Streamed Install
+Success
+RESULT imsakiya: RUNNING
+12-25 22:24:18.646  5803  5836 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-25 22:24:18.646  5803  5836 W GLSUser : Caused by: dzfz: Protocol message contained an invalid tag (zero).
+== jamiya (com.bilalapps.jamiya)
+Performing Streamed Install
+Success
+RESULT jamiya: RUNNING
+12-25 22:24:51.091  1864  2612 W YouTubeMusic: Caused by: zvm: Precondition check failed.
+12-25 22:24:51.091  1864  2612 W YouTubeMusic: Caused by: efc
+12-25 22:24:52.088  1613  1632 D StrictMode: Caused by: java.lang.Throwable: Explicit termination method 'AbstractCursor.close' not called
+12-25 22:24:52.672  5902 10038 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+== kunnash (com.bilalapps.kunnash)
+Performing Streamed Install
+Success
+RESULT kunnash: RUNNING
+== loan_calc (com.bilalapps.loancalc)
+Performing Streamed Install
+Success
+RESULT loan_calc: RUNNING
+== lucky_wheel (com.bilalapps.luckywheel)
+Performing Streamed Install
+Success
+RESULT lucky_wheel: RUNNING
+== qibla (com.bilalapps.qibla)
+Performing Streamed Install
+Success
+RESULT qibla: RUNNING
+== qr_scanner (com.bilalapps.qrscanner)
+Performing Streamed Install
+Success
+RESULT qr_scanner: RUNNING
+== rakat_counter (com.bilalapps.rakat)
+Performing Streamed Install
+Success
+RESULT rakat_counter: RUNNING
+== saudi_calcs (com.bilalapps.saudicalc)
+Performing Streamed Install
+Success
+RESULT saudi_calcs: RUNNING
+12-25 22:29:08.391  5803  5847 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-25 22:29:08.391  5803  5847 W GLSUser : Caused by: dzfz: Protocol message contained an invalid tag (zero).
+== shift_calendar (com.bilalapps.shifts)
+Performing Streamed Install
+Success
+RESULT shift_calendar: RUNNING
+== tasbih (com.bilalapps.tasbih)
+Performing Streamed Install
+Success
+RESULT tasbih: RUNNING
+== toolbox (com.bilalapps.toolbox)
+Performing Streamed Install
+Success
+RESULT toolbox: RUNNING
+== unit_converter (com.bilalapps.units)
+Performing Streamed Install
+Success
+RESULT unit_converter: RUNNING
+== vat_calc (com.bilalapps.vat)
+Performing Streamed Install
+Success
+RESULT vat_calc: RUNNING
