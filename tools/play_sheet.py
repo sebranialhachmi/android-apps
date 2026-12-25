@@ -37,7 +37,7 @@ def main():
          'Generated from `store/listings/*.json` by `tools/play_sheet.py`. Developer name on all apps: **Bilal Apps**.', '',
          '## Same for every app', '',
          '- App or game: **App** · Free · Default language: **Arabic – ar**, translation: **English (United States) – en-US**',
-         f'- Website: {SITE}/ · Contact email: the developer email of the Play account (also add it to contact.txt in the site repo)',
+         f'- Website: {SITE}/ · Contact email (public, on every listing): **support@sebranov.com**',
          '- Release file: `<app>.aab` from the latest GitHub release (needs the UPLOAD_KEY_SEED secret, otherwise it is debug-signed and Play refuses it). Use **Play App Signing** (Google-generated key).',
          '- Contains ads: **Yes** (only after real AdMob IDs are in store/admob.json; until then the store build shows no ads → answer No)',
          '- App access: **All functionality is available without special access** (accounts are optional).',
