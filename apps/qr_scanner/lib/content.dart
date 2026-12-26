@@ -67,7 +67,8 @@ class ScanContent {
   /// ملخص قصير للسجل.
   String get title => switch (kind) {
         Kind.wifi => wifi['S'] ?? raw,
-        Kind.phone => phone,
+        // عزل اتجاه الرقم حتى لا تنتقل علامة + إلى آخره في الواجهة العربية.
+        Kind.phone => '\u2066$phone\u2069',
         Kind.url => host ?? raw,
         _ => raw.trim().split('\n').first,
       };
