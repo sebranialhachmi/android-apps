@@ -143,7 +143,7 @@ Future<void> showPersonSheet(BuildContext context, AppData d, {Person? edit}) as
               if (edit == null) ...[
                 const SizedBox(height: 16),
                 // الدين الأول مباشرة، بلا الدخول إلى صفحة الشخص.
-                SegmentedButton<DebtKind>(
+                GlideSegmentedButton<DebtKind>(
                   segments: [
                     ButtonSegment(value: DebtKind.gave, label: Text(tr('أعطيته', 'I gave'))),
                     ButtonSegment(value: DebtKind.got, label: Text(tr('أعطاني', 'He gave me'))),
@@ -156,7 +156,7 @@ Future<void> showPersonSheet(BuildContext context, AppData d, {Person? edit}) as
                 AmountField(controller: amount, color: kind == DebtKind.gave ? _gaveColor : _gotColor),
                 const SizedBox(height: 10),
                 TextField(controller: note, decoration: InputDecoration(labelText: tr('ملاحظة (اختياري)', 'Note (optional)'))),
-                SwitchListTile(
+                CoreSwitchTile(
                   contentPadding: EdgeInsets.zero,
                   value: wallet,
                   onChanged: (v) => set(() => wallet = v),
@@ -214,7 +214,7 @@ class PersonPage extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SegmentedButton<DebtKind>(
+              GlideSegmentedButton<DebtKind>(
                 segments: [
                   ButtonSegment(value: DebtKind.gave, label: Text(tr('أعطيته', 'I gave'))),
                   ButtonSegment(value: DebtKind.got, label: Text(tr('أخذت منه', 'I got'))),
@@ -229,7 +229,7 @@ class PersonPage extends StatelessWidget {
                 controller: note,
                 decoration: InputDecoration(labelText: tr('ملاحظة', 'Note')),
               ),
-              SwitchListTile(
+              CoreSwitchTile(
                 contentPadding: EdgeInsets.zero,
                 value: wallet,
                 onChanged: (v) => set(() => wallet = v),

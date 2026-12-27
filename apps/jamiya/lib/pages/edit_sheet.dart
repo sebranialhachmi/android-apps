@@ -91,7 +91,7 @@ class _JamiyaSheetState extends State<_JamiyaSheet> {
               onChanged: (v) => setState(() => _day = v ?? 1),
             ),
           ]),
-          SwitchListTile(
+          CoreSwitchTile(
             contentPadding: EdgeInsets.zero,
             title: const Text('ذكّرني يوم الاستلام'),
             value: _remind,

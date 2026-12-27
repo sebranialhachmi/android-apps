@@ -28,7 +28,7 @@ class _VatPageState extends State<VatPage> {
     return AdScaffold(
       appBar: AppBar(title: const Text('ضريبة القيمة المضافة')),
       body: ListView(padding: const EdgeInsets.all(16), children: [
-        SegmentedButton<bool>(
+        GlideSegmentedButton<bool>(
           showSelectedIcon: false,
           segments: const [
             ButtonSegment(value: false, label: Text('إضافة الضريبة')),

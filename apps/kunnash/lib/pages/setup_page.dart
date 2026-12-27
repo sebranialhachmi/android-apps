@@ -296,7 +296,7 @@ class _SetupPageState extends State<SetupPage> {
                   onChanged: (v) => setState(() => _payday = v ?? _payday),
                 ),
               ),
-              SwitchListTile(
+              CoreSwitchTile(
                 value: _auto,
                 onChanged: (v) => setState(() => _auto = v),
                 secondary: const Icon(Icons.autorenew_rounded),

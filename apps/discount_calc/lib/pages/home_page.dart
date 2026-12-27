@@ -142,7 +142,7 @@ class _DiscountTabState extends State<DiscountTab> {
           ],
         ),
         const SizedBox(height: 6),
-        SwitchListTile(
+        CoreSwitchTile(
           contentPadding: EdgeInsets.zero,
           value: _showExtra,
           onChanged: (v) => setState(() => _showExtra = v),
@@ -150,7 +150,7 @@ class _DiscountTabState extends State<DiscountTab> {
           subtitle: const Text('مثل 50% ثم 20% إضافية'),
         ),
         if (_showExtra) _Num(controller: _extra, label: 'الخصم الإضافي', suffix: '%', onChanged: up),
-        SwitchListTile(
+        CoreSwitchTile(
           contentPadding: EdgeInsets.zero,
           value: _withTax,
           onChanged: (v) {

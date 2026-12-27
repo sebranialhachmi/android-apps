@@ -73,7 +73,7 @@ class _TxnSheetState extends State<_TxnSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SegmentedButton<TxnType>(
+            GlideSegmentedButton<TxnType>(
               segments: [
                 ButtonSegment(
                   value: TxnType.expense,

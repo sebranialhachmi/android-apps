@@ -7,6 +7,7 @@ import 'prefs.dart';
 import 'ads/banner_ad_slot.dart';
 import 'app_config.dart';
 import 'brand.dart';
+import 'motion.dart';
 import 'lang.dart';
 import 'settings_page.dart';
 
@@ -387,21 +388,27 @@ Future<bool> confirmDialog(
         size: 36,
       ),
       title: Text(title, textAlign: TextAlign.center),
-      content: message == null ? null : Text(message, textAlign: TextAlign.center),
+      content: message == null && !destructive
+          ? null
+          : Column(mainAxisSize: MainAxisSize.min, children: [
+              if (message != null) Text(message, textAlign: TextAlign.center),
+              if (destructive) ...[
+                const SizedBox(height: 10),
+                Text(tr('اضغط مطولًا على الزر حتى يمتلئ', 'Press and hold the button until it fills'),
+                    textAlign: TextAlign.center, style: TextStyle(fontSize: 13, color: Theme.of(ctx).colorScheme.onSurfaceVariant)),
+              ],
+            ]),
       actionsAlignment: MainAxisAlignment.center,
       actions: [
         TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('إلغاء', 'Cancel'))),
-        FilledButton(
-          style: destructive
-              ? FilledButton.styleFrom(
-                  minimumSize: const Size(110, 46),
-                  backgroundColor: Theme.of(ctx).colorScheme.error,
-                  foregroundColor: Theme.of(ctx).colorScheme.onError,
-                )
-              : FilledButton.styleFrom(minimumSize: const Size(110, 46)),
-          onPressed: () => Navigator.pop(ctx, true),
-          child: Text(confirmText ?? tr('نعم', 'Yes')),
-        ),
+        if (destructive)
+          HoldToConfirmButton(label: confirmText ?? tr('احذف', 'Delete'), onConfirmed: () => Navigator.pop(ctx, true))
+        else
+          FilledButton(
+            style: FilledButton.styleFrom(minimumSize: const Size(110, 46)),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(confirmText ?? tr('نعم', 'Yes')),
+          ),
       ],
     ),
   );

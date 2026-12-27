@@ -227,11 +227,11 @@ class _CloudAccountPageState extends State<CloudAccountPage> {
           onSubmitted: (_) => _submit(),
         ),
         const SizedBox(height: 20),
-        FilledButton(
+        ProgressButton(
+          busy: _busy,
           onPressed: _busy ? null : _submit,
-          child: _busy
-              ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white))
-              : Text(_signUp ? tr('أنشئ الحساب', 'Create account') : tr('دخول', 'Sign in')),
+          label: _signUp ? tr('أنشئ الحساب', 'Create account') : tr('دخول', 'Sign in'),
+          doneLabel: tr('تم', 'Done'),
         ),
         TextButton(
           onPressed: _busy ? null : () => setState(() => _signUp = !_signUp),

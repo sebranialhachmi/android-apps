@@ -237,7 +237,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
         const SizedBox(height: 12),
         Card(
           margin: EdgeInsets.zero,
-          child: SwitchListTile(
+          child: CoreSwitchTile(
             value: _removeWinner,
             onChanged: (v) => setState(() => _removeWinner = v),
             title: const Text('إخراج الفائز بعد كل لفّة'),

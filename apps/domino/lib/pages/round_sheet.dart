@@ -92,7 +92,7 @@ class _RoundSheetState extends State<_RoundSheet> {
             const SizedBox(height: 8),
             Text('${_tiles.length} أحجار · ${pips(_tiles)} نقطة', textAlign: TextAlign.center, style: t.titleSmall),
           ],
-          SwitchListTile(
+          CoreSwitchTile(
             contentPadding: EdgeInsets.zero,
             value: _blocked,
             onChanged: (v) => setState(() => _blocked = v),

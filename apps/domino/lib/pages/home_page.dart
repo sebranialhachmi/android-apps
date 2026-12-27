@@ -398,7 +398,7 @@ class _SetupViewState extends State<SetupView> {
         ),
       ]),
       const SizedBox(height: 8),
-      SwitchListTile(
+      CoreSwitchTile(
         contentPadding: EdgeInsets.zero,
         value: widget.round5,
         onChanged: widget.onRound5,

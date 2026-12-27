@@ -267,7 +267,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     onChanged: (v) => setState(() => p.payday = v ?? p.payday),
                   ),
                 ),
-                SwitchListTile(
+                CoreSwitchTile(
                   value: p.autoSalary,
                   onChanged: (v) async {
                     await _save();
@@ -293,7 +293,7 @@ class _ProfilePageState extends State<ProfilePage> {
           const SizedBox(height: 16),
           SectionTitle(tr('اللغة', 'Language')),
           const SizedBox(height: 8),
-          SegmentedButton<String>(
+          GlideSegmentedButton<String>(
             segments: const [
               ButtonSegment(value: 'ar', label: Text('العربية')),
               ButtonSegment(value: 'en', label: Text('English')),

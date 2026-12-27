@@ -56,7 +56,7 @@ class _GpaTabState extends State<GpaTab> {
               : null,
         ),
         const SizedBox(height: 12),
-        SegmentedButton<bool>(
+        GlideSegmentedButton<bool>(
           segments: const [ButtonSegment(value: true, label: Text('من 5')), ButtonSegment(value: false, label: Text('من 4'))],
           selected: {five},
           showSelectedIcon: false,

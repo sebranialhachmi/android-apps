@@ -45,14 +45,14 @@ class CalcSettingsPage extends StatelessWidget {
                 ),
               ),
               Card(
-                child: SwitchListTile(
+                child: CoreSwitchTile(
                   title: const Text('العصر على المذهب الحنفي'),
                   value: s.hanafi,
                   onChanged: (v) => s.update((x) => x.hanafi = v),
                 ),
               ),
               Card(
-                child: SwitchListTile(
+                child: CoreSwitchTile(
                   title: const Text('نظام 24 ساعة'),
                   value: s.use24h,
                   onChanged: (v) => s.update((x) => x.use24h = v),
@@ -80,7 +80,7 @@ class CalcSettingsPage extends StatelessWidget {
               Text('تنبيهات تقريبية قد تتأخر دقائق قليلة حسب هاتفك، فلا تعتمد عليها وحدها للإمساك.', style: t.bodySmall),
               const SizedBox(height: 8),
               Card(
-                child: SwitchListTile(
+                child: CoreSwitchTile(
                   title: const Text('تنبيه السحور'),
                   subtitle: Text('قبل الإمساك بـ ${s.suhoorMinutes} دقيقة'),
                   value: s.suhoorReminder,
@@ -93,7 +93,7 @@ class CalcSettingsPage extends StatelessWidget {
               if (s.suhoorReminder)
                 _Stepper(label: 'قبل الإمساك بـ', value: s.suhoorMinutes, unit: 'دقيقة', min: 15, max: 90, step: 15, onChanged: (v) => s.update((x) => x.suhoorMinutes = v)),
               Card(
-                child: SwitchListTile(
+                child: CoreSwitchTile(
                   title: const Text('تنبيه قرب الإفطار'),
                   subtitle: Text('قبل المغرب بـ ${s.iftarMinutes} دقائق'),
                   value: s.iftarReminder,

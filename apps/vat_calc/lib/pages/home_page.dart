@@ -107,7 +107,7 @@ class _HomePageState extends State<HomePage> {
         ],
       ),
       body: ListView(padding: const EdgeInsets.all(16), children: [
-        SegmentedButton<bool>(
+        GlideSegmentedButton<bool>(
           showSelectedIcon: false,
           segments: const [
             ButtonSegment(value: false, label: Text('إضافة الضريبة')),

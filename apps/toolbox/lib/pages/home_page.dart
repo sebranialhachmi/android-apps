@@ -195,7 +195,7 @@ class _RulerTabState extends State<RulerTab> {
           padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
           child: Row(
             children: [
-              SegmentedButton<bool>(
+              GlideSegmentedButton<bool>(
                 segments: const [ButtonSegment(value: false, label: Text('سم')), ButtonSegment(value: true, label: Text('إنش'))],
                 selected: {_inch},
                 showSelectedIcon: false,
@@ -219,10 +219,11 @@ class _RulerTabState extends State<RulerTab> {
             child: Column(
               children: [
                 Text('ضع بطاقة بنكية على الشاشة عند الصفر، وحرّك حتى يلمس الخط الأحمر طرفها الآخر (8.56 سم).', style: t.bodySmall),
-                Slider(
+                TiltSlider(
                   value: _scale,
                   min: .7,
                   max: 1.4,
+                  label: (v) => '${(v * 100).round()}%',
                   onChanged: (v) {
                     widget.store.setString('ruler_scale', v.toStringAsFixed(4));
                     setState(() => _scale = v);

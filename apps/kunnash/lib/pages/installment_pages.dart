@@ -77,7 +77,7 @@ Future<void> showInstallmentSheet(BuildContext context, AppData d, {Installment?
                     onChanged: (v) => set(() => day = v ?? day),
                   ),
                 ),
-                SwitchListTile(
+                CoreSwitchTile(
                   contentPadding: EdgeInsets.zero,
                   value: remind,
                   onChanged: (v) => set(() => remind = v),

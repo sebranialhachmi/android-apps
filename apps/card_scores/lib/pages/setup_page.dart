@@ -79,7 +79,7 @@ class _SetupPageState extends State<SetupPage> {
               child: Text(p.hint!, style: theme.textTheme.bodyMedium),
             ),
           if (p.modes.length > 1) ...[
-            SegmentedButton<PlayMode>(
+            GlideSegmentedButton<PlayMode>(
               segments: const [
                 ButtonSegment(value: PlayMode.teams, label: Text('فريقان'), icon: Icon(Icons.groups)),
                 ButtonSegment(value: PlayMode.players, label: Text('لاعبون'), icon: Icon(Icons.person)),

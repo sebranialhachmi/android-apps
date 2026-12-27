@@ -182,7 +182,7 @@ class _HomePageState extends State<HomePage> {
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: _toggleFav,
-                  icon: Icon(_isFav ? Icons.star_rounded : Icons.star_border_rounded),
+                  icon: LiquidFillIcon(filled: _isFav, icon: Icons.star_rounded, outlineIcon: Icons.star_border_rounded, size: 20, color: const Color(0xFFF59F00)),
                   label: Text(_isFav ? 'في المفضلة' : 'أضف للمفضلة'),
                 ),
               ),

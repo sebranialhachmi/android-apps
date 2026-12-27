@@ -517,7 +517,7 @@ Future<void> showAccountSheet(BuildContext context, AppData d, {Account? edit}) 
               Text(edit == null ? tr('حساب أو بطاقة جديدة', 'New account or card') : tr('تعديل', 'Edit'),
                   style: Theme.of(ctx).textTheme.titleLarge),
               const SizedBox(height: 12),
-              SegmentedButton<AccountKind>(
+              GlideSegmentedButton<AccountKind>(
                 segments: [for (final k in AccountKind.values) ButtonSegment(value: k, label: Text(k.label), icon: Icon(k.icon))],
                 selected: {kind},
                 showSelectedIcon: false,

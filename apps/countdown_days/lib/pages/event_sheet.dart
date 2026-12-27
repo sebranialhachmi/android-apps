@@ -105,7 +105,7 @@ class _EventSheetState extends State<_EventSheet> {
             decoration: const InputDecoration(labelText: 'الاسم', hintText: 'السفر، الزواج، الإجازة…'),
           ),
           const SizedBox(height: 12),
-          SegmentedButton<Repeat>(
+          GlideSegmentedButton<Repeat>(
             showSelectedIcon: false,
             segments: const [
               ButtonSegment(value: Repeat.once, label: Text('مرة')),

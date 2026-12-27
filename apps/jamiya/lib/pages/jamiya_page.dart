@@ -61,7 +61,7 @@ class _JamiyaPageState extends State<JamiyaPage> {
                   widget.onChanged();
                 },
               ),
-            SwitchListTile(
+            CoreSwitchTile(
               contentPadding: EdgeInsets.zero,
               title: Text('سُلّم المبلغ لـ ${j.members[k]}'),
               value: j.received.contains(k),

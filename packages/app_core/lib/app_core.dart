@@ -19,3 +19,4 @@ export 'src/notifications.dart';
 export 'src/settings_page.dart';
 export 'src/format.dart';
 export 'src/widgets.dart';
+export 'src/motion.dart';

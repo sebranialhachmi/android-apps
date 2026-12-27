@@ -57,8 +57,8 @@ class PrayerSettingsPage extends StatelessWidget {
                   ),
                 ),
               ),
-              Card(child: SwitchListTile(title: const Text('العصر على المذهب الحنفي'), value: s.hanafi, onChanged: (v) => s.update((x) => x.hanafi = v))),
-              Card(child: SwitchListTile(title: const Text('نظام 24 ساعة'), value: s.use24h, onChanged: (v) => s.update((x) => x.use24h = v))),
+              Card(child: CoreSwitchTile(title: const Text('العصر على المذهب الحنفي'), value: s.hanafi, onChanged: (v) => s.update((x) => x.hanafi = v))),
+              Card(child: CoreSwitchTile(title: const Text('نظام 24 ساعة'), value: s.use24h, onChanged: (v) => s.update((x) => x.use24h = v))),
               const SizedBox(height: 12),
               const SectionTitle('تعديل الأوقات'),
               Text('إن اختلفت الأوقات عن تقويم بلدك الرسمي بدقيقة أو دقيقتين، عدّلها هنا.', style: t.bodySmall),
@@ -71,7 +71,7 @@ class PrayerSettingsPage extends StatelessWidget {
               const SizedBox(height: 8),
               for (final id in alertable)
                 Card(
-                  child: SwitchListTile(
+                  child: CoreSwitchTile(
                     title: Text(prayerNames[id]!),
                     value: s.alerts.contains(id),
                     onChanged: (v) async {

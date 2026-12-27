@@ -71,7 +71,7 @@ class _CreateTabState extends State<CreateTab> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: [
-        SegmentedButton<CreateKind>(
+        GlideSegmentedButton<CreateKind>(
           segments: const [
             ButtonSegment(value: CreateKind.link, icon: Icon(Icons.link_rounded), label: Text('رابط')),
             ButtonSegment(value: CreateKind.wifi, icon: Icon(Icons.wifi_rounded), label: Text('واي فاي')),

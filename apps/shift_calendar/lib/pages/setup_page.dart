@@ -141,7 +141,7 @@ class _SetupPageState extends State<SetupPage> {
           Card(
             child: Column(
               children: [
-                SwitchListTile(
+                CoreSwitchTile(
                   value: s.remind,
                   onChanged: (v) => setState(() => s.remind = v),
                   secondary: const Icon(Icons.notifications_active_rounded),

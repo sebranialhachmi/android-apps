@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'app_config.dart';
 import 'brand.dart';
+import 'motion.dart';
 import 'lang.dart';
 import 'prefs.dart';
 import 'widgets.dart';
@@ -65,7 +66,7 @@ class LanguagePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     return ValueListenableBuilder<String>(
       valueListenable: CoreLang.code,
-      builder: (context, lang, _) => SegmentedButton<String>(
+      builder: (context, lang, _) => GlideSegmentedButton<String>(
         segments: const [ButtonSegment(value: 'ar', label: Text('العربية')), ButtonSegment(value: 'en', label: Text('English'))],
         selected: {lang},
         showSelectedIcon: false,
@@ -113,7 +114,7 @@ class ThemePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     return ValueListenableBuilder<String>(
       valueListenable: CorePrefs.theme,
-      builder: (context, mode, _) => SegmentedButton<String>(
+      builder: (context, mode, _) => GlideSegmentedButton<String>(
         segments: [
           ButtonSegment(value: 'system', icon: const Icon(Icons.brightness_auto_rounded), label: Text(tr('تلقائي', 'Auto'))),
           ButtonSegment(value: 'light', icon: const Icon(Icons.light_mode_rounded), label: Text(tr('فاتح', 'Light'))),

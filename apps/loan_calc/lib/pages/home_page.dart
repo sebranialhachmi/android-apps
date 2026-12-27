@@ -64,7 +64,7 @@ class _RateFields extends StatelessWidget {
         ),
       ]),
       const SizedBox(height: 12),
-      SegmentedButton<RateType>(
+      GlideSegmentedButton<RateType>(
         showSelectedIcon: false,
         segments: const [
           ButtonSegment(value: RateType.flat, label: Text('نسبة ثابتة')),

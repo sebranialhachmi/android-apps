@@ -41,7 +41,7 @@ class _GosiPageState extends State<GosiPage> {
     return AdScaffold(
       appBar: AppBar(title: const Text('التأمينات وصافي الراتب')),
       body: ListView(padding: const EdgeInsets.all(16), children: [
-        SegmentedButton<bool>(
+        GlideSegmentedButton<bool>(
           showSelectedIcon: false,
           segments: const [
             ButtonSegment(value: true, label: Text('سعودي')),
@@ -51,7 +51,7 @@ class _GosiPageState extends State<GosiPage> {
           onSelectionChanged: (s) => setState(() => _saudi = s.first),
         ),
         if (_saudi)
-          SwitchListTile(
+          CoreSwitchTile(
             contentPadding: EdgeInsets.zero,
             title: const Text('أول تسجيل في التأمينات من 3 يوليو 2024'),
             subtitle: const Text('نظام التأمينات الجديد: نسبة المعاشات ترتفع كل يوليو حتى 2028'),

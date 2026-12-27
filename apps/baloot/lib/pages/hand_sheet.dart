@@ -99,14 +99,14 @@ class _HandSheetState extends State<_HandSheet> {
               ),
             ] else ...[
               label('نوع اللعب'),
-              SegmentedButton<Mode>(
+              GlideSegmentedButton<Mode>(
                 segments: const [ButtonSegment(value: Mode.sun, label: Text('صن')), ButtonSegment(value: Mode.hokum, label: Text('حكم'))],
                 selected: {h.mode},
                 showSelectedIcon: false,
                 onSelectionChanged: (v) => _setMode(v.first),
               ),
               label('المشتري'),
-              SegmentedButton<int>(
+              GlideSegmentedButton<int>(
                 segments: [ButtonSegment(value: 0, label: Text(n[0])), ButtonSegment(value: 1, label: Text(n[1]))],
                 selected: {h.buyer},
                 showSelectedIcon: false,

@@ -106,6 +106,7 @@ class _HomePageState extends State<HomePage> {
           Expanded(
             child: _Action(
               icon: fav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+              iconWidget: LiquidFillIcon(filled: fav, color: const Color(0xFFE03131)),
               label: fav ? 'محفوظ' : 'حفظ',
               onTap: () => _toggleFav(_i),
             ),
@@ -167,8 +168,9 @@ class _HomePageState extends State<HomePage> {
 }
 
 class _Action extends StatelessWidget {
-  const _Action({required this.icon, required this.label, required this.onTap});
+  const _Action({required this.icon, required this.label, required this.onTap, this.iconWidget});
   final IconData icon;
+  final Widget? iconWidget;
   final String label;
   final VoidCallback onTap;
 
@@ -184,7 +186,7 @@ class _Action extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(icon, color: scheme.onPrimaryContainer),
+            iconWidget ?? Icon(icon, color: scheme.onPrimaryContainer),
             const SizedBox(height: 4),
             Text(label, maxLines: 1, style: TextStyle(color: scheme.onPrimaryContainer, fontWeight: FontWeight.w700)),
           ]),
@@ -236,7 +238,7 @@ class _AllPageState extends State<AllPage> {
                         subtitle: Text(hadiths[i].$2),
                         onTap: () => Navigator.pop(context, i),
                         trailing: IconButton(
-                          icon: Icon(widget.favs.contains(i) ? Icons.favorite_rounded : Icons.favorite_border_rounded),
+                          icon: LiquidFillIcon(filled: widget.favs.contains(i)),
                           onPressed: () async {
                             await widget.onToggle(i);
                             setState(() {});
