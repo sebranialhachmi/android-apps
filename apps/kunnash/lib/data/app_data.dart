@@ -9,6 +9,7 @@ import 'extras.dart';
 import 'models.dart';
 import 'split.dart';
 import 'subs.dart';
+import 'tasks.dart';
 
 /// كل بيانات كنّاش في مكان واحد، تُحفظ على الجهاز بعد كل تغيير.
 class AppData extends ChangeNotifier {
@@ -30,6 +31,7 @@ class AppData extends ChangeNotifier {
   late List<Note> notes;
   late List<Account> accounts;
   late List<Installment> installments;
+  late List<TaskItem> tasks;
 
   List<T> _list<T>(String key, T Function(Map<String, dynamic>) f) {
     final out = <T>[];
@@ -55,6 +57,7 @@ class AppData extends ChangeNotifier {
     notes = _list('notes', Note.fromJson);
     accounts = _list('accounts', Account.fromJson);
     installments = _list('installments', Installment.fromJson);
+    tasks = _list('tasks', TaskItem.fromJson);
     applyPrefs();
   }
 
@@ -68,7 +71,7 @@ class AppData extends ChangeNotifier {
   VoidCallback? onSaved;
 
   /// هل في الهاتف بيانات فعلية (غير الإعدادات)؟
-  bool get hasRecords => txns.isNotEmpty || pots.isNotEmpty || ledger.people.isNotEmpty || subs.isNotEmpty || groups.isNotEmpty || shopping.isNotEmpty || notes.isNotEmpty || accounts.isNotEmpty || installments.isNotEmpty;
+  bool get hasRecords => txns.isNotEmpty || pots.isNotEmpty || ledger.people.isNotEmpty || subs.isNotEmpty || groups.isNotEmpty || shopping.isNotEmpty || notes.isNotEmpty || accounts.isNotEmpty || installments.isNotEmpty || tasks.isNotEmpty;
 
   Future<void> save() async {
     notifyListeners();
@@ -87,8 +90,10 @@ class AppData extends ChangeNotifier {
       _s.writeList('notes', notes.map((e) => e.toJson()).toList()),
       _s.writeList('accounts', accounts.map((e) => e.toJson()).toList()),
       _s.writeList('installments', installments.map((e) => e.toJson()).toList()),
+      _s.writeList('tasks', tasks.map((e) => e.toJson()).toList()),
     ]);
     await syncInstallmentReminders();
+    await syncTaskReminders();
   }
 
   /// تذكير شهري بكل قسط في يومه الساعة 10 صباحًا، للأشهر الثلاثة القادمة.
@@ -118,6 +123,60 @@ class AppData extends ChangeNotifier {
     } catch (_) {
       // التذكير إضافة، ولا يوقف الحفظ.
     }
+  }
+
+  /// تذكير بكل مهمة فيها تذكير، في ساعتها، لمواعيدها القادمة (حتى 6 لكل مهمة و60 يومًا).
+  /// التذكير غير دقيق عمدًا (قد يتأخر دقائق)، فلا يحتاج صلاحية المنبهات الدقيقة.
+  Future<void> syncTaskReminders() async {
+    if (kIsWeb || testMode) return;
+    try {
+      for (final m in _s.readList('task_reminders')) {
+        await Reminders.instance.cancel((m['id'] as num).toInt());
+      }
+      final ids = <Map<String, dynamic>>[];
+      final now = DateTime.now();
+      for (final t in tasks.where((t) => t.remind)) {
+        for (final day in t.upcoming(now, limit: 6, days: 60)) {
+          if (t.stateOn(day) != TaskState.pending) continue;
+          final at = DateTime(day.year, day.month, day.day, t.timeMin ~/ 60, t.timeMin % 60);
+          if (!at.isAfter(now)) continue;
+          if (ids.length >= 120) break;
+          final id = Reminders.idFor('task-${t.id}-${TaskItem.dayKey(day)}');
+          await Reminders.instance.schedule(
+            id: id,
+            title: t.title,
+            body: tr('مهمة ${TaskCat.of(t.category).ar} · ${t.repeatLabel()}. علّمها «انتهت» في كنّاش.', '${TaskCat.of(t.category).en} task · ${t.repeatLabel()}. Mark it done in Kunnash.'),
+            at: at,
+          );
+          ids.add({'id': id});
+        }
+      }
+      await _s.writeList('task_reminders', ids);
+    } catch (_) {
+      // التذكير إضافة، ولا يوقف الحفظ.
+    }
+  }
+
+  // ———— المهام ————
+
+  Future<void> upsertTask(TaskItem t) async {
+    final i = tasks.indexWhere((x) => x.id == t.id);
+    if (i < 0) {
+      tasks.add(t);
+    } else {
+      tasks[i] = t;
+    }
+    await save();
+  }
+
+  Future<void> markTask(TaskItem t, DateTime day, TaskState s) async {
+    t.mark(day, s);
+    await save();
+  }
+
+  Future<void> removeTask(TaskItem t) async {
+    tasks.removeWhere((x) => x.id == t.id);
+    await save();
   }
 
   /// في الاختبارات لا نلمس الإشعارات.
@@ -254,6 +313,7 @@ class AppData extends ChangeNotifier {
     notes = [];
     accounts = [];
     installments = [];
+    tasks = [];
     applyPrefs();
     await save();
   }
@@ -286,6 +346,7 @@ class AppData extends ChangeNotifier {
     notes = list('notes', Note.fromJson);
     accounts = list('accounts', Account.fromJson);
     installments = list('installments', Installment.fromJson);
+    tasks = list('tasks', TaskItem.fromJson);
     isSetUp = true;
     applyPrefs();
     await save();
@@ -305,6 +366,7 @@ class AppData extends ChangeNotifier {
         'notes': notes.map((e) => e.toJson()).toList(),
         'accounts': accounts.map((e) => e.toJson()).toList(),
         'installments': installments.map((e) => e.toJson()).toList(),
+        'tasks': tasks.map((e) => e.toJson()).toList(),
       };
 
   /// للنسخ الاحتياطي: كل البيانات كنص JSON.

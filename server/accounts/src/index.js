@@ -47,6 +47,7 @@ async function route(req, env, ctx) {
   if (m === 'POST' && p === '/v1/account/delete') return deleteAccount(req, env);
   if (m === 'POST' && p === '/v1/forgot') return forgot(req, env, ctx);
   if (m === 'POST' && p === '/v1/reset') return doReset(req, env);
+  if (m === 'POST' && p === '/v1/reset-code') return resetWithCode(req, env, ctx);
   if (m === 'POST' && p === '/v1/delete-by-password') return deleteByPassword(req, env, ctx);
 
   if (p.startsWith('/v1/')) return json({ error: 'not_found' }, 404);
@@ -171,6 +172,12 @@ async function putBackup(req, url, env) {
 
 // ---------- نسيت كلمة المرور ----------
 
+// اسم المرسل وعنوان الرسالة حسب التطبيق الذي طلب.
+const APP_NAMES = {
+  kunnash: { from: 'Kunnash App', ar: 'كنّاش' },
+  car_care: { from: 'Car Care App', ar: 'صيانة السيارة' },
+};
+
 async function forgot(req, env, ctx) {
   const b = await body(req);
   const email = normEmail(b.email);
@@ -182,13 +189,42 @@ async function forgot(req, env, ctx) {
   const u = await env.DB.prepare('SELECT id FROM acct_users WHERE email = ?1').bind(email).first();
   // نفس الرد سواء وُجد الحساب أم لا، حتى لا يُعرف من عنده حساب.
   if (!u) return json({ ok: true });
+  const names = APP_NAMES[b.app] || APP_NAMES.kunnash;
   const token = b64url(rand(32));
-  await env.DB.prepare('INSERT INTO acct_resets (token_hash, user_id, expires_at) VALUES (?1, ?2, ?3)')
-    .bind(await sha256hex(token), u.id, nowS() + RESET_TTL_S).run();
+  const code = String(100000 + (new Uint32Array(rand(4).buffer)[0] % 900000));
+  const exp = nowS() + RESET_TTL_S;
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO acct_resets (token_hash, user_id, expires_at) VALUES (?1, ?2, ?3)').bind(await sha256hex(token), u.id, exp),
+    env.DB.prepare('INSERT OR REPLACE INTO acct_resets (token_hash, user_id, expires_at) VALUES (?1, ?2, ?3)').bind(await codeHash(email, code), u.id, exp),
+  ]);
   const link = `${origin(req, env)}/reset?t=${token}`;
-  const sent = await sendMail(env, email, 'تغيير كلمة المرور', resetMail(link));
+  const sent = await sendMail(env, email, `رمز تغيير كلمة المرور: ${code}`, resetMail(names.ar, code, link), names.from);
   if (!sent) return json({ error: 'email_failed' }, 502);
   return json({ ok: true });
+}
+
+function codeHash(email, code) {
+  return sha256hex(`code:${email}:${code}`);
+}
+
+/// تغيير كلمة المرور داخل التطبيق بالرمز الذي وصل بالإيميل، ثم الدخول مباشرة.
+async function resetWithCode(req, env, ctx) {
+  const b = await body(req);
+  const email = normEmail(b.email);
+  const code = typeof b.code === 'string' ? b.code.replace(/\D/g, '') : '';
+  if (!email || code.length !== 6 || !validKey(b.key) || !APP_RE.test(b.app || '')) return json({ error: 'invalid_request' }, 400);
+  if (!(await allow(env, ctx, `rc:em:${email}`, 6, 3600))) return json({ error: 'rate_limited' }, 429);
+  const r = await env.DB.prepare('SELECT user_id FROM acct_resets WHERE token_hash = ?1 AND expires_at > ?2').bind(await codeHash(email, code), nowS()).first();
+  if (!r) return json({ error: 'invalid_code' }, 400);
+  const salt = hex(rand(16));
+  const hash = await hashKey(salt, b.key);
+  await env.DB.batch([
+    env.DB.prepare('UPDATE acct_users SET salt = ?1, hash = ?2, pw_changed_at = ?3 WHERE id = ?4').bind(salt, hash, nowS(), r.user_id),
+    env.DB.prepare('DELETE FROM acct_resets WHERE user_id = ?1').bind(r.user_id),
+    env.DB.prepare('DELETE FROM acct_sessions WHERE user_id = ?1').bind(r.user_id),
+  ]);
+  const token = await newSession(env, r.user_id, b.app);
+  return json({ token, email });
 }
 
 async function showReset(url, env) {
@@ -219,19 +255,19 @@ async function resetRow(env, token) {
   ).bind(await sha256hex(token), nowS()).first();
 }
 
-function resetMail(link) {
+function resetMail(appName, code, link) {
   return `<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.7;color:#1d2b24">
 <p>مرحبًا،</p>
-<p>طلبت تغيير كلمة مرور حسابك في تطبيقات بلال (كنّاش وغيره). اضغط الزر لاختيار كلمة مرور جديدة. الرابط صالح لمدة ساعة.</p>
-<p><a href="${link}" style="display:inline-block;background:#2F7A5C;color:#fff;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:bold">اختر كلمة مرور جديدة</a></p>
+<p>طلبت تغيير كلمة مرور حسابك في تطبيق ${appName}. اكتب هذا الرمز في التطبيق، وهو صالح لمدة ساعة:</p>
+<p style="font-size:32px;font-weight:bold;letter-spacing:8px;direction:ltr;text-align:center;background:#eef5f1;border-radius:12px;padding:12px 0;margin:16px 0">${code}</p>
+<p style="color:#5b6b63;font-size:14px">أو <a href="${link}" style="color:#2F7A5C">اختر كلمة مرور جديدة من المتصفح</a>.</p>
 <p style="color:#5b6b63;font-size:14px">إن لم تطلب هذا فتجاهل الرسالة، وكلمة مرورك تبقى كما هي.</p>
 </div>`;
 }
 
-// البريد عبر عامل mailer المشترك (Brevo الآن، Amazon SES لاحقًا)، مع رجوع لمفتاح محلي إن وُجد.
-async function sendMail(env, to, subject, htmlBody) {
+async function sendMail(env, to, subject, htmlBody, fromName) {
   try {
-    await mailSend(env, { app: 'accounts', to, subject, html: htmlBody, fromName: env.EMAIL_FROM_NAME || 'تطبيقات بلال' });
+    await mailSend(env, { app: 'accounts', to, subject, html: htmlBody, fromName: fromName || env.EMAIL_FROM_NAME || 'Kunnash App' });
     return true;
   } catch (e) {
     console.log('mail failed', e && e.tried ? e.tried.join(' ; ') : String(e));

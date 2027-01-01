@@ -101,10 +101,20 @@ class CloudSync extends ChangeNotifier with WidgetsBindingObserver {
         return null;
       });
 
-  /// يرسل رابط تغيير كلمة المرور إلى الإيميل.
+  /// يرسل إلى الإيميل رمزًا من 6 أرقام (ورابطًا) لتغيير كلمة المرور.
   Future<String?> forgot(String email) => _guard(() async {
-        final (s, j) = await _call('POST', '/v1/forgot', body: {'email': email.trim().toLowerCase()});
+        final (s, j) = await _call('POST', '/v1/forgot', body: {'email': email.trim().toLowerCase(), 'app': _app});
         return s == 200 ? null : _code(s, j);
+      });
+
+  /// يغيّر كلمة المرور بالرمز الذي وصل بالإيميل، ثم يدخل مباشرة.
+  Future<String?> resetWithCode(String email, String code, String newPassword) => _guard(() async {
+        final e = email.trim().toLowerCase();
+        final key = await deriveAccountKey(e, newPassword);
+        final (s, j) = await _call('POST', '/v1/reset-code', body: {'email': e, 'code': code.trim(), 'key': key, 'app': _app});
+        if (s != 200) return _code(s, j);
+        await _setSession(j['token'] as String, (j['email'] as String?) ?? e);
+        return null;
       });
 
   Future<void> signOut() async {
@@ -286,6 +296,8 @@ String accountErrorText(String code) {
       return tr('إرسال الإيميل متوقف مؤقتًا. حاول لاحقًا.', 'Email sending is paused for now. Try later.');
     case 'email_failed':
       return tr('تعذّر إرسال الإيميل الآن. حاول بعد قليل.', 'Could not send the email now. Try again shortly.');
+    case 'invalid_code':
+      return tr('الرمز غير صحيح أو انتهت صلاحيته. اطلب رمزًا جديدًا.', 'Wrong or expired code. Ask for a new one.');
     case 'empty':
       return tr('لا توجد نسخة في الحساب بعد.', 'No copy in the account yet.');
     case 'offline':

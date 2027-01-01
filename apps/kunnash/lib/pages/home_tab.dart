@@ -1,6 +1,10 @@
 import 'package:app_core/app_core.dart';
 import 'package:flutter/material.dart';
 
+import '../data/tasks.dart';
+import 'subs_page.dart';
+import 'tasks_tab.dart';
+
 import '../data/app_data.dart';
 import '../data/catalog.dart';
 import '../data/cloud.dart';
@@ -116,13 +120,15 @@ class HomeTab extends StatelessWidget {
               onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => NotesPage(data: d))),
             ),
             _Shortcut(
-              icon: Icons.savings_rounded,
-              color: const Color(0xFF12B886),
-              label: tr('الحصالة', 'Savings'),
-              onTap: () => onGoTo(2),
+              icon: Icons.autorenew_rounded,
+              color: const Color(0xFF4263EB),
+              label: tr('اشتراكاتي', 'Subscriptions'),
+              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => SubsPage(data: d))),
             ),
           ],
         ),
+        const SizedBox(height: 8),
+        _TodayTasks(data: d, day: today, onOpen: () => onGoTo(2)),
         if (Cloud.instance.enabled && !Cloud.instance.signedIn && d.hasRecords) ...[
           const SizedBox(height: 12),
           Card(
@@ -198,7 +204,7 @@ class HomeTab extends StatelessWidget {
         const SizedBox(height: 20),
         SectionTitle(
           tr('صناديق الاحتياجات', 'Savings pots'),
-          trailing: TextButton(onPressed: () => onGoTo(2), child: Text(tr('الكل', 'All'))),
+          trailing: TextButton(onPressed: () => onGoTo(3), child: Text(tr('الكل', 'All'))),
         ),
         const SizedBox(height: 8),
         SizedBox(
@@ -238,7 +244,7 @@ class HomeTab extends StatelessWidget {
             Expanded(
               child: InkWell(
                 borderRadius: BorderRadius.circular(20),
-                onTap: () => onGoTo(3),
+                onTap: () => onGoTo(4),
                 child: StatTile(
                   icon: Icons.call_received_rounded,
                   label: tr('لك عند الناس', 'Owed to you'),
@@ -250,7 +256,7 @@ class HomeTab extends StatelessWidget {
             Expanded(
               child: InkWell(
                 borderRadius: BorderRadius.circular(20),
-                onTap: () => onGoTo(3),
+                onTap: () => onGoTo(4),
                 child: StatTile(icon: Icons.call_made_rounded, label: tr('عليك للناس', 'You owe'), value: Fmt.money(d.ledger.totalToPay)),
               ),
             ),
@@ -433,4 +439,61 @@ class _Shortcut extends StatelessWidget {
       ),
     ),
   );
+}
+
+
+/// بطاقة «مهام اليوم» في الرئيسية.
+class _TodayTasks extends StatelessWidget {
+  const _TodayTasks({required this.data, required this.day, required this.onOpen});
+  final AppData data;
+  final DateTime day;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final sum = DayTasks(TaskItem.dateOnly(day), data.tasks);
+    final pending = sum.items.where((t) => t.stateOn(day) == TaskState.pending).take(3).toList();
+    return Card(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onOpen,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const ColorBadge(icon: Icons.checklist_rtl_rounded, color: tasksColor, size: 36),
+                  const SizedBox(width: 10),
+                  Expanded(child: Text(tr('مهام اليوم', 'Today\'s tasks'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16))),
+                  Text(
+                    sum.total == 0 ? tr('أضف مهمة', 'Add a task') : '${sum.done}/${sum.total}',
+                    style: TextStyle(fontWeight: FontWeight.w800, color: vivid(tasksColor)),
+                  ),
+                ],
+              ),
+              for (final t in pending)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(top: 6, start: 4),
+                  child: Row(
+                    children: [
+                      Icon(Icons.radio_button_unchecked_rounded, size: 18, color: vivid(TaskCat.of(t.category).color)),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text(t.title, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                      if (t.remind) Text(t.timeLabel(), style: TextStyle(color: Brand.inkSoft, fontSize: 12.5)),
+                    ],
+                  ),
+                ),
+              if (sum.total > 0 && sum.pending == 0)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(tr('أنجزت كل مهام اليوم', 'All of today\'s tasks are done'), style: TextStyle(color: Brand.inkSoft)),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

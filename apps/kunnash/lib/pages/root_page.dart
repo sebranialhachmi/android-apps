@@ -6,11 +6,10 @@ import '../data/app_data.dart';
 import 'activity_tab.dart';
 import 'debts_tab.dart';
 import 'home_tab.dart';
-import 'installment_pages.dart';
 import 'more_tab.dart';
-import 'subs_page.dart';
 import 'pot_pages.dart';
 import 'setup_page.dart';
+import 'tasks_tab.dart';
 import 'txn_sheet.dart';
 
 class RootPage extends StatefulWidget {
@@ -23,6 +22,7 @@ class RootPage extends StatefulWidget {
 
 class _RootPageState extends State<RootPage> {
   int _tab = 0;
+  final _tasksKey = GlobalKey<TasksTabState>();
 
   @override
   void initState() {
@@ -43,9 +43,9 @@ class _RootPageState extends State<RootPage> {
         final titles = [
           appConfig.name,
           tr('مصاريفي', 'My spending'),
+          tr('مهامي', 'My tasks'),
           tr('الحصالة والصناديق', 'Savings & pots'),
           tr('الديون', 'Debts'),
-          tr('اشتراكاتي', 'Subscriptions'),
         ];
         final fab = switch (_tab) {
           1 => FloatingActionButton(
@@ -53,46 +53,20 @@ class _RootPageState extends State<RootPage> {
             onPressed: () => showTxnSheet(context, d),
             child: const Icon(Icons.add_rounded),
           ),
-          2 => FloatingActionButton(
+          2 => FloatingActionButton.extended(
+            onPressed: () => showTaskSheet(context, d, day: _tasksKey.currentState?.day),
+            icon: const Icon(Icons.add_task_rounded),
+            label: Text(tr('مهمة', 'Task')),
+          ),
+          3 => FloatingActionButton(
             tooltip: tr('صندوق جديد', 'New pot'),
             onPressed: () => showNewPotSheet(context, d),
             child: const Icon(Icons.add_rounded),
           ),
-          3 => FloatingActionButton.extended(
+          4 => FloatingActionButton.extended(
             onPressed: () => showPersonSheet(context, d),
             icon: const Icon(Icons.person_add_alt_1_rounded),
             label: Text(tr('شخص', 'Person')),
-          ),
-          4 => FloatingActionButton.extended(
-            onPressed: () async {
-              final pick = await showModalBottomSheet<int>(
-                context: context,
-                builder: (ctx) => SafeArea(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      ListTile(
-                        leading: const Icon(Icons.autorenew_rounded),
-                        title: Text(tr('اشتراك يتجدد', 'Recurring subscription')),
-                        subtitle: Text(tr('Netflix، باقة الجوال، النادي…', 'Netflix, phone plan, gym…')),
-                        onTap: () => Navigator.pop(ctx, 0),
-                      ),
-                      ListTile(
-                        leading: const Icon(Icons.flag_rounded),
-                        title: Text(tr('هدف بالأقساط', 'Instalment goal')),
-                        subtitle: Text(tr('شيء تدفعه كل شهر حتى يكتمل', 'Something you pay monthly until done')),
-                        onTap: () => Navigator.pop(ctx, 1),
-                      ),
-                    ],
-                  ),
-                ),
-              );
-              if (!context.mounted) return;
-              if (pick == 0) showSubSheet(context, d);
-              if (pick == 1) showInstallmentSheet(context, d);
-            },
-            icon: const Icon(Icons.add_rounded),
-            label: Text(tr('إضافة', 'Add')),
           ),
           _ => null,
         };
@@ -125,6 +99,11 @@ class _RootPageState extends State<RootPage> {
                 label: tr('مصاريفي', 'Spending'),
               ),
               NavigationDestination(
+                icon: const Icon(Icons.checklist_rtl_outlined),
+                selectedIcon: const Icon(Icons.checklist_rtl_rounded),
+                label: tr('مهامي', 'Tasks'),
+              ),
+              NavigationDestination(
                 icon: const Icon(Icons.savings_outlined),
                 selectedIcon: const Icon(Icons.savings_rounded),
                 label: tr('الحصالة', 'Savings'),
@@ -134,11 +113,6 @@ class _RootPageState extends State<RootPage> {
                 selectedIcon: const Icon(Icons.handshake_rounded),
                 label: tr('الديون', 'Debts'),
               ),
-              NavigationDestination(
-                icon: const Icon(Icons.autorenew_outlined),
-                selectedIcon: const Icon(Icons.autorenew_rounded),
-                label: tr('اشتراكاتي', 'Subscriptions'),
-              ),
             ],
           ),
           body: KeyedSubtree(
@@ -146,9 +120,9 @@ class _RootPageState extends State<RootPage> {
             child: switch (_tab) {
               0 => HomeTab(data: d, onGoTo: (i) => setState(() => _tab = i)),
               1 => ActivityTab(data: d),
-              2 => PotsTab(data: d),
-              3 => DebtsTab(data: d),
-              _ => SubsTab(data: d),
+              2 => TasksTab(key: _tasksKey, data: d),
+              3 => PotsTab(data: d),
+              _ => DebtsTab(data: d),
             },
           ),
         );

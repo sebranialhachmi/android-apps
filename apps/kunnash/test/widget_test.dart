@@ -50,11 +50,31 @@ void main() {
     expect(d.balance, 5000);
     expect(find.text('5,000 د.إ'), findsWidgets);
 
-    for (final tab in ['مصاريفي', 'الحصالة', 'الديون', 'اشتراكاتي']) {
+    // مهامي: مهمة يومية تظهر اليوم، ثم «انتهت».
+    await tester.tap(find.text('مهامي').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('مهمة'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'أتصل بالبنك');
+    await tester.tap(find.text('عمل').last);
+    await tester.tap(find.text('يومي'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('حفظ'));
+    await tester.tap(find.text('حفظ'));
+    await tester.pumpAndSettle();
+    expect(d.tasks.single.title, 'أتصل بالبنك');
+    expect(find.text('أتصل بالبنك'), findsOneWidget);
+    expect(find.text('أنجزت 0 من 1'), findsOneWidget);
+    await tester.tap(find.byTooltip('انتهت'));
+    await tester.pumpAndSettle();
+    expect(find.text('أنجزت 1 من 1'), findsOneWidget);
+    expect(d.exportMap()['tasks'], hasLength(1));
+
+    for (final tab in ['مصاريفي', 'مهامي', 'الحصالة', 'الديون']) {
       await tester.tap(find.text(tab).last);
       await tester.pumpAndSettle();
     }
-    expect(find.text('اشتراكاتي'), findsWidgets);
+    expect(find.text('الديون'), findsWidgets);
 
     // الديون: شخص جديد مع مبلغه في نفس الخطوة.
     await tester.tap(find.text('الديون').last);
@@ -98,7 +118,7 @@ void main() {
     await tester.tap(find.text('Start'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Available balance'), findsOneWidget);
-    for (final tab in ['Spending', 'Savings', 'Debts', 'Subscriptions', 'Home']) {
+    for (final tab in ['Spending', 'Tasks', 'Savings', 'Debts', 'Home']) {
       await tester.tap(find.text(tab).last);
       await tester.pumpAndSettle();
     }

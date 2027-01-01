@@ -83,17 +83,98 @@ class _AccountPageState extends State<AccountPage> {
       showSnack(context, _msg(err));
       return;
     }
-    await showDialog<void>(
+    final ok = await _codeDialog(email);
+    if (!ok || !mounted) return;
+    setState(() => _busy = true);
+    await _afterSignIn();
+    if (mounted) setState(() => _busy = false);
+  }
+
+  /// نافذة الرمز: يكتب الرمز الذي وصله وكلمة مرور جديدة، فتتغير ويدخل مباشرة.
+  Future<bool> _codeDialog(String email) async {
+    final code = TextEditingController();
+    final p1 = TextEditingController();
+    var busy = false;
+    var hide = true;
+    String? error;
+    final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(tr('تفقد إيميلك', 'Check your email')),
-        content: Text(tr(
-          'إن كان $email مسجّلًا عندنا فستصله رسالة فيها رابط لاختيار كلمة مرور جديدة، صالح لمدة ساعة. إن لم تجدها فابحث في الرسائل غير المرغوب فيها (Spam).',
-          'If $email has an account, it will get a link to choose a new password, valid for one hour. If you can\'t find it, check Spam.',
-        )),
-        actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('حسنًا', 'OK')))],
+      barrierDismissible: false,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, set) => AlertDialog(
+          title: Text(tr('تفقد إيميلك', 'Check your email')),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(tr(
+                  'إن كان $email مسجّلًا فقد أرسلنا له رمزًا من 6 أرقام، صالحًا لمدة ساعة. اكتبه هنا مع كلمة مرور جديدة. إن لم تجده فابحث في الرسائل غير المرغوب فيها (Spam).',
+                  'If $email has an account, we sent it a 6-digit code valid for one hour. Enter it here with a new password. If you can\'t find it, check Spam.',
+                )),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: code,
+                  keyboardType: TextInputType.number,
+                  textDirection: TextDirection.ltr,
+                  textAlign: TextAlign.center,
+                  maxLength: 6,
+                  autofillHints: const [AutofillHints.oneTimeCode],
+                  style: const TextStyle(fontSize: 22, letterSpacing: 6, fontWeight: FontWeight.w700),
+                  decoration: InputDecoration(labelText: tr('الرمز', 'Code'), counterText: ''),
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                  controller: p1,
+                  obscureText: hide,
+                  textDirection: TextDirection.ltr,
+                  autofillHints: const [AutofillHints.newPassword],
+                  decoration: InputDecoration(
+                    labelText: tr('كلمة المرور الجديدة (8 أحرف على الأقل)', 'New password (8+ characters)'),
+                    suffixIcon: IconButton(icon: Icon(hide ? Icons.visibility_rounded : Icons.visibility_off_rounded), onPressed: () => set(() => hide = !hide)),
+                  ),
+                ),
+                if (error != null) ...[
+                  const SizedBox(height: 10),
+                  Text(error!, style: TextStyle(color: Theme.of(ctx).colorScheme.error, fontWeight: FontWeight.w600)),
+                ],
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(onPressed: busy ? null : () => Navigator.pop(ctx, false), child: Text(tr('لاحقًا', 'Later'))),
+            FilledButton(
+              onPressed: busy
+                  ? null
+                  : () async {
+                      if (code.text.trim().length != 6) return set(() => error = tr('الرمز 6 أرقام.', 'The code has 6 digits.'));
+                      if (p1.text.length < 8) return set(() => error = tr('كلمة المرور قصيرة: 8 أحرف على الأقل.', 'Password too short: at least 8 characters.'));
+                      set(() {
+                        busy = true;
+                        error = null;
+                      });
+                      final e = await c.resetWithCode(email, code.text, p1.text);
+                      if (!ctx.mounted) return;
+                      if (e == null) {
+                        Navigator.pop(ctx, true);
+                      } else {
+                        set(() {
+                          busy = false;
+                          error = _msg(e);
+                        });
+                      }
+                    },
+              child: Text(tr('غيّر وادخل', 'Change & sign in')),
+            ),
+          ],
+        ),
       ),
     );
+    if (ok == true && mounted) {
+      _pass.text = p1.text;
+      showSnack(context, tr('تغيّرت كلمة المرور ودخلت إلى حسابك.', 'Password changed and you are signed in.'));
+    }
+    return ok == true;
   }
 
   /// بعد الدخول: إن وُجدت نسخة في الحساب نسأل هل نسترجعها، وإلا نرفع بيانات الهاتف.

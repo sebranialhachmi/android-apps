@@ -200,3 +200,50 @@ class SubsTab extends StatelessWidget {
     );
   }
 }
+
+
+/// اختيار ما يُضاف: اشتراك يتجدد أو هدف بالأقساط.
+Future<void> showSubsAddSheet(BuildContext context, AppData d) async {
+  final pick = await showModalBottomSheet<int>(
+    context: context,
+    builder: (ctx) => SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ListTile(
+            leading: const Icon(Icons.autorenew_rounded),
+            title: Text(tr('اشتراك يتجدد', 'Recurring subscription')),
+            subtitle: Text(tr('Netflix، باقة الجوال، النادي…', 'Netflix, phone plan, gym…')),
+            onTap: () => Navigator.pop(ctx, 0),
+          ),
+          ListTile(
+            leading: const Icon(Icons.flag_rounded),
+            title: Text(tr('هدف بالأقساط', 'Instalment goal')),
+            subtitle: Text(tr('شيء تدفعه كل شهر حتى يكتمل', 'Something you pay monthly until done')),
+            onTap: () => Navigator.pop(ctx, 1),
+          ),
+        ],
+      ),
+    ),
+  );
+  if (!context.mounted) return;
+  if (pick == 0) showSubSheet(context, d);
+  if (pick == 1) showInstallmentSheet(context, d);
+}
+
+/// «اشتراكاتي» صفحة مستقلة (من اختصارات الرئيسية والمزيد).
+class SubsPage extends StatelessWidget {
+  const SubsPage({super.key, required this.data});
+  final AppData data;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: GradientAppBarFrame(child: AppBar(title: Text(tr('اشتراكاتي', 'Subscriptions')))),
+        floatingActionButton: FloatingActionButton.extended(
+          onPressed: () => showSubsAddSheet(context, data),
+          icon: const Icon(Icons.add_rounded),
+          label: Text(tr('إضافة', 'Add')),
+        ),
+        body: ListenableBuilder(listenable: data, builder: (context, _) => SubsTab(data: data)),
+      );
+}

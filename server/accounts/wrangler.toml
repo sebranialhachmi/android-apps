@@ -8,7 +8,7 @@ routes = [{ pattern = "accounts.sebranov.com", custom_domain = true }]
 [vars]
 APP_URL = "https://accounts.sebranov.com"
 EMAIL_FROM = "noreply@mail.sebranov.com"
-EMAIL_FROM_NAME = "تطبيقات بلال"
+EMAIL_FROM_NAME = "Kunnash App"
 
 # قاعدة D1 المشتركة (حد 10 قواعد في الخطة المجانية). جداول هذا الخادم تبدأ بـ acct_.
 [[d1_databases]]

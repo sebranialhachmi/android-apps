@@ -4,7 +4,7 @@
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 const CSS = `
-:root{--g:#2F7A5C;--g2:#1f5a43;--bg:#f4f7f5;--card:#fff;--ink:#1d2b24;--soft:#5b6b63;--line:#dfe7e2;--red:#c0392b;--ease:cubic-bezier(.22,1,.36,1)}
+:root{color-scheme:light dark;--g:#2F7A5C;--g2:#1f5a43;--bg:#f4f7f5;--card:#fff;--ink:#1d2b24;--soft:#5b6b63;--line:#dfe7e2;--red:#c0392b;--ease:cubic-bezier(.22,1,.36,1)}
 @media (prefers-color-scheme:dark){:root{--bg:#111815;--card:#1a231f;--ink:#e8efeb;--soft:#a3b2aa;--line:#2b3832}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Tahoma,"Segoe UI",Arial,sans-serif}
 main{max-width:440px;margin:0 auto;padding:28px 18px 48px}
@@ -47,12 +47,12 @@ function say(t,ok){const m=document.getElementById('msg');m.textContent=t;m.clas
 
 export function page(title, inner) {
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>${esc(title)}</title><style>${CSS}</style></head>
+<meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>${esc(title)}</title><style>${CSS}</style></head>
 <body><main><div class="card">${inner}</div></main></body></html>`;
 }
 
 export function homePage() {
-  return page('حسابات تطبيقات بلال', `<h1>حسابات تطبيقات بلال</h1>
+  return page('حسابات كنّاش', `<h1>حسابات كنّاش وصيانة السيارة</h1>
 <p>هذا خادم الحسابات والنسخ الاحتياطي لتطبيقات كنّاش وصيانة السيارة.</p>
 <p><a href="/delete" style="color:var(--red);font-weight:700">حذف حسابي وبياناتي</a></p>`);
 }
@@ -85,7 +85,7 @@ document.getElementById('f').addEventListener('submit',async(e)=>{e.preventDefau
 
 export function deletePage() {
   return page('حذف الحساب', `<h1>حذف الحساب والبيانات</h1>
-<p>يحذف حسابك في تطبيقات بلال (كنّاش، صيانة السيارة) وكل النسخ المحفوظة على الخادم نهائيًا. البيانات المحفوظة داخل هاتفك لا تتأثر. يمكنك أيضًا الحذف من داخل التطبيق: حسابي ثم حذف الحساب.</p>
+<p>يحذف حسابك في كنّاش وصيانة السيارة وكل النسخ المحفوظة على الخادم نهائيًا. البيانات المحفوظة داخل هاتفك لا تتأثر. يمكنك أيضًا الحذف من داخل التطبيق: حسابي ثم حذف الحساب.</p>
 <form id="f" novalidate>
 <label for="em">الإيميل</label><input id="em" type="email" autocomplete="email" required>
 <label for="pw">كلمة المرور</label><input id="pw" type="password" autocomplete="current-password" required>

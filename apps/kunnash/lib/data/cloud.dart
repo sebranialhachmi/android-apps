@@ -31,6 +31,7 @@ class Cloud extends ChangeNotifier {
   Future<String?> signUp(String email, String password) => _s.signUp(email, password);
   Future<String?> signIn(String email, String password) => _s.signIn(email, password);
   Future<String?> forgot(String email) => _s.forgot(email);
+  Future<String?> resetWithCode(String email, String code, String pw) => _s.resetWithCode(email, code, pw);
   Future<void> signOut() => _s.signOut();
   Future<String?> deleteAccount() => _s.deleteAccount();
   Future<(Map<String, dynamic>, DateTime)?> fetch() => _s.fetch();
