@@ -52,8 +52,9 @@ check('bad token -> 401', r.s === 401);
 r = await call('POST', '/v1/signout', null, t2);
 r = await call('GET', '/v1/me', null, t2);
 check('signed out token rejected', r.s === 401);
-r = await call('POST', '/v1/forgot', { email });
-check('forgot answers', [200, 503].includes(r.s), JSON.stringify(r));
+// عنوان غير مسجّل: نفس الرد ولا تُرسل أي رسالة (لا نستهلك حد البريد في الاختبار).
+r = await call('POST', '/v1/forgot', { email: 'nobody-' + email });
+check('forgot answers without revealing', [200, 503].includes(r.s), JSON.stringify(r));
 r = await call('POST', '/v1/account/delete', null, t1);
 check('delete account', r.s === 200);
 r = await call('POST', '/v1/signin', { email, key, app: 'kunnash' });

@@ -16,4 +16,7 @@ binding = "DB"
 database_name = "zid-sale-scheduler"
 database_id = "3ee34b7c-7056-4f28-9a81-09226213d31b"
 
-# السر RESEND_API_KEY (لرسائل «نسيت كلمة المرور») يُضاف من لوحة Cloudflare: Settings > Variables and Secrets.
+# البريد («نسيت كلمة المرور») عبر عامل mailer المشترك (Brevo). لا مفتاح بريد في هذا العامل.
+[[services]]
+binding = "MAILER"
+service = "mailer"

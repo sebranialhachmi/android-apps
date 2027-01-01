@@ -8,6 +8,7 @@
 // النسخ الاحتياطية يضغطها التطبيق (gzip) ويرسلها base64، والخادم يخزنها كما هي.
 
 import { page, resetPage, deletePage, homePage, donePage } from './pages.js';
+import { sendMail as mailSend, mailReady } from './mail-client.js';
 
 const MAX_BACKUP_CHARS = 1_900_000; // أقل من حد الصف في D1 (2MB)
 const MIN_BACKUP_GAP_S = 8; // أقل فاصل بين نسختين لنفس التطبيق، حماية لحد الكتابة اليومي
@@ -174,7 +175,7 @@ async function forgot(req, env, ctx) {
   const b = await body(req);
   const email = normEmail(b.email);
   if (!email) return json({ error: 'invalid_request' }, 400);
-  if (!env.RESEND_API_KEY) return json({ error: 'email_unavailable' }, 503);
+  if (!mailReady(env)) return json({ error: 'email_unavailable' }, 503);
   const okIp = await allow(env, ctx, `fg:ip:${ip(req)}`, 10, 3600);
   const okEm = okIp && (await allow(env, ctx, `fg:em:${email}`, 3, 3600));
   if (!okIp || !okEm) return json({ error: 'rate_limited' }, 429);
@@ -227,16 +228,15 @@ function resetMail(link) {
 </div>`;
 }
 
+// البريد عبر عامل mailer المشترك (Brevo الآن، Amazon SES لاحقًا)، مع رجوع لمفتاح محلي إن وُجد.
 async function sendMail(env, to, subject, htmlBody) {
-  const from = env.EMAIL_FROM || 'noreply@mail.sebranov.com';
-  const name = env.EMAIL_FROM_NAME || 'تطبيقات بلال';
-  const r = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: `${name} <${from}>`, to: [to], subject, html: htmlBody }),
-  });
-  if (!r.ok) console.log('resend failed', r.status);
-  return r.ok;
+  try {
+    await mailSend(env, { app: 'accounts', to, subject, html: htmlBody, fromName: env.EMAIL_FROM_NAME || 'تطبيقات بلال' });
+    return true;
+  } catch (e) {
+    console.log('mail failed', e && e.tried ? e.tried.join(' ; ') : String(e));
+    return false;
+  }
 }
 
 // ---------- أدوات ----------
