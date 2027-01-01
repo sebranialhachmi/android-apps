@@ -1,0 +1,157 @@
+== baloot (com.bilalapps.baloot)
+Performing Streamed Install
+Success
+RESULT baloot: RUNNING
+01-01 18:53:53.439  3058  3350 I VoiceDataManager: Caused by: java.util.concurrent.CancellationException: Task was cancelled.
+01-01 18:53:54.325  1799  2271 W AiAiTextClassifier: Caused by: koy: HTTP_ERROR 404, url: https://gstatic.com/webref-ondevice/aiai/19071200_pir/2/en-us/superpacks_manifest.zip
+01-01 18:53:54.325  1799  2271 W AiAiTextClassifier: Caused by: koy: HTTP_ERROR 404, url: https://gstatic.com/webref-ondevice/aiai/19071200_pir/2/en-us/superpacks_manifest.zip
+01-01 18:53:55.443  1532  1532 E GmsCoreLogger: Caused by: java.util.concurrent.TimeoutException
+01-01 18:54:03.425  1958  1958 W SnapshotHandler: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-01 18:54:03.567  1958  3316 W SnapshotHandler: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-01 18:54:04.788  1958  1958 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+01-01 18:54:04.788  1958  1958 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+01-01 18:54:10.278  1532  2166 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-01 18:54:10.309  1532  2166 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-01 18:54:10.810  1532  2166 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-01 18:54:10.970  1532  2158 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-01 18:54:13.532   549  2447 E RecoverySnapshotStorage: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-01 18:54:14.222   549  2423 E RecoverySnapshotStorage: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-01 18:54:14.229   178  4047 E keystore2: Caused by:
+01-01 18:54:14.244  1588  3712 W RecoverableKeyStoreGms: Caused by: android.os.ServiceSpecificException: Failed to import secret key. (code 22)
+01-01 18:54:14.371   549   562 E RecoverySnapshotStorage: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-01 18:54:14.372   178  4047 E keystore2: Caused by:
+01-01 18:54:14.373  1588  4997 W RecoverableKeyStoreGms: Caused by: android.os.ServiceSpecificException: Failed to import secret key. (code 22)
+01-01 18:54:15.434  1866  2564 W YouTubeMusic: Caused by: zvm: Precondition check failed.
+01-01 18:54:15.434  1866  2564 W YouTubeMusic: Caused by: efc
+01-01 18:54:15.869  1588  4997 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+01-01 18:54:16.367  1532  3671 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-01 18:54:16.453  1532  3671 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-01 18:54:17.154  1866  2564 W YouTubeMusic: Caused by: zvm: Precondition check failed.
+== car_care (com.bilalapps.carcare)
+Performing Streamed Install
+Success
+RESULT car_care: RUNNING
+01-01 18:54:36.956  1866  2564 W YouTubeMusic: Caused by: zvm: Precondition check failed.
+01-01 18:54:36.956  1866  2564 W YouTubeMusic: Caused by: efc
+01-01 18:54:39.091  1799  2272 E AmbientMusicServiceMana: Caused by: java.lang.reflect.InvocationTargetException
+01-01 18:54:39.091  1799  2272 E AmbientMusicServiceMana: Caused by: java.lang.IllegalStateException: No underlying SoundTriggerModule available
+01-01 18:54:47.607  1588  5919 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+01-01 18:54:50.267  1958  1958 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+01-01 18:54:50.267  1958  1958 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+01-01 18:54:50.789  1588  5802 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+01-01 18:54:52.930  6086  6128 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-01 18:54:53.087  6086  6139 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-01 18:54:54.849  6086  6139 W GLSUser : Caused by: avvw: Parse Proto Exception.
+01-01 18:54:54.849  6086  6139 W GLSUser : Caused by: dzfz: Protocol message contained an invalid tag (zero).
+01-01 18:55:00.929   549  1005 E RecoverySnapshotStorage: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-01 18:55:00.941   178  4047 E keystore2: Caused by:
+01-01 18:55:00.941  6166  6421 W RecoverableKeyStoreGms: Caused by: android.os.ServiceSpecificException: Failed to import secret key. (code 22)
+01-01 18:55:02.237  6086  6442 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-01 18:55:02.340  6086  6442 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+== card_scores (com.bilalapps.cardscores)
+Performing Streamed Install
+Success
+RESULT card_scores: RUNNING
+01-01 18:55:19.255  1866  2564 W YouTubeMusic: Caused by: zvm: Precondition check failed.
+01-01 18:55:19.255  1866  2564 W YouTubeMusic: Caused by: efc
+01-01 18:55:19.819  6166  6624 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+01-01 18:55:26.765  6086  6646 W PhenotypeFlagCommitter: Caused by: aard: 29501: Stale snapshot for com.google.android.gms.auth_account(change count changed - expected 5  but was 4)
+01-01 18:55:26.765  6086  6646 W PhenotypeCommitHelper: Caused by: aard: 29501: Stale snapshot for com.google.android.gms.auth_account(change count changed - expected 5  but was 4)
+01-01 18:55:27.609  6166  6923 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+01-01 18:55:36.576  6086  7045 W GLSUser : Caused by: avvw: Parse Proto Exception.
+01-01 18:55:36.576  6086  7045 W GLSUser : Caused by: dzfz: Protocol message contained an invalid tag (zero).
+== countdown_days (com.bilalapps.countdown)
+Performing Streamed Install
+Success
+RESULT countdown_days: RUNNING
+01-01 18:55:54.183  6166  7438 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+01-01 18:55:54.441  6086  6238 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-01 18:55:54.505  6086  6238 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-01 18:55:54.983  1958  1958 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+01-01 18:55:54.983  1958  1958 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+== discount_calc (com.bilalapps.discount)
+Performing Streamed Install
+Success
+RESULT discount_calc: RUNNING
+== domino (com.bilalapps.domino)
+Performing Streamed Install
+Success
+RESULT domino: RUNNING
+01-01 18:56:55.228  6086  6124 W GLSUser : Caused by: avvw: Parse Proto Exception.
+01-01 18:56:55.228  6086  6124 W GLSUser : Caused by: dzfz: Protocol message contained an invalid tag (zero).
+== grade_calc (com.bilalapps.gradecalc)
+Performing Streamed Install
+Success
+RESULT grade_calc: RUNNING
+== hadith_daily (com.bilalapps.hadith)
+Performing Streamed Install
+Success
+RESULT hadith_daily: RUNNING
+== hijri_age (com.bilalapps.hijriage)
+Performing Streamed Install
+Success
+RESULT hijri_age: RUNNING
+== imsakiya (com.bilalapps.imsakiya)
+Performing Streamed Install
+Success
+RESULT imsakiya: RUNNING
+== jamiya (com.bilalapps.jamiya)
+Performing Streamed Install
+Success
+RESULT jamiya: RUNNING
+01-01 19:00:10.077  6086  7045 W GLSUser : Caused by: avvw: Parse Proto Exception.
+01-01 19:00:10.077  6086  7045 W GLSUser : Caused by: dzfz: Protocol message contained an invalid tag (zero).
+01-01 19:00:11.827  6166 10592 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+== kunnash (com.bilalapps.kunnash)
+Performing Streamed Install
+Success
+RESULT kunnash: RUNNING
+== loan_calc (com.bilalapps.loancalc)
+Performing Streamed Install
+Success
+RESULT loan_calc: RUNNING
+01-01 19:01:08.710  1633  1648 D StrictMode: Caused by: java.lang.Throwable: Explicit termination method 'AbstractCursor.close' not called
+== lucky_wheel (com.bilalapps.luckywheel)
+Performing Streamed Install
+Success
+RESULT lucky_wheel: RUNNING
+== qibla (com.bilalapps.qibla)
+Performing Streamed Install
+Success
+RESULT qibla: RUNNING
+01-01 19:01:57.958  1958  1958 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+01-01 19:01:57.958  1958  1958 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+== qr_scanner (com.bilalapps.qrscanner)
+Performing Streamed Install
+Success
+RESULT qr_scanner: RUNNING
+== rakat_counter (com.bilalapps.rakat)
+Performing Streamed Install
+Success
+RESULT rakat_counter: RUNNING
+== saudi_calcs (com.bilalapps.saudicalc)
+Performing Streamed Install
+Success
+RESULT saudi_calcs: RUNNING
+== shift_calendar (com.bilalapps.shifts)
+Performing Streamed Install
+Success
+RESULT shift_calendar: RUNNING
+01-01 19:04:39.824  6086  6115 W GLSUser : Caused by: avvw: Parse Proto Exception.
+01-01 19:04:39.824  6086  6115 W GLSUser : Caused by: dzfz: Protocol message contained an invalid tag (zero).
+== tasbih (com.bilalapps.tasbih)
+Performing Streamed Install
+Success
+RESULT tasbih: RUNNING
+== toolbox (com.bilalapps.toolbox)
+Performing Streamed Install
+Success
+RESULT toolbox: RUNNING
+== unit_converter (com.bilalapps.units)
+Performing Streamed Install
+Success
+RESULT unit_converter: RUNNING
+== vat_calc (com.bilalapps.vat)
+Performing Streamed Install
+Success
+RESULT vat_calc: RUNNING
