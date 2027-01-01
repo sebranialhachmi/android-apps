@@ -12,7 +12,7 @@ enum DebtKind {
 }
 
 class Person {
-  Person({String? id, required this.name, this.phone = '', DateTime? createdAt})
+  Person({String? id, required this.name, this.phone = '', DateTime? createdAt, this.planAmount = 0, this.planDay = 1, this.planRemind = true})
     : id = id ?? newId(),
       createdAt = createdAt ?? DateTime.now();
 
@@ -21,13 +21,43 @@ class Person {
   String phone;
   final DateTime createdAt;
 
-  Map<String, dynamic> toJson() => {'id': id, 'name': name, 'phone': phone, 'created': createdAt.toIso8601String()};
+  /// خطة الدفعات: مبلغ كل دفعة شهرية (0 = بلا خطة)، ويومها في الشهر، وهل نذكّر بها.
+  double planAmount;
+  int planDay;
+  bool planRemind;
+
+  bool get hasPlan => planAmount > 0;
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'phone': phone,
+    'created': createdAt.toIso8601String(),
+    if (hasPlan) 'plan': planAmount,
+    if (hasPlan) 'pday': planDay,
+    if (hasPlan) 'prem': planRemind,
+  };
   factory Person.fromJson(Map<String, dynamic> j) => Person(
     id: j['id'].toString(),
     name: j['name']?.toString() ?? '',
     phone: j['phone']?.toString() ?? '',
     createdAt: DateTime.tryParse(j['created']?.toString() ?? ''),
+    planAmount: (j['plan'] as num?)?.toDouble() ?? 0,
+    planDay: (j['pday'] as num?)?.toInt() ?? 1,
+    planRemind: j['prem'] != false,
   );
+}
+
+/// دفعات الخطة القادمة: كل دفعة بمبلغ الخطة إلا الأخيرة بما بقي.
+List<double> planSchedule(double left, double plan, {int max = 60}) {
+  final out = <double>[];
+  var rest = left.abs();
+  while (rest > 0.005 && plan > 0 && out.length < max) {
+    final v = rest < plan ? rest : plan;
+    out.add(v);
+    rest -= v;
+  }
+  return out;
 }
 
 class DebtEntry {
@@ -100,6 +130,13 @@ class Ledger {
   void removePerson(String id) {
     people.removeWhere((p) => p.id == id);
     entries.removeWhere((e) => e.personId == id);
+  }
+
+  /// هل سُجّلت دفعة تقلل الدين في هذا الشهر؟ (أخذت منه إن كان لك عنده، أو أعطيته إن كان عليك له.)
+  bool paidThisMonth(Person p, DateTime now) {
+    final b = balanceOf(p.id);
+    final kind = b >= 0 ? DebtKind.got : DebtKind.gave;
+    return entries.any((e) => e.personId == p.id && e.kind == kind && e.date.year == now.year && e.date.month == now.month);
   }
 
   DateTime lastActivity(Person p) {

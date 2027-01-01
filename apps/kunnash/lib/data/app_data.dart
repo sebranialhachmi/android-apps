@@ -19,6 +19,19 @@ class AppData extends ChangeNotifier {
 
   final LocalStore _s;
 
+  LocalStore get store => _s;
+
+  /// تفضيلات الإشعارات (كلها مفعّلة افتراضيًا).
+  bool get notifMonthly => _s.getBool('notif_monthly', fallback: true);
+  bool get notifDebts => _s.getBool('notif_debts', fallback: true);
+  bool get notifSubs => _s.getBool('notif_subs', fallback: true);
+
+  Future<void> setNotif(String key, bool v) async {
+    await _s.setBool(key, v);
+    await syncMoneyReminders();
+    notifyListeners();
+  }
+
   late Profile profile;
   late bool isSetUp;
   late List<TxnCategory> categories;
@@ -94,6 +107,125 @@ class AppData extends ChangeNotifier {
     ]);
     await syncInstallmentReminders();
     await syncTaskReminders();
+    await syncMoneyReminders();
+  }
+
+  /// تذكيرات المال: دفعات الديون، ملخص الديون، التقرير الشهري، وتجديد الاشتراكات.
+  /// تُحسب الأرقام عند آخر حفظ، وتُعاد جدولتها كلما تغيّر شيء أو فُتح التطبيق.
+  Future<void> syncMoneyReminders() async {
+    if (kIsWeb || testMode) return;
+    try {
+      for (final m in _s.readList('money_reminders')) {
+        await Reminders.instance.cancel((m['id'] as num).toInt());
+      }
+      final ids = <Map<String, dynamic>>[];
+      for (final r in moneyReminders(DateTime.now())) {
+        await Reminders.instance.schedule(id: r.id, title: r.title, body: r.body, at: r.at);
+        ids.add({'id': r.id});
+      }
+      await _s.writeList('money_reminders', ids);
+    } catch (_) {
+      // التذكير إضافة، ولا يوقف الحفظ.
+    }
+  }
+
+  /// قائمة تذكيرات المال القادمة (بلا جدولة، لتسهل تجربتها).
+  List<PlannedReminder> moneyReminders(DateTime now) {
+    final out = <PlannedReminder>[];
+    void add(String key, String title, String body, DateTime at) {
+      if (at.isAfter(now)) out.add(PlannedReminder(Reminders.idFor('money-$key'), title, body, at));
+    }
+
+    // 1) دفعات الديون: لكل شخص له خطة، في يومها الساعة 10 صباحًا، لثلاثة أشهر.
+    for (final p in ledger.people.where((p) => p.hasPlan && p.planRemind)) {
+      final b = ledger.balanceOf(p.id);
+      if (b.abs() < 0.005) continue;
+      final parts = planSchedule(b, p.planAmount, max: 3);
+      var k = 0;
+      var paid = 0.0;
+      for (final amt in parts) {
+        paid += amt;
+        var at = DateTime(now.year, now.month + k, p.planDay, 10);
+        if (k == 0 && (!at.isAfter(now) || ledger.paidThisMonth(p, now))) {
+          k++;
+          at = DateTime(now.year, now.month + k, p.planDay, 10);
+        }
+        final leftAfter = b.abs() - paid;
+        final title = b > 0
+            ? tr('دفعة ${p.name}: اطلب منه ${Fmt.money(amt)}', '${p.name} instalment: ask for ${Fmt.money(amt)}')
+            : tr('دفعة ${p.name}: أرسل له ${Fmt.money(amt)}', '${p.name} instalment: send ${Fmt.money(amt)}');
+        final body = b > 0
+            ? tr('بقي له عندك ${Fmt.money(b.abs())} حتى الآن. سجّل ما تستلمه في كنّاش${leftAfter > 0.005 ? '، فيبقى ${Fmt.money(leftAfter)}' : ' ويُقفل الحساب'}.',
+                '${Fmt.money(b.abs())} still owed to you. Record what you receive in Kunnash.')
+            : tr('بقي عليك له ${Fmt.money(b.abs())} حتى الآن. سجّل ما ترسله في كنّاش${leftAfter > 0.005 ? '، فيبقى ${Fmt.money(leftAfter)}' : ' ويُقفل الحساب'}.',
+                'You still owe ${Fmt.money(b.abs())}. Record what you send in Kunnash.');
+        add('plan-${p.id}-${at.year}-${at.month}', title, body, at);
+        k++;
+      }
+    }
+
+    // 2) ملخص الديون يوم 15 من كل شهر: كم لك وكم عليك، وأكبر مبلغ مع كل شخص.
+    if (notifDebts) {
+      final open = ledger.people.where((p) => ledger.balanceOf(p.id).abs() > 0.005).toList()
+        ..sort((a, b) => ledger.balanceOf(b.id).abs().compareTo(ledger.balanceOf(a.id).abs()));
+      if (open.isNotEmpty) {
+        final top = open.take(3).map((p) {
+          final b = ledger.balanceOf(p.id);
+          return b > 0 ? tr('${p.name} عليه ${Fmt.money(b)}', '${p.name} owes ${Fmt.money(b)}') : tr('لـ${p.name} ${Fmt.money(-b)}', 'you owe ${p.name} ${Fmt.money(-b)}');
+        }).join(tr('، ', ', '));
+        final title = tr('ديونك: لك ${Fmt.money(ledger.totalToReceive)} وعليك ${Fmt.money(ledger.totalToPay)}',
+            'Debts: owed to you ${Fmt.money(ledger.totalToReceive)}, you owe ${Fmt.money(ledger.totalToPay)}');
+        for (var k = 0; k < 2; k++) {
+          final at = DateTime(now.year, now.month + k, 15, 11);
+          add('debts-${at.year}-${at.month}', title, top, at);
+        }
+      }
+    }
+
+    // 3) التقرير الشهري: أول الشهر القادم، بما صرفت ودخل هذا الشهر وما بقي لك.
+    if (notifMonthly && txns.isNotEmpty) {
+      final at = DateTime(now.year, now.month + 1, 1, 10);
+      final spent = spentIn(now), income = incomeIn(now);
+      final top = spendingByCategory(now);
+      final topText = top.isEmpty ? '' : tr(' أكثر ما صرفت عليه: ${top.first.$1.name} (${Fmt.money(top.first.$2)}).', ' Top: ${top.first.$1.name} (${Fmt.money(top.first.$2)}).');
+      add(
+        'report-${at.year}-${at.month}',
+        tr('تقريرك الشهري في كنّاش', 'Your monthly report'),
+        tr('صرفت الشهر الماضي ${Fmt.money(spent)} ودخل ${Fmt.money(income)}. بقي في رصيدك ${Fmt.money(balance)}.$topText',
+            'Last month you spent ${Fmt.money(spent)} and earned ${Fmt.money(income)}. Balance: ${Fmt.money(balance)}.$topText'),
+        at,
+      );
+      // وفي منتصف الشهر: كم صرفت حتى الآن.
+      final mid = DateTime(now.year, now.month, 20, 20);
+      add(
+        'mid-${mid.year}-${mid.month}',
+        tr('صرفت هذا الشهر ${Fmt.money(spent)} حتى الآن', 'Spent ${Fmt.money(spent)} so far this month'),
+        tr('بقي في رصيدك ${Fmt.money(balance)} وما زال في الشهر ${DateTime(now.year, now.month + 1, 0).day - 20} أيام.',
+            'Balance ${Fmt.money(balance)} with ${DateTime(now.year, now.month + 1, 0).day - 20} days left.'),
+        mid,
+      );
+    }
+
+    // 4) الاشتراكات: قبل التجديد بالأيام التي اختارها المستخدم، لتجديدين قادمين.
+    if (notifSubs) {
+      for (final sub in subs.where((x) => !x.paused)) {
+        var from = now;
+        for (var k = 0; k < 2; k++) {
+          final r = sub.nextRenewal(from);
+          final before = sub.remindDaysBefore.clamp(0, 30);
+          final at = DateTime(r.year, r.month, r.day - before, 10);
+          add(
+            'sub-${sub.id}-${r.year}-${r.month}-${r.day}',
+            before == 0 ? tr('يتجدد ${sub.name} اليوم', '${sub.name} renews today') : tr('يتجدد ${sub.name} بعد $before ${before == 1 ? 'يوم' : 'أيام'}', '${sub.name} renews in $before days'),
+            tr('المبلغ ${Fmt.money(sub.amount)}. ألغِه قبل الموعد إن لم تعد تحتاجه.', 'Amount ${Fmt.money(sub.amount)}. Cancel before then if you no longer need it.'),
+            at,
+          );
+          from = DateTime(r.year, r.month, r.day + 1);
+        }
+      }
+    }
+    out.sort((a, b) => a.at.compareTo(b.at));
+    return out.take(150).toList();
   }
 
   /// تذكير شهري بكل قسط في يومه الساعة 10 صباحًا، للأشهر الثلاثة القادمة.
@@ -371,4 +503,14 @@ class AppData extends ChangeNotifier {
 
   /// للنسخ الاحتياطي: كل البيانات كنص JSON.
   String exportJson() => const JsonEncoder.withIndent(' ').convert(exportMap());
+}
+
+
+/// تذكير محسوب (قبل جدولته).
+class PlannedReminder {
+  PlannedReminder(this.id, this.title, this.body, this.at);
+  final int id;
+  final String title;
+  final String body;
+  final DateTime at;
 }

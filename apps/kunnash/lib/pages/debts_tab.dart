@@ -99,7 +99,10 @@ class _PersonTile extends StatelessWidget {
           child: Text(person.name.isEmpty ? '?' : person.name.characters.first, style: const TextStyle(fontWeight: FontWeight.w800)),
         ),
         title: Text(person.name, style: const TextStyle(fontWeight: FontWeight.w700)),
-        subtitle: Text(b == 0 ? tr('خالص', 'Settled') : (b > 0 ? tr('لك عنده', 'Owes you') : tr('عليك له', 'You owe'))),
+        subtitle: Text([
+          b == 0 ? tr('خالص', 'Settled') : (b > 0 ? tr('لك عنده', 'Owes you') : tr('عليك له', 'You owe')),
+          if (person.hasPlan && b.abs() > 0.005) tr('دفعة ${Fmt.money(person.planAmount)} يوم ${person.planDay}', '${Fmt.money(person.planAmount)} on day ${person.planDay}'),
+        ].join(' · ')),
         trailing: Text(
           Fmt.money(b.abs()),
           style: TextStyle(fontWeight: FontWeight.w800, color: color),
@@ -375,6 +378,8 @@ class PersonPage extends StatelessWidget {
                   },
                 ),
               ],
+              const SizedBox(height: 12),
+              _PlanCard(data: data, person: person, balance: b, whatsapp: wa),
               const SizedBox(height: 16),
               for (final e in entries)
                 Card(
@@ -397,5 +402,207 @@ class PersonPage extends StatelessWidget {
         );
       },
     );
+  }
+}
+
+
+/// بطاقة خطة الدفعات: تقسيم الدين على دفعات شهرية مع تذكير بكل دفعة.
+class _PlanCard extends StatelessWidget {
+  const _PlanCard({required this.data, required this.person, required this.balance, required this.whatsapp});
+  final AppData data;
+  final Person person;
+  final double balance;
+  final String? whatsapp;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = person;
+    final left = balance.abs();
+    if (!p.hasPlan) {
+      if (left < 0.005) return const SizedBox.shrink();
+      return OutlinedButton.icon(
+        icon: const Icon(Icons.calendar_month_rounded),
+        label: Text(tr('قسّم الدين على دفعات شهرية', 'Split into monthly instalments')),
+        onPressed: () => showPlanSheet(context, data, person, balance),
+      );
+    }
+    final parts = planSchedule(left, p.planAmount);
+    final next = _nextPlanDate(p, DateTime.now(), data.ledger.paidThisMonth(p, DateTime.now()));
+    final owedToMe = balance >= 0;
+    final scheme = Theme.of(context).colorScheme;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(children: [
+              const ColorBadge(icon: Icons.calendar_month_rounded, color: Color(0xFF7950F2)),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(tr('${Fmt.money(p.planAmount)} كل شهر، يوم ${p.planDay}', '${Fmt.money(p.planAmount)} a month, on day ${p.planDay}'),
+                      style: const TextStyle(fontWeight: FontWeight.w800)),
+                  Text(
+                    left < 0.005
+                        ? tr('اكتملت الدفعات', 'All instalments paid')
+                        : tr('بقي ${parts.length} ${parts.length == 1 ? 'دفعة' : 'دفعات'} · الدفعة القادمة ${Fmt.date(next)}', '${parts.length} left · next on ${Fmt.date(next)}'),
+                    style: TextStyle(color: scheme.onSurfaceVariant),
+                  ),
+                ]),
+              ),
+              IconButton(
+                tooltip: tr('تعديل الخطة', 'Edit plan'),
+                icon: const Icon(Icons.edit_rounded),
+                onPressed: () => showPlanSheet(context, data, person, balance),
+              ),
+            ]),
+            if (left > 0.005) ...[
+              const SizedBox(height: 10),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: LinearProgressIndicator(
+                  minHeight: 8,
+                  value: _planProgress(data, p, left),
+                  color: const Color(0xFF7950F2),
+                  backgroundColor: const Color(0x227950F2),
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                p.planRemind
+                    ? (owedToMe
+                        ? tr('أذكّرك يوم ${p.planDay} الساعة 10 صباحًا أن تطلب منه الدفعة.', 'I remind you on day ${p.planDay} at 10 AM to ask for it.')
+                        : tr('أذكّرك يوم ${p.planDay} الساعة 10 صباحًا أن ترسل له الدفعة.', 'I remind you on day ${p.planDay} at 10 AM to send it.'))
+                    : tr('التذكير متوقف لهذه الخطة.', 'Reminders are off for this plan.'),
+                style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13),
+              ),
+              if (owedToMe && whatsapp != null) ...[
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.chat_rounded),
+                  label: Text(tr('اطلب الدفعة عبر واتساب', 'Ask for it on WhatsApp')),
+                  onPressed: () {
+                    final amt = parts.isEmpty ? left : parts.first;
+                    final msg = tr(
+                      'السلام عليكم ${p.name}، تذكير لطيف بدفعة هذا الشهر: ${Fmt.money(amt)}. المتبقي الكلي ${Fmt.money(left)}. شكرًا لك.',
+                      'Hi ${p.name}, a friendly reminder of this month\'s instalment: ${Fmt.money(amt)}. Total left ${Fmt.money(left)}. Thank you.',
+                    );
+                    launchUrl(Uri.parse('https://wa.me/$whatsapp?text=${Uri.encodeComponent(msg)}'), mode: LaunchMode.externalApplication);
+                  },
+                ),
+              ],
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+double _planProgress(AppData d, Person p, double left) {
+  // ما سُدّد منذ بدء الديون مقارنة بأكبر مبلغ وصل إليه الحساب.
+  var run = 0.0, peak = 0.0;
+  final es = d.ledger.entries.where((e) => e.personId == p.id).toList()..sort((a, b) => a.date.compareTo(b.date));
+  for (final e in es) {
+    run += e.signed;
+    if (run.abs() > peak) peak = run.abs();
+  }
+  if (peak <= 0) return 0;
+  return (1 - left / peak).clamp(0.0, 1.0);
+}
+
+DateTime _nextPlanDate(Person p, DateTime now, bool paidThisMonth) {
+  final thisMonth = DateTime(now.year, now.month, p.planDay, 10);
+  if (thisMonth.isAfter(now) && !paidThisMonth) return thisMonth;
+  return DateTime(now.year, now.month + 1, p.planDay, 10);
+}
+
+/// نافذة إنشاء أو تعديل خطة الدفعات.
+Future<void> showPlanSheet(BuildContext context, AppData d, Person p, double balance) async {
+  final left = balance.abs();
+  final amount = TextEditingController(text: p.hasPlan ? Fmt.number(p.planAmount) : '');
+  var day = p.hasPlan ? p.planDay : DateTime.now().day.clamp(1, 28);
+  var remind = p.hasPlan ? p.planRemind : true;
+  final res = await showModalBottomSheet<String>(
+    context: context,
+    isScrollControlled: true,
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, set) {
+        final v = Fmt.parse(amount.text) ?? 0;
+        final n = planSchedule(left, v).length;
+        return Padding(
+          padding: EdgeInsets.fromLTRB(20, 0, 20, MediaQuery.viewInsetsOf(ctx).bottom + 20),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(tr('تقسيم على دفعات', 'Instalment plan'), style: Theme.of(ctx).textTheme.titleLarge),
+                const SizedBox(height: 4),
+                Text(
+                  balance >= 0
+                      ? tr('لك عند ${p.name} ${Fmt.money(left)}. اختر مبلغ كل دفعة وأذكّرك كل شهر أن تطلبها منه.', '${p.name} owes you ${Fmt.money(left)}. Pick the monthly amount and I remind you to ask.')
+                      : tr('عليك لـ${p.name} ${Fmt.money(left)}. اختر مبلغ كل دفعة وأذكّرك كل شهر أن ترسلها.', 'You owe ${p.name} ${Fmt.money(left)}. Pick the monthly amount and I remind you to send it.'),
+                  style: TextStyle(color: Theme.of(ctx).colorScheme.onSurfaceVariant),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: amount,
+                  autofocus: !p.hasPlan,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  onChanged: (_) => set(() {}),
+                  decoration: InputDecoration(labelText: tr('مبلغ كل دفعة شهرية', 'Monthly instalment'), suffixText: Fmt.currency),
+                ),
+                if (n > 0)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(tr('$n ${n == 1 ? 'دفعة' : 'دفعات'} حتى يُقفل الحساب', '$n instalments until settled'),
+                        style: const TextStyle(fontWeight: FontWeight.w700)),
+                  ),
+                const SizedBox(height: 14),
+                Text(tr('يوم الدفعة في الشهر: $day', 'Day of the month: $day')),
+                TiltSlider(
+                  value: day.toDouble(),
+                  min: 1,
+                  max: 28,
+                  label: (x) => '${x.round()}',
+                  onChanged: (x) => set(() => day = x.round().clamp(1, 28)),
+                ),
+                CoreSwitchTile(
+                  contentPadding: EdgeInsets.zero,
+                  value: remind,
+                  onChanged: (x) => set(() => remind = x),
+                  title: Text(tr('ذكّرني بكل دفعة', 'Remind me of each instalment')),
+                  subtitle: Text(tr('إشعار على هاتفك فقط، لا يُرسل شيء للشخص.', 'A notification on your phone only; nothing is sent to them.')),
+                ),
+                const SizedBox(height: 8),
+                FilledButton(onPressed: v > 0 ? () => Navigator.pop(ctx, 'save') : null, child: Text(tr('حفظ الخطة', 'Save plan'))),
+                if (p.hasPlan) ...[
+                  const SizedBox(height: 10),
+                  HoldToConfirmButton(label: tr('اضغط مطولًا لحذف الخطة', 'Hold to delete plan'), onConfirmed: () => Navigator.pop(ctx, 'delete')),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
+    ),
+  );
+  if (res == 'delete') {
+    p.planAmount = 0;
+  } else if (res == 'save') {
+    final v = Fmt.parse(amount.text) ?? 0;
+    if (v <= 0) return;
+    p
+      ..planAmount = v
+      ..planDay = day
+      ..planRemind = remind;
+  } else {
+    return;
+  }
+  await d.save();
+  if (res == 'save' && remind && context.mounted) {
+    await Reminders.instance.requestPermission().catchError((_) => false);
   }
 }

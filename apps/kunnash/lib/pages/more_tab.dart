@@ -13,6 +13,7 @@ import '../data/cloud.dart';
 import 'account_page.dart';
 import 'extras_pages.dart';
 import 'split_pages.dart';
+import 'tasks_tab.dart' show showReminderHelp;
 import 'ui.dart';
 
 class MorePage extends StatelessWidget {
@@ -56,6 +57,13 @@ class MorePage extends StatelessWidget {
                   onTap: () => open(AccountPage(data: d)),
                 ),
               ),
+            _Tile(
+              icon: Icons.notifications_active_rounded,
+              color: const Color(0xFFE8590C),
+              title: tr('الإشعارات والتذكيرات', 'Notifications & reminders'),
+              subtitle: tr('التقرير الشهري، الديون، الاشتراكات، وتجربة إشعار', 'Monthly report, debts, subscriptions, test a notification'),
+              onTap: () => open(NotificationsPage(data: d)),
+            ),
             _Tile(
               icon: Icons.account_balance_wallet_rounded,
               color: const Color(0xFF4263EB),
@@ -325,6 +333,102 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
         ],
       ),
+    );
+  }
+}
+
+
+/// إعدادات الإشعارات: ما يصل للمستخدم، وما يجعل التذكير يصل والتطبيق مغلق.
+class NotificationsPage extends StatelessWidget {
+  const NotificationsPage({super.key, required this.data});
+  final AppData data;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: data,
+      builder: (context, _) {
+        final d = data;
+        final upcoming = d.moneyReminders(DateTime.now()).take(4).toList();
+        final soft = Theme.of(context).colorScheme.onSurfaceVariant;
+        return Scaffold(
+          appBar: GradientAppBarFrame(child: AppBar(title: Text(tr('الإشعارات والتذكيرات', 'Notifications & reminders')))),
+          body: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+            children: [
+              Card(
+                child: Column(children: [
+                  CoreSwitchTile(
+                    value: d.notifMonthly,
+                    onChanged: (v) => d.setNotif('notif_monthly', v),
+                    title: Text(tr('التقرير الشهري', 'Monthly report')),
+                    subtitle: Text(tr('أول كل شهر: كم صرفت وكم دخل وكم بقي لك، ويوم 20: كم صرفت حتى الآن.', 'On the 1st: spent, earned and left. On the 20th: spent so far.')),
+                  ),
+                  CoreSwitchTile(
+                    value: d.notifDebts,
+                    onChanged: (v) => d.setNotif('notif_debts', v),
+                    title: Text(tr('ملخص الديون', 'Debts summary')),
+                    subtitle: Text(tr('يوم 15 من كل شهر: كم لك وكم عليك، ومع من.', 'On the 15th: what you are owed and what you owe, and with whom.')),
+                  ),
+                  CoreSwitchTile(
+                    value: d.notifSubs,
+                    onChanged: (v) => d.setNotif('notif_subs', v),
+                    title: Text(tr('تجديد الاشتراكات', 'Subscription renewals')),
+                    subtitle: Text(tr('قبل كل تجديد بالأيام التي اخترتها للاشتراك.', 'Before each renewal, by the days you chose.')),
+                  ),
+                ]),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 8, 4, 8),
+                child: Text(
+                  tr('تذكيرات دفعات الديون والأقساط والمهام تُضبط من صفحة كل واحدة منها.', 'Debt instalments, instalment goals and tasks are set on their own pages.'),
+                  style: TextStyle(color: soft),
+                ),
+              ),
+              if (upcoming.isNotEmpty) ...[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(4, 8, 4, 4),
+                  child: Text(tr('القادم', 'Coming up'), style: const TextStyle(fontWeight: FontWeight.w800)),
+                ),
+                for (final r in upcoming)
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.notifications_rounded),
+                      title: Text(r.title, style: const TextStyle(fontWeight: FontWeight.w700)),
+                      subtitle: Text('${Fmt.date(r.at)} · ${r.at.hour.toString().padLeft(2, '0')}:${r.at.minute.toString().padLeft(2, '0')}'),
+                    ),
+                  ),
+              ],
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.timer_rounded),
+                label: Text(tr('جرّب إشعارًا بعد دقيقة', 'Test a notification in 1 minute')),
+                onPressed: () async {
+                  await Reminders.instance.requestPermission().catchError((_) => false);
+                  final at = DateTime.now().add(const Duration(minutes: 1));
+                  await Reminders.instance.schedule(
+                    id: Reminders.idFor('test-notification'),
+                    title: tr('وصل الإشعار', 'It works'),
+                    body: tr('تذكيرات كنّاش تصلك والتطبيق مغلق.', 'Kunnash reminders reach you with the app closed.'),
+                    at: at,
+                  );
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                      content: Text(tr('أغلق كنّاش الآن وأطفئ الشاشة، ويصلك إشعار خلال دقيقة.', 'Close Kunnash and turn the screen off; a notification comes within a minute.')),
+                    ));
+                  }
+                },
+              ),
+              const SizedBox(height: 8),
+              TextButton.icon(
+                icon: const Icon(Icons.battery_alert_rounded),
+                label: Text(tr('التذكير لا يصل والتطبيق مغلق؟', 'Reminders not coming when closed?')),
+                onPressed: () => showReminderHelp(context),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
