@@ -1,0 +1,35 @@
+# يجرب خادم الحسابات الحقيقي accounts.sebranov.com: اختبار الواجهة (Node) ثم كود التطبيق نفسه (Dart).
+# يعمل يدويًا من Actions، وكل يوم، وعند تعديل الخادم أو حزمة cloud_sync.
+name: Accounts server check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * *'
+  push:
+    paths:
+      - 'server/accounts/**'
+      - 'packages/cloud_sync/**'
+      - '.github/workflows/accounts-server.yml'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: اختبار الخادم (إنشاء حساب، دخول، حفظ، استرجاع، حذف)
+        run: node server/accounts/test/api_test.mjs https://accounts.sebranov.com
+
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+
+      - name: كود كنّاش مع الخادم الحقيقي
+        working-directory: apps/kunnash
+        run: |
+          flutter pub get
+          flutter test --dart-define=LIVE_ACCOUNTS=true test/live_server_test.dart

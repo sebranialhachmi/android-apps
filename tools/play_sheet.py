@@ -18,13 +18,13 @@ def data_safety(f):
         ('Device or other IDs → Device or other IDs (advertising ID)', 'Collected, shared (Google AdMob)', 'Advertising or marketing, Analytics, Fraud prevention', 'Required'),
     ]
     if f.get('account'):
-        rows += [('Personal info → Email address', 'Collected, not shared (Supabase stores it for us)', 'Account management, App functionality', 'Optional')]
+        rows += [('Personal info → Email address', 'Collected, not shared (stored on our own account server)', 'Account management, App functionality', 'Optional')]
         rows += [('Financial info → Other financial info' if f.get('_finance') else 'App activity → Other user-generated content',
-                  'Collected, not shared (backup copy on Supabase)', 'App functionality', 'Optional')]
+                  'Collected, not shared (backup copy on our own account server)', 'App functionality', 'Optional')]
     out = ['| Data type | Collected / shared | Purposes | Required? |', '|---|---|---|---|']
     out += [f'| {a} | {b} | {c} | {d} |' for a, b, c, d in rows]
     out += ['', '- Data encrypted in transit: **Yes**',
-            '- Users can request deletion: **' + ('Yes** (in app, and ' + SITE + '/delete-account.html)' if f.get('account') else 'No** (no data is collected by us; Google ad data follows Google settings)'),
+            '- Users can request deletion: **' + ('Yes** (in app, and https://accounts.sebranov.com/delete)' if f.get('account') else 'No** (no data is collected by us; Google ad data follows Google settings)'),
             '- Processed only on device (not "collected"): ' + ', '.join(x for x, k in [('approximate location', 'location'), ('camera frames', 'camera'), ('photos', 'photos_local')] if f.get(k)) if any(f.get(k) for k in ('location', 'camera', 'photos_local')) else '- Nothing else leaves the device.']
     return '\n'.join(out)
 
@@ -52,7 +52,7 @@ def main():
         L += [f"## {a['title_ar']} · `{a['package']}`", '',
               f"- Store title (ar): **{a['title_ar']}** ({len(a['title_ar'])}/30) · (en): **{a['title_en']}** ({len(a['title_en'])}/30)",
               f"- Category: **{a['category']}** · Target age: **{'13–15, 16–17, 18+' if a['target_age'] == '13+' else '18 and over'}** · Appeals to children: No",
-              f"- Privacy policy: {SITE}/privacy/{a['app']}.html" + (f" · Account deletion URL: {SITE}/delete-account.html" if f.get('account') else ''),
+              f"- Privacy policy: {SITE}/privacy/{a['app']}.html" + (f" · Account deletion URL: https://accounts.sebranov.com/delete" if f.get('account') else ''),
               f"- Graphics: `store/assets/{a['app']}/icon-512.png`, `feature-1024x500.jpg`, phone screenshots `phone-01..{len(a['shots']):02d}.jpg`",
               f"- Financial features declaration: {FIN.get(a['app'], 'My app does not provide financial features')}",
               '- Permissions shown on Play: ' + ', '.join([x for x, k in [('notifications', 'notifications'), ('approximate location', 'location'), ('camera', 'camera'), ('home screen widget', 'widget')] if f.get(k)] or ['internet only']),

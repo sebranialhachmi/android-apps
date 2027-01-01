@@ -18,7 +18,7 @@ Generated from `store/listings/*.json` by `tools/play_sheet.py`. Developer name 
 
 - Store title (ar): **كنّاش: مصروفي وديوني** (20/30) · (en): **Kunnash: Spending & Debts** (25/30)
 - Category: **Finance** · Target age: **18 and over** · Appeals to children: No
-- Privacy policy: https://sebranialhachmi.github.io/privacy/kunnash.html · Account deletion URL: https://sebranialhachmi.github.io/delete-account.html
+- Privacy policy: https://sebranialhachmi.github.io/privacy/kunnash.html · Account deletion URL: https://accounts.sebranov.com/delete
 - Graphics: `store/assets/kunnash/icon-512.png`, `feature-1024x500.jpg`, phone screenshots `phone-01..05.jpg`
 - Financial features declaration: Budgeting/personal finance tracker only (no transactions, no bank link)
 - Permissions shown on Play: notifications
@@ -69,11 +69,11 @@ Kunnash never connects to a bank or moves money.
 | App activity → App interactions | Collected, shared (Google AdMob) | Advertising or marketing, Analytics | Required |
 | App info and performance → Crash logs, Diagnostics | Collected, shared (Google AdMob) | Analytics, Fraud prevention | Required |
 | Device or other IDs → Device or other IDs (advertising ID) | Collected, shared (Google AdMob) | Advertising or marketing, Analytics, Fraud prevention | Required |
-| Personal info → Email address | Collected, not shared (Supabase stores it for us) | Account management, App functionality | Optional |
-| Financial info → Other financial info | Collected, not shared (backup copy on Supabase) | App functionality | Optional |
+| Personal info → Email address | Collected, not shared (stored on our own account server) | Account management, App functionality | Optional |
+| Financial info → Other financial info | Collected, not shared (backup copy on our own account server) | App functionality | Optional |
 
 - Data encrypted in transit: **Yes**
-- Users can request deletion: **Yes** (in app, and https://sebranialhachmi.github.io/delete-account.html)
+- Users can request deletion: **Yes** (in app, and https://accounts.sebranov.com/delete)
 - Processed only on device (not "collected"): photos
 
 ## حاسبة البلوت: قيد الصكة · `com.bilalapps.baloot`
@@ -145,11 +145,11 @@ Scoring follows common Saudi rules. All data stays on your phone, no account nee
 
 - Store title (ar): **صيانة السيارة: مواعيد وتذكير** (28/30) · (en): **Car Care: Service Reminders** (27/30)
 - Category: **Auto & Vehicles** · Target age: **18 and over** · Appeals to children: No
-- Privacy policy: https://sebranialhachmi.github.io/privacy/car_care.html · Account deletion URL: https://sebranialhachmi.github.io/delete-account.html
+- Privacy policy: https://sebranialhachmi.github.io/privacy/car_care.html · Account deletion URL: https://accounts.sebranov.com/delete
 - Graphics: `store/assets/car_care/icon-512.png`, `feature-1024x500.jpg`, phone screenshots `phone-01..04.jpg`
 - Financial features declaration: My app does not provide financial features
 - Permissions shown on Play: notifications
-- Reviewer notes: The email account is optional and only used to back up and restore the user's car data (Supabase). Users can delete the account and its server data from inside the app (account page). Notifications are used for maintenance reminders.
+- Reviewer notes: The email account is optional and only used to back up and restore the user's car data (our own account server). Users can delete the account and its server data from inside the app (account page). Notifications are used for maintenance reminders.
 
 **Short description (ar)** (78/80): تابع الزيت والإطارات والفحص التقني والتأمين ورخصة السير، مع تذكير قبل كل موعد.
 
@@ -195,11 +195,11 @@ Default intervals are approximate. Check your car's manual and the official date
 | App activity → App interactions | Collected, shared (Google AdMob) | Advertising or marketing, Analytics | Required |
 | App info and performance → Crash logs, Diagnostics | Collected, shared (Google AdMob) | Analytics, Fraud prevention | Required |
 | Device or other IDs → Device or other IDs (advertising ID) | Collected, shared (Google AdMob) | Advertising or marketing, Analytics, Fraud prevention | Required |
-| Personal info → Email address | Collected, not shared (Supabase stores it for us) | Account management, App functionality | Optional |
-| App activity → Other user-generated content | Collected, not shared (backup copy on Supabase) | App functionality | Optional |
+| Personal info → Email address | Collected, not shared (stored on our own account server) | Account management, App functionality | Optional |
+| App activity → Other user-generated content | Collected, not shared (backup copy on our own account server) | App functionality | Optional |
 
 - Data encrypted in transit: **Yes**
-- Users can request deletion: **Yes** (in app, and https://sebranialhachmi.github.io/delete-account.html)
+- Users can request deletion: **Yes** (in app, and https://accounts.sebranov.com/delete)
 - Nothing else leaves the device.
 
 ## حاسبة الصكة لألعاب الورق · `com.bilalapps.cardscores`
