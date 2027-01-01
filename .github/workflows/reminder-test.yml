@@ -1,4 +1,5 @@
-# يجرب تذكيرات «مهامي» في كنّاش على محاكي أندرويد: يضيف مهمة بتذكير بعد دقيقتين وينتظر ظهور الإشعار فعلًا.
+# يجرب تذكيرات «مهامي» في كنّاش على محاكي أندرويد والتطبيق مغلق والشاشة مطفأة والهاتف في السكون العميق:
+# مهمة بتذكير بعد 3 دقائق، وننتظر ظهور الإشعار فعلًا.
 # أندرويد 14 مع إذن «المنبهات والتذكيرات» (توقيت دقيق)، وأندرويد 15 بدونه (غير دقيق)، وأندرويد 12.
 name: Reminder test
 
@@ -43,9 +44,11 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: تجهيز المكتبات
+      - name: بناء نسخة الاختبار
         working-directory: apps/kunnash
-        run: flutter pub get
+        run: |
+          flutter pub get
+          flutter build apk --debug --dart-define=SELFTEST_REMINDER=true
       - name: التذكير على المحاكي
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:

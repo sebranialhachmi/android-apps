@@ -28,6 +28,8 @@ class _RootPageState extends State<RootPage> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // بعد كل فتح نعيد جدولة تذكيرات المهام (مثلًا بعد تحديث التطبيق أو السماح بالتوقيت الدقيق).
+      widget.data.syncTaskReminders();
       final n = await widget.data.ensureSalary(DateTime.now());
       if (n > 0 && mounted) showSnack(context, tr('أضفت راتبك الشهري إلى رصيدك', 'Your monthly salary was added to your balance'));
     });

@@ -86,7 +86,8 @@ class Reminders {
       body: body,
       scheduledDate: tz.TZDateTime.from(at.toUtc(), tz.UTC),
       notificationDetails: const NotificationDetails(android: _channel),
-      androidScheduleMode: await canExact() ? AndroidScheduleMode.exactAllowWhileIdle : AndroidScheduleMode.inexactAllowWhileIdle,
+      // alarmClock: أقوى طريقة في أندرويد، تعمل والتطبيق مغلق والشاشة مطفأة، ولا تؤجلها أوضاع توفير البطارية.
+      androidScheduleMode: await canExact() ? AndroidScheduleMode.alarmClock : AndroidScheduleMode.inexactAllowWhileIdle,
     );
   }
 
