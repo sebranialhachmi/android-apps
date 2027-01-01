@@ -1,5 +1,5 @@
 name: cloud_sync
-description: "حساب بالإيميل وحفظ بيانات التطبيق على الخادم (Supabase)، مشترك بين التطبيقات."
+description: "حساب بالإيميل وحفظ بيانات التطبيق على الخادم (خادم Cloudflare على accounts.sebranov.com)، مشترك بين التطبيقات."
 publish_to: none
 version: 1.0.0
 
@@ -11,7 +11,8 @@ dependencies:
     sdk: flutter
   app_core:
     path: ../app_core
-  supabase_flutter: ^2.18.5
+  crypto: ^3.0.6
+  shared_preferences: ^2.5.6
 
 dev_dependencies:
   flutter_lints: ^6.0.0

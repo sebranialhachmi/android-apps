@@ -39,22 +39,11 @@ class _CloudAccountPageState extends State<CloudAccountPage> {
     super.dispose();
   }
 
-  String _msg(String e) {
-    final l = e.toLowerCase();
-    if (l.contains('invalid login')) return tr('الإيميل أو كلمة المرور غير صحيحة.', 'Wrong email or password.');
-    if (l.contains('already registered') || l.contains('already exists')) {
-      return tr('هذا الإيميل مسجّل من قبل. سجّل الدخول بدل إنشاء حساب.', 'This email is already registered. Sign in instead.');
-    }
-    if (l.contains('password should be')) return tr('كلمة المرور قصيرة: 8 أحرف على الأقل.', 'Password too short: at least 8 characters.');
-    if (l.contains('not confirmed')) return tr('أكّد إيميلك أولًا من الرسالة التي وصلتك.', 'Confirm your email first from the message you received.');
-    if (l.contains('rate limit')) return tr('محاولات كثيرة. حاول بعد قليل.', 'Too many attempts. Try again shortly.');
-    if (l.contains('socket') || l.contains('network') || l.contains('failed host')) return tr('لا يوجد إنترنت.', 'No internet connection.');
-    return e;
-  }
+  String _msg(String e) => accountErrorText(e);
 
   Future<void> _submit() async {
     final email = _email.text.trim();
-    // الحساب الجديد يحتاج 8 أحرف على الأقل. تسجيل الدخول يقبل 6 حتى لا يُقفل من سجّل قبل هذا التعديل.
+    // الحساب الجديد يحتاج 8 أحرف على الأقل.
     final minLen = _signUp ? 8 : 6;
     if (!email.contains('@') || _pass.text.length < minLen) {
       showSnack(context, tr('اكتب إيميلًا صحيحًا وكلمة مرور من $minLen أحرف على الأقل.', 'Enter a valid email and a password of $minLen+ characters.'));
@@ -63,14 +52,7 @@ class _CloudAccountPageState extends State<CloudAccountPage> {
     setState(() => _busy = true);
     final err = _signUp ? await c.signUp(email, _pass.text) : await c.signIn(email, _pass.text);
     if (!mounted) return;
-    if (err == 'confirm' || (err != null && err.toLowerCase().contains('not confirmed'))) {
-      setState(() => _busy = false);
-      // تسجيل دخول بإيميل لم يتأكد بعد: نعيد إرسال رابط التأكيد.
-      if (err != 'confirm') await c.resendLink(email);
-      if (!mounted) return;
-      final ok = await _waitForLink(email);
-      if (!ok || !mounted) return;
-    } else if (err != null) {
+    if (err != null) {
       setState(() => _busy = false);
       showSnack(context, _msg(err));
       return;
@@ -80,77 +62,46 @@ class _CloudAccountPageState extends State<CloudAccountPage> {
     if (mounted) setState(() => _busy = false);
   }
 
-  /// نافذة التأكيد: المستخدم يفتح الإيميل ويضغط الرابط، ثم يرجع ويضغط «أكّدت إيميلي».
-  Future<bool> _waitForLink(String email) async {
-    var busy = false;
-    String? error;
-    final ok = await showDialog<bool>(
+  /// نسيت كلمة المرور: نرسل رابطًا إلى الإيميل لاختيار كلمة جديدة.
+  Future<void> _forgot() async {
+    final email = _email.text.trim();
+    if (!email.contains('@')) {
+      showSnack(context, tr('اكتب إيميلك أولًا في الخانة.', 'Type your email in the box first.'));
+      return;
+    }
+    setState(() => _busy = true);
+    final err = await c.forgot(email);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (err != null) {
+      showSnack(context, _msg(err));
+      return;
+    }
+    await showDialog<void>(
       context: context,
-      barrierDismissible: false,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, set) => AlertDialog(
-          title: Text(tr('أكّد إيميلك', 'Confirm your email')),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(tr(
-                'أرسلنا رسالة إلى $email. افتحها واضغط الرابط الذي فيها، ثم ارجع هنا واضغط «أكّدت إيميلي». إن لم تجدها فابحث في الرسائل غير المرغوب فيها (Spam).',
-                'We sent a message to $email. Open it and tap the link inside, then come back and tap "I confirmed". If you can\'t find it, check your Spam folder.',
-              )),
-              if (error != null) ...[
-                const SizedBox(height: 10),
-                Text(error!, style: TextStyle(color: Theme.of(ctx).colorScheme.error, fontWeight: FontWeight.w600)),
-              ],
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TextButton(
-                  onPressed: busy
-                      ? null
-                      : () async {
-                          final e = await c.resendLink(email);
-                          if (ctx.mounted) set(() => error = e == null ? null : _msg(e));
-                          if (e == null && mounted) showSnack(context, tr('أرسلنا الرسالة من جديد', 'We sent the message again'));
-                        },
-                  child: Text(tr('لم تصلني الرسالة: أعد الإرسال', 'No message? Send again')),
-                ),
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(onPressed: busy ? null : () => Navigator.pop(ctx, false), child: Text(tr('لاحقًا', 'Later'))),
-            FilledButton(
-              onPressed: busy
-                  ? null
-                  : () async {
-                      set(() => busy = true);
-                      final e = await c.signIn(email, _pass.text);
-                      if (!ctx.mounted) return;
-                      if (e == null) {
-                        Navigator.pop(ctx, true);
-                      } else {
-                        set(() {
-                          busy = false;
-                          error = e.toLowerCase().contains('not confirmed')
-                              ? tr('لم يتأكد الإيميل بعد. اضغط الرابط في الرسالة أولًا.', 'Not confirmed yet. Tap the link in the message first.')
-                              : _msg(e);
-                        });
-                      }
-                    },
-              child: Text(tr('أكّدت إيميلي', 'I confirmed')),
-            ),
-          ],
-        ),
+      builder: (ctx) => AlertDialog(
+        title: Text(tr('تفقد إيميلك', 'Check your email')),
+        content: Text(tr(
+          'إن كان $email مسجّلًا عندنا فستصله رسالة فيها رابط لاختيار كلمة مرور جديدة، صالح لمدة ساعة. إن لم تجدها فابحث في الرسائل غير المرغوب فيها (Spam).',
+          'If $email has an account, it will get a link to choose a new password, valid for one hour. If you can\'t find it, check Spam.',
+        )),
+        actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('حسنًا', 'OK')))],
       ),
     );
-    if (ok == true && mounted) showSnack(context, tr('تم تأكيد إيميلك، حسابك جاهز.', 'Email confirmed, your account is ready.'));
-    return ok == true;
   }
 
   /// بعد الدخول: إن وُجدت نسخة في الحساب نسأل هل نسترجعها، وإلا نرفع بيانات الهاتف.
   Future<void> _afterSignIn() async {
     final local = widget.hasLocalData();
-    final remote = await c.fetch().catchError((_) => null);
+    (Map<String, dynamic>, DateTime)? remote;
+    try {
+      remote = await c.fetch();
+    } catch (e) {
+      // لم نستطع قراءة نسخة الحساب: لا نرفع فوقها حتى لا تضيع.
+      final code = e is CloudError ? e.code : await classifyError(e);
+      if (mounted) showSnack(context, _msg(code));
+      return;
+    }
     if (!mounted) return;
     if (remote == null) {
       if (local) await c.upload();
@@ -233,6 +184,11 @@ class _CloudAccountPageState extends State<CloudAccountPage> {
           label: _signUp ? tr('أنشئ الحساب', 'Create account') : tr('دخول', 'Sign in'),
           doneLabel: tr('تم', 'Done'),
         ),
+        if (!_signUp)
+          TextButton(
+            onPressed: _busy ? null : _forgot,
+            child: Text(tr('نسيت كلمة المرور', 'Forgot password')),
+          ),
         TextButton(
           onPressed: _busy ? null : () => setState(() => _signUp = !_signUp),
           child: Text(_signUp ? tr('عندي حساب: سجّل الدخول', 'I have an account: sign in') : tr('ليس عندي حساب: أنشئ واحدًا', 'No account? Create one')),
@@ -274,7 +230,7 @@ class _CloudAccountPageState extends State<CloudAccountPage> {
                   if (!ok) return;
                   final err = await c.restore();
                   if (mounted) {
-                    showSnack(context, err == null ? tr('استرجعنا بياناتك.', 'Restored.') : (err == 'empty' ? tr('لا توجد نسخة في الحساب بعد.', 'No copy in the account yet.') : _msg(err)));
+                    showSnack(context, err == null ? tr('استرجعنا بياناتك.', 'Restored.') : _msg(err));
                   }
                 },
           icon: const Icon(Icons.cloud_download_rounded),

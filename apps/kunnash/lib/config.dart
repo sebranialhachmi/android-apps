@@ -16,10 +16,3 @@ const appConfig = AppConfig(
   disclaimer: 'كنّاش دفتر لتنظيم مالك على جهازك فقط، ولا يتصل بأي بنك ولا ينقل أي أموال.',
   disclaimerEn: 'Kunnash is a notebook for your money on your phone only. It does not connect to any bank or move any money.',
 );
-
-/// خادم الحسابات (Supabase). المفتاح العام آمن للتطبيق، والحماية في قواعد قاعدة البيانات.
-/// إذا تُرك فارغًا يعمل التطبيق بلا حسابات.
-const supabaseUrl = 'https://ypdnvnhxasormgujzdmb.supabase.co';
-// مفتاح عام مخصص للتطبيقات (publishable)، وقواعد قاعدة البيانات هي التي تحمي البيانات.
-const supabaseAnonKey = 'sb_publishable_rOE4u8Rm7rLy0HiSf8Wvqw_op-H33pC';
-bool get cloudEnabled => supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty;

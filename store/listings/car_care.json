@@ -37,5 +37,5 @@
   "widget": false
  },
  "target_age": "18+",
- "notes": "The email account is optional and only used to back up and restore the user's car data (Supabase). Users can delete the account and its server data from inside the app (account page). Notifications are used for maintenance reminders."
+ "notes": "The email account is optional and only used to back up and restore the user's car data (our own account server). Users can delete the account and its server data from inside the app (account page). Notifications are used for maintenance reminders."
 }

@@ -1,125 +1,49 @@
-import 'dart:async';
-
+import 'package:cloud_sync/cloud_sync.dart';
 import 'package:flutter/foundation.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../config.dart';
 import 'app_data.dart';
 
-/// الحساب بالإيميل وحفظ البيانات على الخادم، حتى تبقى عند تغيير الهاتف.
-/// كل مستخدم له صف واحد في جدول kunnash_backups، وقواعد قاعدة البيانات تمنع غيره من قراءته.
-/// الصفحة التي تفتح بعد الضغط على رابط تأكيد الإيميل.
-const confirmedPage = 'https://sebranialhachmi.github.io/confirmed.html';
+export 'package:cloud_sync/cloud_sync.dart' show CloudError, accountErrorText, classifyError, deleteAccountPage;
 
+/// الحساب بالإيميل وحفظ بيانات كنّاش على خادم الحسابات (Cloudflare)، حتى تبقى عند تغيير الهاتف.
+/// طبقة رقيقة فوق CloudSync المشتركة مع بقية التطبيقات.
 class Cloud extends ChangeNotifier {
-  Cloud._();
+  Cloud._() {
+    _s.addListener(notifyListeners);
+  }
   static final Cloud instance = Cloud._();
 
-  bool _ready = false;
+  CloudSync get _s => CloudSync.instance;
   AppData? _data;
-  Timer? _debounce;
-  DateTime? lastSync;
-  bool syncing = false;
-  String? lastError;
 
-  bool get enabled => cloudEnabled && _ready;
-  SupabaseClient get _c => Supabase.instance.client;
-  User? get user => enabled ? _c.auth.currentUser : null;
-  bool get signedIn => user != null;
-  String? get email => user?.email;
+  bool get enabled => _s.enabled;
+  bool get signedIn => _s.signedIn;
+  String? get email => _s.email;
+  bool get syncing => _s.syncing;
+  DateTime? get lastSync => _s.lastSync;
 
   Future<void> init(AppData data) async {
     _data = data;
-    if (!cloudEnabled) return;
+    await _s.init(app: 'kunnash', exportData: data.exportMap, importData: data.importMap);
+    data.onSaved = _s.changed;
+  }
+
+  Future<String?> signUp(String email, String password) => _s.signUp(email, password);
+  Future<String?> signIn(String email, String password) => _s.signIn(email, password);
+  Future<String?> forgot(String email) => _s.forgot(email);
+  Future<void> signOut() => _s.signOut();
+  Future<String?> deleteAccount() => _s.deleteAccount();
+  Future<(Map<String, dynamic>, DateTime)?> fetch() => _s.fetch();
+  Future<String?> upload() => _s.upload();
+
+  Future<String?> restore() async {
+    final d = _data;
+    if (d == null) return 'unknown';
+    d.onSaved = null; // لا نرفع النسخة التي استرجعناها للتو
     try {
-      await Supabase.initialize(url: supabaseUrl, anonKey: supabaseAnonKey);
-      _ready = true;
-      data.onSaved = _scheduleUpload;
-      _c.auth.onAuthStateChange.listen((_) => notifyListeners());
-    } catch (e) {
-      debugPrint('cloud init failed: $e');
-    }
-  }
-
-  void _scheduleUpload() {
-    if (!signedIn) return;
-    _debounce?.cancel();
-    _debounce = Timer(const Duration(seconds: 3), () => upload());
-  }
-
-  /// يرجع null عند النجاح، أو رسالة الخطأ.
-  Future<String?> signUp(String email, String password) => _guard(() async {
-        final r = await _c.auth.signUp(email: email.trim(), password: password, emailRedirectTo: confirmedPage);
-        if (r.session == null) return 'confirm';
-        return null;
-      });
-
-  /// يرسل رسالة تأكيد الإيميل (الرابط) من جديد.
-  Future<String?> resendLink(String email) => _guard(() async {
-        await _c.auth.resend(type: OtpType.signup, email: email.trim(), emailRedirectTo: confirmedPage);
-        return null;
-      });
-
-  Future<String?> signIn(String email, String password) => _guard(() async {
-        await _c.auth.signInWithPassword(email: email.trim(), password: password);
-        return null;
-      });
-
-  Future<void> signOut() async {
-    _debounce?.cancel();
-    await _c.auth.signOut();
-    notifyListeners();
-  }
-
-  /// يحذف بيانات الحساب والحساب نفسه من الخادم (بيانات الهاتف تبقى).
-  Future<String?> deleteAccount() => _guard(() async {
-        await _c.rpc('delete_my_account');
-        await _c.auth.signOut();
-        return null;
-      });
-
-  /// النسخة المحفوظة في الحساب وتاريخها، أو null إن لم توجد.
-  Future<(Map<String, dynamic>, DateTime)?> fetch() async {
-    final row = await _c.from('kunnash_backups').select('data, updated_at').eq('user_id', user!.id).maybeSingle();
-    if (row == null) return null;
-    return (Map<String, dynamic>.from(row['data'] as Map), DateTime.parse(row['updated_at'] as String).toLocal());
-  }
-
-  Future<String?> upload() => _guard(() async {
-        final d = _data;
-        if (d == null || !signedIn) return null;
-        syncing = true;
-        notifyListeners();
-        await _c.from('kunnash_backups').upsert({
-          'user_id': user!.id,
-          'data': d.exportMap(),
-          'updated_at': DateTime.now().toUtc().toIso8601String(),
-        });
-        lastSync = DateTime.now();
-        return null;
-      });
-
-  Future<String?> restore() => _guard(() async {
-        final got = await fetch();
-        if (got == null) return 'empty';
-        _data!.onSaved = null; // لا نرفع النسخة التي استرجعناها للتو
-        await _data!.importMap(got.$1);
-        _data!.onSaved = _scheduleUpload;
-        lastSync = DateTime.now();
-        return null;
-      });
-
-  Future<String?> _guard(Future<String?> Function() f) async {
-    try {
-      lastError = null;
-      return await f();
-    } on AuthException catch (e) {
-      return lastError = e.message;
-    } catch (e) {
-      return lastError = e.toString();
+      return await _s.restore();
     } finally {
-      syncing = false;
-      notifyListeners();
+      d.onSaved = _s.changed;
     }
   }
 }

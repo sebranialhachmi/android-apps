@@ -1,0 +1,19 @@
+# خادم حسابات تطبيقات بلال. النشر: npx wrangler deploy (أو لصق dist/index.js في محرر Cloudflare).
+name = "accounts"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+routes = [{ pattern = "accounts.sebranov.com", custom_domain = true }]
+
+[vars]
+APP_URL = "https://accounts.sebranov.com"
+EMAIL_FROM = "noreply@mail.sebranov.com"
+EMAIL_FROM_NAME = "تطبيقات بلال"
+
+# قاعدة D1 المشتركة (حد 10 قواعد في الخطة المجانية). جداول هذا الخادم تبدأ بـ acct_.
+[[d1_databases]]
+binding = "DB"
+database_name = "zid-sale-scheduler"
+database_id = "3ee34b7c-7056-4f28-9a81-09226213d31b"
+
+# السر RESEND_API_KEY (لرسائل «نسيت كلمة المرور») يُضاف من لوحة Cloudflare: Settings > Variables and Secrets.
