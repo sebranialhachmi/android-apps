@@ -1,0 +1,154 @@
+== baloot (com.bilalapps.baloot)
+Performing Streamed Install
+Success
+RESULT baloot: RUNNING
+01-01 18:54:10.678   825  2801 E BackupHelper: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+01-01 18:54:15.557  1823  2775 E MendelPackageState: Caused by: com.google.android.gms.common.api.n: 29500: Empty (package not registered?) or malformed snapshot token for null: 
+01-01 18:54:16.616  1823  2775 E MendelPackageState: Caused by: com.google.android.gms.common.api.n: 29500: Empty (package not registered?) or malformed snapshot token for null: 
+01-01 18:54:18.572  3057  3072 E MendelPackageState: Caused by: agwa: 29500: Empty (package not registered?) or malformed snapshot token for null: 
+01-01 18:54:18.587  3057  3072 E AndroidFutures: Caused by: agwa: 29500: Empty (package not registered?) or malformed snapshot token for null: 
+01-01 18:54:18.609  3057  3072 E AndroidFutures: Caused by: agwa: 29500: Empty (package not registered?) or malformed snapshot token for null: 
+01-01 18:54:18.750  1823  2075 E MendelPackageState: Caused by: com.google.android.gms.common.api.n: 29500: Empty (package not registered?) or malformed snapshot token for null: 
+01-01 18:54:18.923  1823  2075 E MendelPackageState: Caused by: com.google.android.gms.common.api.n: 29500: Empty (package not registered?) or malformed snapshot token for null: 
+01-01 18:54:19.196  1823  2075 E MendelPackageState: Caused by: com.google.android.gms.common.api.n: 29500: Empty (package not registered?) or malformed snapshot token for null: 
+01-01 18:54:19.205  3740  4147 W PhenotypeFlagCommitter: Caused by: com.google.android.gms.common.api.ApiException: 29501: Stale snapshot for com.google.android.libraries.consentverifier#com.google.android.calendar(change count changed - expected 1  but was 0)
+01-01 18:54:19.237  1823  2074 E com.google.common.w.a.k: Caused by: com.google.android.gms.common.api.n: 29500: Empty (package not registered?) or malformed snapshot token for null: 
+01-01 18:54:19.237  1823  2074 E com.google.common.w.a.k: Caused by: com.google.android.gms.common.api.n: 29500: Empty (package not registered?) or malformed snapshot token for null: 
+01-01 18:54:19.237  1823  2074 E com.google.common.w.a.k: Caused by: com.google.android.gms.common.api.n: 29500: Empty (package not registered?) or malformed snapshot token for null: 
+01-01 18:54:19.237  1823  2074 E com.google.common.w.a.k: Caused by: com.google.android.gms.common.api.n: 29500: Empty (package not registered?) or malformed snapshot token for null: 
+01-01 18:54:19.237  1823  2074 E com.google.common.w.a.k: Caused by: com.google.android.gms.common.api.n: 29500: Empty (package not registered?) or malformed snapshot token for null: 
+01-01 18:54:19.237  1823  2074 E com.google.common.w.a.k: Caused by: com.google.android.gms.common.api.n: 29500: Empty (package not registered?) or malformed snapshot token for null: 
+01-01 18:54:19.237  1823  2074 E com.google.common.w.a.k: Caused by: com.google.android.gms.common.api.n: 29500: Empty (package not registered?) or malformed snapshot token for null: 
+01-01 18:54:19.237  1823  2074 E com.google.common.w.a.k: Caused by: com.google.android.gms.common.api.n: 29500: Empty (package not registered?) or malformed snapshot token for null: 
+01-01 18:54:19.239  1823  2074 E A       : Caused by: com.google.android.gms.common.api.n: 29500: Empty (package not registered?) or malformed snapshot token for null: 
+01-01 18:54:21.307  4311  4346 E AwarenessRouterSyncMgr: Caused by: java.lang.IllegalStateException: Account associated with identity was null
+01-01 18:54:22.268  4311  4497 W YouTubeMusic: Caused by: sgv: Precondition check failed.
+01-01 18:54:22.268  4311  4497 W YouTubeMusic: Caused by: byd
+01-01 18:54:23.067  1823  1823 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.p: errorCode: 65586, engine: 2
+01-01 18:54:23.067  1823  1823 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.l: errorCode: 401, engine: 2
+01-01 18:54:24.054  4311  4497 W YouTubeMusic: Caused by: sgv: Precondition check failed.
+== car_care (com.bilalapps.carcare)
+Performing Streamed Install
+Success
+RESULT car_care: RUNNING
+01-01 18:55:02.180  4994  5238 W YouTube : Caused by: ylz: Precondition check failed.
+01-01 18:55:02.180  4994  5238 W YouTube : Caused by: bsk
+01-01 18:55:15.542  1768  1779 D StrictMode: Caused by: java.lang.Throwable: Explicit termination method 'close' not called
+== card_scores (com.bilalapps.cardscores)
+Performing Streamed Install
+Success
+RESULT card_scores: RUNNING
+01-01 18:55:22.766  1823  1823 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.p: errorCode: 65586, engine: 2
+01-01 18:55:22.766  1823  1823 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.l: errorCode: 401, engine: 2
+01-01 18:55:23.224  1823  2060 E cr_CronetUrlRequestContext: Caused by: java.util.concurrent.TimeoutException
+01-01 18:55:23.225  1823  2061 E cr_CronetUrlRequestContext: Caused by: java.util.concurrent.TimeoutException
+01-01 18:55:23.297  7077  7189 E AwarenessRouterSyncMgr: Caused by: java.lang.IllegalStateException: Account associated with identity was null
+01-01 18:55:26.505  7077  7491 W YouTubeMusic: Caused by: sgv: Precondition check failed.
+01-01 18:55:26.505  7077  7491 W YouTubeMusic: Caused by: byd
+01-01 18:55:28.117  7077  7491 W YouTubeMusic: Caused by: sgv: Precondition check failed.
+01-01 18:55:28.117  7077  7491 W YouTubeMusic: Caused by: byd
+01-01 18:55:30.543  7077  7491 W YouTubeMusic: Caused by: sgv: Precondition check failed.
+01-01 18:55:30.543  7077  7491 W YouTubeMusic: Caused by: byd
+01-01 18:55:34.921  7077  7491 W YouTubeMusic: Caused by: sgv: Precondition check failed.
+01-01 18:55:34.921  7077  7491 W YouTubeMusic: Caused by: byd
+01-01 18:55:38.873  1823  2060 E cr_CronetUrlRequestContext: Caused by: java.util.concurrent.TimeoutException
+01-01 18:55:38.873  1823  2061 E cr_CronetUrlRequestContext: Caused by: java.util.concurrent.TimeoutException
+01-01 18:55:45.578  7077  7491 W YouTubeMusic: Caused by: sgv: Precondition check failed.
+01-01 18:55:45.578  7077  7491 W YouTubeMusic: Caused by: byd
+== countdown_days (com.bilalapps.countdown)
+Performing Streamed Install
+Success
+RESULT countdown_days: RUNNING
+01-01 18:56:12.088  7077  7491 W YouTubeMusic: Caused by: sgv: Precondition check failed.
+01-01 18:56:12.088  7077  7491 W YouTubeMusic: Caused by: byd
+01-01 18:56:22.799  1823  2060 E cr_CronetUrlRequestContext: Caused by: java.util.concurrent.TimeoutException
+01-01 18:56:22.799  1823  2061 E cr_CronetUrlRequestContext: Caused by: java.util.concurrent.TimeoutException
+== discount_calc (com.bilalapps.discount)
+Performing Streamed Install
+Success
+RESULT discount_calc: RUNNING
+01-01 18:56:27.159  1823  1823 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.p: errorCode: 65586, engine: 2
+01-01 18:56:27.159  1823  1823 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.l: errorCode: 401, engine: 2
+== domino (com.bilalapps.domino)
+Performing Streamed Install
+Success
+RESULT domino: RUNNING
+01-01 18:57:27.197  1823  2060 E cr_CronetUrlRequestContext: Caused by: java.util.concurrent.TimeoutException
+01-01 18:57:27.197  1823  2061 E cr_CronetUrlRequestContext: Caused by: java.util.concurrent.TimeoutException
+== grade_calc (com.bilalapps.gradecalc)
+Performing Streamed Install
+Success
+RESULT grade_calc: RUNNING
+== hadith_daily (com.bilalapps.hadith)
+Performing Streamed Install
+Success
+RESULT hadith_daily: RUNNING
+01-01 18:58:30.047  1823  1823 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.p: errorCode: 65586, engine: 2
+01-01 18:58:30.047  1823  1823 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.l: errorCode: 401, engine: 2
+== hijri_age (com.bilalapps.hijriage)
+Performing Streamed Install
+Success
+RESULT hijri_age: RUNNING
+== imsakiya (com.bilalapps.imsakiya)
+Performing Streamed Install
+Success
+RESULT imsakiya: RUNNING
+01-01 18:59:30.073  1823  2061 E cr_CronetUrlRequestContext: Caused by: java.util.concurrent.TimeoutException
+01-01 18:59:30.074  1823  2060 E cr_CronetUrlRequestContext: Caused by: java.util.concurrent.TimeoutException
+== jamiya (com.bilalapps.jamiya)
+Performing Streamed Install
+Success
+RESULT jamiya: RUNNING
+01-01 18:59:59.586  1768  1779 D StrictMode: Caused by: java.lang.Throwable: Explicit termination method 'close' not called
+== kunnash (com.bilalapps.kunnash)
+Performing Streamed Install
+Success
+RESULT kunnash: RUNNING
+== loan_calc (com.bilalapps.loancalc)
+Performing Streamed Install
+Success
+RESULT loan_calc: RUNNING
+== lucky_wheel (com.bilalapps.luckywheel)
+Performing Streamed Install
+Success
+RESULT lucky_wheel: RUNNING
+== qibla (com.bilalapps.qibla)
+Performing Streamed Install
+Success
+RESULT qibla: RUNNING
+== qr_scanner (com.bilalapps.qrscanner)
+Performing Streamed Install
+Success
+RESULT qr_scanner: RUNNING
+01-01 19:02:30.090  1823  1823 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.p: errorCode: 65586, engine: 2
+01-01 19:02:30.090  1823  1823 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.l: errorCode: 401, engine: 2
+== rakat_counter (com.bilalapps.rakat)
+Performing Streamed Install
+Success
+RESULT rakat_counter: RUNNING
+== saudi_calcs (com.bilalapps.saudicalc)
+Performing Streamed Install
+Success
+RESULT saudi_calcs: RUNNING
+01-01 19:03:30.133  1823  2060 E cr_CronetUrlRequestContext: Caused by: java.util.concurrent.TimeoutException
+01-01 19:03:30.133  1823  2061 E cr_CronetUrlRequestContext: Caused by: java.util.concurrent.TimeoutException
+== shift_calendar (com.bilalapps.shifts)
+Performing Streamed Install
+Success
+RESULT shift_calendar: RUNNING
+== tasbih (com.bilalapps.tasbih)
+Performing Streamed Install
+Success
+RESULT tasbih: RUNNING
+== toolbox (com.bilalapps.toolbox)
+Performing Streamed Install
+Success
+RESULT toolbox: RUNNING
+== unit_converter (com.bilalapps.units)
+Performing Streamed Install
+Success
+RESULT unit_converter: RUNNING
+== vat_calc (com.bilalapps.vat)
+Performing Streamed Install
+Success
+RESULT vat_calc: RUNNING
