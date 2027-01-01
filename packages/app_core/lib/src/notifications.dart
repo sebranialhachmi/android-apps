@@ -20,11 +20,14 @@ class Reminders {
       _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
 
   static const _channel = AndroidNotificationDetails(
-    'reminders',
+    // قناة جديدة بأعلى أهمية (لا يمكن رفع أهمية قناة بعد إنشائها، فغيّرنا اسمها).
+    'reminders_v2',
     'التذكيرات',
     channelDescription: 'تذكيرات المواعيد التي تضيفها في التطبيق',
-    importance: Importance.high,
-    priority: Priority.high,
+    importance: Importance.max,
+    priority: Priority.max,
+    category: AndroidNotificationCategory.reminder,
+    visibility: NotificationVisibility.public,
   );
 
   Future<void> init() async {
@@ -66,6 +69,16 @@ class Reminders {
       return await _android?.requestExactAlarmsPermission() ?? false;
     } catch (_) {
       return false;
+    }
+  }
+
+  /// عدد التذكيرات المجدولة في الهاتف الآن.
+  Future<int> pendingCount() async {
+    await init();
+    try {
+      return (await _plugin.pendingNotificationRequests()).length;
+    } catch (_) {
+      return -1;
     }
   }
 

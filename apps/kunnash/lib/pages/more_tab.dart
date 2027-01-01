@@ -357,6 +357,17 @@ class NotificationsPage extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
             children: [
               Card(
+                color: Theme.of(context).colorScheme.primaryContainer,
+                child: ListTile(
+                  leading: const Icon(Icons.notifications_active_rounded),
+                  title: Text(tr('ليصلك التذكير والتطبيق مغلق', 'Reminders with the app closed'), style: const TextStyle(fontWeight: FontWeight.w800)),
+                  subtitle: Text(tr('خطوات بأزرار تفتح إعدادات هاتفك مباشرة', 'Steps with buttons that open your phone settings')),
+                  trailing: const Icon(Icons.chevron_left_rounded),
+                  onTap: () => showReminderHelp(context),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Card(
                 child: Column(children: [
                   CoreSwitchTile(
                     value: d.notifMonthly,

@@ -25,6 +25,26 @@ class Battery {
     } catch (_) {}
   }
 
+  static Future<void> openAutostart() async {
+    try {
+      await _ch.invokeMethod('openAutostart');
+    } catch (_) {}
+  }
+
+  static Future<Map<String, Object?>> info() async {
+    try {
+      return Map<String, Object?>.from(await _ch.invokeMethod<Map>('info') ?? const {});
+    } catch (_) {
+      return const {};
+    }
+  }
+
+  /// هواتف تمنع التطبيق المغلق من التشغيل حتى يُسمح له يدويًا.
+  static Future<bool> needsAutostart() async {
+    final m = await manufacturer();
+    return ['honor', 'huawei', 'xiaomi', 'redmi', 'poco', 'oppo', 'realme', 'oneplus', 'vivo'].any(m.contains);
+  }
+
   static Future<String> manufacturer() async {
     try {
       return (await _ch.invokeMethod<String>('manufacturer') ?? '').toLowerCase();

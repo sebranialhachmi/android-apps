@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import '../data/app_data.dart';
 import '../data/battery.dart';
 import '../data/tasks.dart';
+import 'reminder_setup.dart';
 import 'ui.dart';
 
 const tasksColor = Color(0xFF3B5BDB);
@@ -617,7 +618,7 @@ Future<void> _afterReminderSaved(BuildContext context, AppData d, TaskItem t) as
     }
   }
   if (!context.mounted) return;
-  if (!store.getBool('asked_battery') && !await Battery.unrestricted() && context.mounted) {
+  if (!store.getBool('asked_battery') && (!await Battery.unrestricted() || await Battery.needsAutostart()) && context.mounted) {
     await store.setBool('asked_battery', true);
     if (context.mounted) await showReminderHelp(context);
   }
@@ -634,69 +635,6 @@ Future<void> _afterReminderSaved(BuildContext context, AppData d, TaskItem t) as
 
 
 
-/// شرح ما يجعل التذكير يصل والتطبيق مغلق، مع أزرار تفتح الإعدادات المناسبة.
-Future<void> showReminderHelp(BuildContext context) async {
-  final maker = await Battery.manufacturer();
-  final unrestricted = await Battery.unrestricted();
-  final exact = await Reminders.instance.canExact();
-  final notif = await Reminders.instance.enabled();
-  if (!context.mounted) return;
-  final honor = maker.contains('honor') || maker.contains('huawei');
-  final xiaomi = maker.contains('xiaomi') || maker.contains('redmi') || maker.contains('poco');
-  final oppo = maker.contains('oppo') || maker.contains('realme') || maker.contains('oneplus') || maker.contains('vivo');
-  final extra = honor
-      ? tr('في هاتفك (هونر/هواوي): الإعدادات ← التطبيقات ← تشغيل التطبيقات ← كنّاش ← «إدارة يدوية» وفعّل الثلاثة: التشغيل التلقائي، والتشغيل الثانوي، والتشغيل في الخلفية.',
-          'On your phone (Honor/Huawei): Settings → Apps → App launch → Kunnash → Manage manually, and turn on all three.')
-      : xiaomi
-          ? tr('في هاتفك (شاومي): معلومات التطبيق ← توفير البطارية ← «بلا قيود»، وفعّل «التشغيل التلقائي».',
-              'On your phone (Xiaomi): App info → Battery saver → No restrictions, and turn on Autostart.')
-          : oppo
-              ? tr('في هاتفك: معلومات التطبيق ← البطارية ← اسمح بالنشاط في الخلفية والتشغيل التلقائي.',
-                  'On your phone: App info → Battery → allow background activity and auto launch.')
-              : tr('اختر كنّاش في قائمة البطارية ثم «غير مقيّد» أو «عدم التحسين».', 'Pick Kunnash in the battery list, then Unrestricted / Don\'t optimize.');
-  Widget row(bool ok, String text) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(ok ? Icons.check_circle_rounded : Icons.error_rounded, size: 20, color: ok ? const Color(0xFF2F9E44) : const Color(0xFFE8590C)),
-          const SizedBox(width: 8),
-          Expanded(child: Text(text)),
-        ]),
-      );
-  await showDialog<void>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      title: Text(tr('ليصلك التذكير والتطبيق مغلق', 'Get reminders with the app closed')),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            row(notif, tr('الإشعارات مسموحة', 'Notifications allowed')),
-            row(exact, tr('«المنبهات والتذكيرات» مسموحة', '"Alarms & reminders" allowed')),
-            row(unrestricted, tr('البطارية: كنّاش غير مقيّد', 'Battery: Kunnash unrestricted')),
-            const SizedBox(height: 8),
-            Text(tr('بعض الهواتف تؤخر تذكيرات التطبيق المغلق حتى تفتحه. اسمح لكنّاش بالعمل في الخلفية مرة واحدة:', 'Some phones hold reminders of a closed app until you open it. Allow Kunnash to run in the background once:')),
-            const SizedBox(height: 6),
-            Text(extra, style: const TextStyle(fontWeight: FontWeight.w700)),
-          ],
-        ),
-      ),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('لاحقًا', 'Later'))),
-        if (!exact)
-          TextButton(
-            onPressed: () => Reminders.instance.requestExactPermission(),
-            child: Text(tr('المنبهات', 'Alarms')),
-          ),
-        TextButton(
-          onPressed: () => Battery.openAppSettings(),
-          child: Text(tr('معلومات التطبيق', 'App info')),
-        ),
-        FilledButton(
-          onPressed: () => Battery.openBatterySettings(),
-          child: Text(tr('إعدادات البطارية', 'Battery settings')),
-        ),
-      ],
-    ),
-  );
-}
+/// شرح ما يجعل التذكير يصل والتطبيق مغلق: صفحة خطوات بأزرار تفتح الإعدادات المناسبة.
+Future<void> showReminderHelp(BuildContext context) =>
+    Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const ReminderSetupPage()));
