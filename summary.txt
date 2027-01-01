@@ -1,0 +1,143 @@
+== baloot (com.bilalapps.baloot)
+Performing Streamed Install
+Success
+RESULT baloot: RUNNING
+01-01 18:54:22.523  2700  2918 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+01-01 18:54:23.421  4905  4905 I ilalapps.baloo: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.baloot-mnbETBQI5WudeFgT9TTtxw==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.baloot-mnbETBQI5WudeFgT9TTtxw==/lib/x86_64, /data/app/com.bilalapps.baloot-mnbETBQI5WudeFgT9TTtxw==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 18:54:23.423  4905  4905 I ilalapps.baloo: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.baloot-mnbETBQI5WudeFgT9TTtxw==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.baloot-mnbETBQI5WudeFgT9TTtxw==/lib/x86_64, /data/app/com.bilalapps.baloot-mnbETBQI5WudeFgT9TTtxw==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 18:54:23.981  4608  4958 E YouTube : Caused by: java.util.concurrent.ExecutionException: xpy: Precondition check failed.
+01-01 18:54:23.981  4608  4958 E YouTube : Caused by: xpy: Precondition check failed.
+01-01 18:54:23.981  4608  4958 E YouTube : Caused by: boa
+== car_care (com.bilalapps.carcare)
+Performing Streamed Install
+Success
+RESULT car_care: RUNNING
+01-01 18:55:07.868  5690  5690 I lalapps.carcar: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.carcare-fvyYXdJ3tOJMkqU9SczigA==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.carcare-fvyYXdJ3tOJMkqU9SczigA==/lib/x86_64, /data/app/com.bilalapps.carcare-fvyYXdJ3tOJMkqU9SczigA==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 18:55:07.870  5690  5690 I lalapps.carcar: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.carcare-fvyYXdJ3tOJMkqU9SczigA==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.carcare-fvyYXdJ3tOJMkqU9SczigA==/lib/x86_64, /data/app/com.bilalapps.carcare-fvyYXdJ3tOJMkqU9SczigA==/base.apk!/lib/x86_64, /system/lib64]]
+== card_scores (com.bilalapps.cardscores)
+Performing Streamed Install
+Success
+RESULT card_scores: RUNNING
+01-01 18:55:46.693  6096  6096 I apps.cardscore: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.cardscores-gZTo1RbwRNVzkpKqNwg-aQ==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.cardscores-gZTo1RbwRNVzkpKqNwg-aQ==/lib/x86_64, /data/app/com.bilalapps.cardscores-gZTo1RbwRNVzkpKqNwg-aQ==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 18:55:46.694  6096  6096 I apps.cardscore: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.cardscores-gZTo1RbwRNVzkpKqNwg-aQ==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.cardscores-gZTo1RbwRNVzkpKqNwg-aQ==/lib/x86_64, /data/app/com.bilalapps.cardscores-gZTo1RbwRNVzkpKqNwg-aQ==/base.apk!/lib/x86_64, /system/lib64]]
+== countdown_days (com.bilalapps.countdown)
+Performing Streamed Install
+Success
+RESULT countdown_days: RUNNING
+01-01 18:56:26.377  6435  6435 I lapps.countdow: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.countdown-_X-VRbshnSfj5voWMQBU9A==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.countdown-_X-VRbshnSfj5voWMQBU9A==/lib/x86_64, /data/app/com.bilalapps.countdown-_X-VRbshnSfj5voWMQBU9A==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 18:56:26.378  6435  6435 I lapps.countdow: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.countdown-_X-VRbshnSfj5voWMQBU9A==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.countdown-_X-VRbshnSfj5voWMQBU9A==/lib/x86_64, /data/app/com.bilalapps.countdown-_X-VRbshnSfj5voWMQBU9A==/base.apk!/lib/x86_64, /system/lib64]]
+== discount_calc (com.bilalapps.discount)
+Performing Streamed Install
+Success
+RESULT discount_calc: RUNNING
+01-01 18:57:05.198  6786  6786 I alapps.discoun: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.discount-4zZWbzu7JPfQ4ugLRQ3yDg==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.discount-4zZWbzu7JPfQ4ugLRQ3yDg==/lib/x86_64, /data/app/com.bilalapps.discount-4zZWbzu7JPfQ4ugLRQ3yDg==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 18:57:05.200  6786  6786 I alapps.discoun: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.discount-4zZWbzu7JPfQ4ugLRQ3yDg==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.discount-4zZWbzu7JPfQ4ugLRQ3yDg==/lib/x86_64, /data/app/com.bilalapps.discount-4zZWbzu7JPfQ4ugLRQ3yDg==/base.apk!/lib/x86_64, /system/lib64]]
+== domino (com.bilalapps.domino)
+Performing Streamed Install
+Success
+RESULT domino: RUNNING
+01-01 18:57:44.015  7125  7125 I ilalapps.domin: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.domino-7I-FyLravrj6VhZojNBTAw==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.domino-7I-FyLravrj6VhZojNBTAw==/lib/x86_64, /data/app/com.bilalapps.domino-7I-FyLravrj6VhZojNBTAw==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 18:57:44.016  7125  7125 I ilalapps.domin: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.domino-7I-FyLravrj6VhZojNBTAw==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.domino-7I-FyLravrj6VhZojNBTAw==/lib/x86_64, /data/app/com.bilalapps.domino-7I-FyLravrj6VhZojNBTAw==/base.apk!/lib/x86_64, /system/lib64]]
+== grade_calc (com.bilalapps.gradecalc)
+Performing Streamed Install
+Success
+RESULT grade_calc: RUNNING
+01-01 18:58:23.049  7479  7479 I lapps.gradecal: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.gradecalc-sACag400r4ROD7mqHE1yZw==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.gradecalc-sACag400r4ROD7mqHE1yZw==/lib/x86_64, /data/app/com.bilalapps.gradecalc-sACag400r4ROD7mqHE1yZw==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 18:58:23.050  7479  7479 I lapps.gradecal: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.gradecalc-sACag400r4ROD7mqHE1yZw==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.gradecalc-sACag400r4ROD7mqHE1yZw==/lib/x86_64, /data/app/com.bilalapps.gradecalc-sACag400r4ROD7mqHE1yZw==/base.apk!/lib/x86_64, /system/lib64]]
+== hadith_daily (com.bilalapps.hadith)
+Performing Streamed Install
+Success
+RESULT hadith_daily: RUNNING
+01-01 18:59:02.109  7831  7831 I ilalapps.hadit: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.hadith-IK7N_Ujb1GTVwo6dn0g21w==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.hadith-IK7N_Ujb1GTVwo6dn0g21w==/lib/x86_64, /data/app/com.bilalapps.hadith-IK7N_Ujb1GTVwo6dn0g21w==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 18:59:02.111  7831  7831 I ilalapps.hadit: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.hadith-IK7N_Ujb1GTVwo6dn0g21w==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.hadith-IK7N_Ujb1GTVwo6dn0g21w==/lib/x86_64, /data/app/com.bilalapps.hadith-IK7N_Ujb1GTVwo6dn0g21w==/base.apk!/lib/x86_64, /system/lib64]]
+== hijri_age (com.bilalapps.hijriage)
+Performing Streamed Install
+Success
+RESULT hijri_age: RUNNING
+01-01 18:59:41.344  8208  8208 I alapps.hijriag: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.hijriage-ymvGYtPJsK_F8BrxvKOYhA==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.hijriage-ymvGYtPJsK_F8BrxvKOYhA==/lib/x86_64, /data/app/com.bilalapps.hijriage-ymvGYtPJsK_F8BrxvKOYhA==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 18:59:41.345  8208  8208 I alapps.hijriag: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.hijriage-ymvGYtPJsK_F8BrxvKOYhA==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.hijriage-ymvGYtPJsK_F8BrxvKOYhA==/lib/x86_64, /data/app/com.bilalapps.hijriage-ymvGYtPJsK_F8BrxvKOYhA==/base.apk!/lib/x86_64, /system/lib64]]
+== imsakiya (com.bilalapps.imsakiya)
+Performing Streamed Install
+Success
+RESULT imsakiya: RUNNING
+01-01 19:00:21.674  8571  8571 I alapps.imsakiy: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.imsakiya-X7ON5BkIi8b2B89hm8PKpw==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.imsakiya-X7ON5BkIi8b2B89hm8PKpw==/lib/x86_64, /data/app/com.bilalapps.imsakiya-X7ON5BkIi8b2B89hm8PKpw==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 19:00:21.675  8571  8571 I alapps.imsakiy: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.imsakiya-X7ON5BkIi8b2B89hm8PKpw==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.imsakiya-X7ON5BkIi8b2B89hm8PKpw==/lib/x86_64, /data/app/com.bilalapps.imsakiya-X7ON5BkIi8b2B89hm8PKpw==/base.apk!/lib/x86_64, /system/lib64]]
+== jamiya (com.bilalapps.jamiya)
+Performing Streamed Install
+Success
+RESULT jamiya: RUNNING
+01-01 19:01:01.137  8930  8930 I ilalapps.jamiy: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.jamiya-LJw5O7GglUPBf68mF7qqDQ==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.jamiya-LJw5O7GglUPBf68mF7qqDQ==/lib/x86_64, /data/app/com.bilalapps.jamiya-LJw5O7GglUPBf68mF7qqDQ==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 19:01:01.138  8930  8930 I ilalapps.jamiy: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.jamiya-LJw5O7GglUPBf68mF7qqDQ==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.jamiya-LJw5O7GglUPBf68mF7qqDQ==/lib/x86_64, /data/app/com.bilalapps.jamiya-LJw5O7GglUPBf68mF7qqDQ==/base.apk!/lib/x86_64, /system/lib64]]
+== kunnash (com.bilalapps.kunnash)
+Performing Streamed Install
+Success
+RESULT kunnash: RUNNING
+01-01 19:01:40.286  9276  9276 I lalapps.kunnas: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.kunnash-ONx2WQUb_wlJNsCQQdxQTg==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.kunnash-ONx2WQUb_wlJNsCQQdxQTg==/lib/x86_64, /data/app/com.bilalapps.kunnash-ONx2WQUb_wlJNsCQQdxQTg==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 19:01:40.287  9276  9276 I lalapps.kunnas: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.kunnash-ONx2WQUb_wlJNsCQQdxQTg==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.kunnash-ONx2WQUb_wlJNsCQQdxQTg==/lib/x86_64, /data/app/com.bilalapps.kunnash-ONx2WQUb_wlJNsCQQdxQTg==/base.apk!/lib/x86_64, /system/lib64]]
+== loan_calc (com.bilalapps.loancalc)
+Performing Streamed Install
+Success
+RESULT loan_calc: RUNNING
+01-01 19:02:19.290  9632  9632 I alapps.loancal: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.loancalc-fGDX8Ay0XBnURf8qgSitTQ==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.loancalc-fGDX8Ay0XBnURf8qgSitTQ==/lib/x86_64, /data/app/com.bilalapps.loancalc-fGDX8Ay0XBnURf8qgSitTQ==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 19:02:19.291  9632  9632 I alapps.loancal: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.loancalc-fGDX8Ay0XBnURf8qgSitTQ==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.loancalc-fGDX8Ay0XBnURf8qgSitTQ==/lib/x86_64, /data/app/com.bilalapps.loancalc-fGDX8Ay0XBnURf8qgSitTQ==/base.apk!/lib/x86_64, /system/lib64]]
+== lucky_wheel (com.bilalapps.luckywheel)
+Performing Streamed Install
+Success
+RESULT lucky_wheel: RUNNING
+01-01 19:02:58.072  9970  9970 I apps.luckywhee: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.luckywheel-XIEaWHEWQurnoUoRIP-2Eg==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.luckywheel-XIEaWHEWQurnoUoRIP-2Eg==/lib/x86_64, /data/app/com.bilalapps.luckywheel-XIEaWHEWQurnoUoRIP-2Eg==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 19:02:58.074  9970  9970 I apps.luckywhee: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.luckywheel-XIEaWHEWQurnoUoRIP-2Eg==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.luckywheel-XIEaWHEWQurnoUoRIP-2Eg==/lib/x86_64, /data/app/com.bilalapps.luckywheel-XIEaWHEWQurnoUoRIP-2Eg==/base.apk!/lib/x86_64, /system/lib64]]
+== qibla (com.bilalapps.qibla)
+Performing Streamed Install
+Success
+RESULT qibla: RUNNING
+01-01 19:03:37.062 10319 10319 I bilalapps.qibl: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.qibla-NaaU9G980rFMx4oB7bgluQ==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.qibla-NaaU9G980rFMx4oB7bgluQ==/lib/x86_64, /data/app/com.bilalapps.qibla-NaaU9G980rFMx4oB7bgluQ==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 19:03:37.063 10319 10319 I bilalapps.qibl: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.qibla-NaaU9G980rFMx4oB7bgluQ==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.qibla-NaaU9G980rFMx4oB7bgluQ==/lib/x86_64, /data/app/com.bilalapps.qibla-NaaU9G980rFMx4oB7bgluQ==/base.apk!/lib/x86_64, /system/lib64]]
+== qr_scanner (com.bilalapps.qrscanner)
+Performing Streamed Install
+Success
+RESULT qr_scanner: RUNNING
+01-01 19:04:17.873  2700  3279 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+01-01 19:04:18.127 10684 10684 I lapps.qrscanne: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.qrscanner-paTZAxgFC9YwpyI14vnGFw==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.qrscanner-paTZAxgFC9YwpyI14vnGFw==/lib/x86_64, /data/app/com.bilalapps.qrscanner-paTZAxgFC9YwpyI14vnGFw==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 19:04:18.129 10684 10684 I lapps.qrscanne: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.qrscanner-paTZAxgFC9YwpyI14vnGFw==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.qrscanner-paTZAxgFC9YwpyI14vnGFw==/lib/x86_64, /data/app/com.bilalapps.qrscanner-paTZAxgFC9YwpyI14vnGFw==/base.apk!/lib/x86_64, /system/lib64]]
+== rakat_counter (com.bilalapps.rakat)
+Performing Streamed Install
+Success
+RESULT rakat_counter: RUNNING
+01-01 19:04:57.212 11062 11062 I bilalapps.raka: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.rakat-Yd7tCI7sD3vi2JO11yFfQQ==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.rakat-Yd7tCI7sD3vi2JO11yFfQQ==/lib/x86_64, /data/app/com.bilalapps.rakat-Yd7tCI7sD3vi2JO11yFfQQ==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 19:04:57.213 11062 11062 I bilalapps.raka: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.rakat-Yd7tCI7sD3vi2JO11yFfQQ==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.rakat-Yd7tCI7sD3vi2JO11yFfQQ==/lib/x86_64, /data/app/com.bilalapps.rakat-Yd7tCI7sD3vi2JO11yFfQQ==/base.apk!/lib/x86_64, /system/lib64]]
+== saudi_calcs (com.bilalapps.saudicalc)
+Performing Streamed Install
+Success
+RESULT saudi_calcs: RUNNING
+01-01 19:05:36.020 11410 11410 I lapps.saudical: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.saudicalc-2AvJRQimxzDWb5XNw9x16g==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.saudicalc-2AvJRQimxzDWb5XNw9x16g==/lib/x86_64, /data/app/com.bilalapps.saudicalc-2AvJRQimxzDWb5XNw9x16g==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 19:05:36.021 11410 11410 I lapps.saudical: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.saudicalc-2AvJRQimxzDWb5XNw9x16g==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.saudicalc-2AvJRQimxzDWb5XNw9x16g==/lib/x86_64, /data/app/com.bilalapps.saudicalc-2AvJRQimxzDWb5XNw9x16g==/base.apk!/lib/x86_64, /system/lib64]]
+== shift_calendar (com.bilalapps.shifts)
+Performing Streamed Install
+Success
+RESULT shift_calendar: RUNNING
+01-01 19:06:16.224 11759 11759 I ilalapps.shift: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.shifts-ldr8EYXF7yzEG2W6HbCTig==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.shifts-ldr8EYXF7yzEG2W6HbCTig==/lib/x86_64, /data/app/com.bilalapps.shifts-ldr8EYXF7yzEG2W6HbCTig==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 19:06:16.225 11759 11759 I ilalapps.shift: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.shifts-ldr8EYXF7yzEG2W6HbCTig==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.shifts-ldr8EYXF7yzEG2W6HbCTig==/lib/x86_64, /data/app/com.bilalapps.shifts-ldr8EYXF7yzEG2W6HbCTig==/base.apk!/lib/x86_64, /system/lib64]]
+== tasbih (com.bilalapps.tasbih)
+Performing Streamed Install
+Success
+RESULT tasbih: RUNNING
+01-01 19:06:55.218 12088 12088 I ilalapps.tasbi: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.tasbih-SXrnquaojRtsvdJ78gYnaA==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.tasbih-SXrnquaojRtsvdJ78gYnaA==/lib/x86_64, /data/app/com.bilalapps.tasbih-SXrnquaojRtsvdJ78gYnaA==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 19:06:55.219 12088 12088 I ilalapps.tasbi: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.tasbih-SXrnquaojRtsvdJ78gYnaA==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.tasbih-SXrnquaojRtsvdJ78gYnaA==/lib/x86_64, /data/app/com.bilalapps.tasbih-SXrnquaojRtsvdJ78gYnaA==/base.apk!/lib/x86_64, /system/lib64]]
+== toolbox (com.bilalapps.toolbox)
+Performing Streamed Install
+Success
+RESULT toolbox: RUNNING
+01-01 19:07:34.158 12443 12443 I lalapps.toolbo: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.toolbox-64VmHK-wRpXFIMENkM_YQQ==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.toolbox-64VmHK-wRpXFIMENkM_YQQ==/lib/x86_64, /data/app/com.bilalapps.toolbox-64VmHK-wRpXFIMENkM_YQQ==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 19:07:34.160 12443 12443 I lalapps.toolbo: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.toolbox-64VmHK-wRpXFIMENkM_YQQ==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.toolbox-64VmHK-wRpXFIMENkM_YQQ==/lib/x86_64, /data/app/com.bilalapps.toolbox-64VmHK-wRpXFIMENkM_YQQ==/base.apk!/lib/x86_64, /system/lib64]]
+== unit_converter (com.bilalapps.units)
+Performing Streamed Install
+Success
+RESULT unit_converter: RUNNING
+01-01 19:08:13.206 12794 12794 I bilalapps.unit: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.units-3AADZroehJqal3Ibf87keQ==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.units-3AADZroehJqal3Ibf87keQ==/lib/x86_64, /data/app/com.bilalapps.units-3AADZroehJqal3Ibf87keQ==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 19:08:13.208 12794 12794 I bilalapps.unit: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.units-3AADZroehJqal3Ibf87keQ==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.units-3AADZroehJqal3Ibf87keQ==/lib/x86_64, /data/app/com.bilalapps.units-3AADZroehJqal3Ibf87keQ==/base.apk!/lib/x86_64, /system/lib64]]
+== vat_calc (com.bilalapps.vat)
+Performing Streamed Install
+Success
+RESULT vat_calc: RUNNING
+01-01 19:08:52.079 13141 13141 I m.bilalapps.va: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.vat-j2BmTaOSLjO-rg7vZGT8Ig==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.vat-j2BmTaOSLjO-rg7vZGT8Ig==/lib/x86_64, /data/app/com.bilalapps.vat-j2BmTaOSLjO-rg7vZGT8Ig==/base.apk!/lib/x86_64, /system/lib64]]
+01-01 19:08:52.081 13141 13141 I m.bilalapps.va: Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.window.sidecar.SidecarInterface$SidecarCallback" on path: DexPathList[[zip file "/data/app/com.bilalapps.vat-j2BmTaOSLjO-rg7vZGT8Ig==/base.apk"],nativeLibraryDirectories=[/data/app/com.bilalapps.vat-j2BmTaOSLjO-rg7vZGT8Ig==/lib/x86_64, /data/app/com.bilalapps.vat-j2BmTaOSLjO-rg7vZGT8Ig==/base.apk!/lib/x86_64, /system/lib64]]
