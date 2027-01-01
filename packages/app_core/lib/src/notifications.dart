@@ -4,14 +4,20 @@ import 'package:timezone/timezone.dart' as tz;
 
 /// تذكيرات محلية على الجهاز (بدون إنترنت).
 ///
-/// نستعمل التوقيت غير الدقيق (inexact) عمدًا: لا يحتاج صلاحية المنبهات
-/// الدقيقة التي تقيّدها Google Play، والتذكير قد يتأخر دقائق قليلة فقط.
+/// التوقيت دقيق (exact) إذا سمح المستخدم بـ«المنبهات والتذكيرات» للتطبيق
+/// (التطبيقات التي تعلن SCHEDULE_EXACT_ALARM فقط)، وإلا غير دقيق وقد يتأخر قليلًا.
 class Reminders {
   Reminders._();
   static final Reminders instance = Reminders._();
 
   final _plugin = FlutterLocalNotificationsPlugin();
   bool _ready = false;
+
+  /// أيقونة الإشعار الصغيرة. التطبيق الذي عنده أيقونة بيضاء خاصة يغيّرها قبل أول استعمال.
+  static String smallIcon = '@mipmap/ic_launcher';
+
+  AndroidFlutterLocalNotificationsPlugin? get _android =>
+      _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
 
   static const _channel = AndroidNotificationDetails(
     'reminders',
@@ -25,7 +31,7 @@ class Reminders {
     if (_ready) return;
     tzdata.initializeTimeZones();
     await _plugin.initialize(
-      settings: const InitializationSettings(android: AndroidInitializationSettings('@mipmap/ic_launcher')),
+      settings: InitializationSettings(android: AndroidInitializationSettings(smallIcon)),
     );
     _ready = true;
   }
@@ -34,8 +40,40 @@ class Reminders {
   /// أول تذكير، وليس عند فتح التطبيق.
   Future<bool> requestPermission() async {
     await init();
-    final android = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
-    return await android?.requestNotificationsPermission() ?? true;
+    return await _android?.requestNotificationsPermission() ?? true;
+  }
+
+  /// هل الإشعارات مسموحة لهذا التطبيق الآن؟
+  Future<bool> enabled() async {
+    await init();
+    return await _android?.areNotificationsEnabled() ?? true;
+  }
+
+  /// هل يمكن جدولة تذكير في دقيقته بالضبط؟ (أندرويد 12 فأحدث يحتاج إذن «المنبهات والتذكيرات»).
+  Future<bool> canExact() async {
+    await init();
+    try {
+      return await _android?.canScheduleExactNotifications() ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// يفتح صفحة «المنبهات والتذكيرات» في إعدادات الهاتف لهذا التطبيق.
+  Future<bool> requestExactPermission() async {
+    await init();
+    try {
+      return await _android?.requestExactAlarmsPermission() ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// أرقام الإشعارات الظاهرة الآن (للاختبارات).
+  Future<List<int>> activeIds() async {
+    await init();
+    final list = await _android?.getActiveNotifications() ?? const [];
+    return [for (final n in list) if (n.id != null) n.id!];
   }
 
   /// يجدول تذكيرًا في وقت محدد. إذا كان الوقت قد مضى لا يفعل شيئًا.
@@ -48,7 +86,7 @@ class Reminders {
       body: body,
       scheduledDate: tz.TZDateTime.from(at.toUtc(), tz.UTC),
       notificationDetails: const NotificationDetails(android: _channel),
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      androidScheduleMode: await canExact() ? AndroidScheduleMode.exactAllowWhileIdle : AndroidScheduleMode.inexactAllowWhileIdle,
     );
   }
 

@@ -389,7 +389,9 @@ Future<void> showTaskSheet(BuildContext context, AppData d, {TaskItem? edit, Dat
   var repeat = edit?.repeat ?? TaskRepeat.none;
   var every = edit?.every ?? 1;
   var remind = edit?.remind ?? false;
-  var time = edit?.timeMin ?? 9 * 60;
+  // الساعة الافتراضية: بعد ساعة من الآن (مقرّبة إلى 5 دقائق)، حتى لا يقع التذكير في وقت مضى.
+  final soon = DateTime.now().add(const Duration(minutes: 64));
+  var time = edit?.timeMin ?? (soon.day == DateTime.now().day ? soon.hour * 60 + soon.minute ~/ 5 * 5 : 23 * 60 + 55);
   final saved = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
@@ -509,6 +511,14 @@ Future<void> showTaskSheet(BuildContext context, AppData d, {TaskItem? edit, Dat
                       if (p != null) set(() => time = p.hour * 60 + p.minute);
                     },
                   ),
+                if (remind && _firstReminder(start, repeat, every, time) == null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Text(
+                      tr('هذه الساعة مضت اليوم، فلن يصلك تذكير. اختر ساعة لاحقة.', 'This time has already passed today, so no reminder will come. Pick a later time.'),
+                      style: TextStyle(color: Theme.of(ctx).colorScheme.error, fontWeight: FontWeight.w700),
+                    ),
+                  ),
                 TextField(
                   controller: note,
                   maxLines: 2,
@@ -554,6 +564,57 @@ Future<void> showTaskSheet(BuildContext context, AppData d, {TaskItem? edit, Dat
     ..every = repeat == TaskRepeat.none ? 1 : every
     ..remind = remind
     ..timeMin = time;
-  if (remind) await Reminders.instance.requestPermission().catchError((_) => false);
   await d.upsertTask(t);
+  if (!remind || !context.mounted) return;
+  await _afterReminderSaved(context, d, t);
 }
+
+/// أول موعد تذكير قادم للمهمة، أو null إن كانت كل مواعيدها قد مضت.
+DateTime? _firstReminder(DateTime start, TaskRepeat repeat, int every, int time) {
+  final t = TaskItem(id: '', title: '', start: start, repeat: repeat, every: every, timeMin: time);
+  final now = DateTime.now();
+  for (final day in t.upcoming(now, limit: 3, days: 400)) {
+    final at = DateTime(day.year, day.month, day.day, time ~/ 60, time % 60);
+    if (at.isAfter(now)) return at;
+  }
+  return null;
+}
+
+/// بعد حفظ مهمة فيها تذكير: نطلب الإذن، ونقول متى يصل التذكير.
+Future<void> _afterReminderSaved(BuildContext context, AppData d, TaskItem t) async {
+  final r = Reminders.instance;
+  final allowed = await r.requestPermission().catchError((_) => false);
+  if (!context.mounted) return;
+  if (!allowed) {
+    showSnack(context, tr('الإشعارات متوقفة لكنّاش، فلن يصلك التذكير. فعّلها من إعدادات الهاتف: التطبيقات ← كنّاش ← الإشعارات.', 'Notifications are off for Kunnash, so no reminder will come. Turn them on in phone settings: Apps → Kunnash → Notifications.'));
+    return;
+  }
+  final store = await LocalStore.open();
+  if (!await r.canExact() && !store.getBool('asked_exact_alarm') && context.mounted) {
+    await store.setBool('asked_exact_alarm', true);
+    if (!context.mounted) return;
+    final go = await confirmDialog(
+      context,
+      title: tr('تذكير في وقته بالضبط', 'Reminders right on time'),
+      message: tr(
+        'حتى يصلك التذكير في دقيقته، اسمح لكنّاش بـ«المنبهات والتذكيرات» في الصفحة التي ستفتح. بدونها قد يتأخر التذكير بعض الدقائق.',
+        'To get reminders on the minute, allow Kunnash "Alarms & reminders" on the page that opens. Without it, reminders may come a few minutes late.',
+      ),
+      confirmText: tr('افتح الإعدادات', 'Open settings'),
+    );
+    if (go) {
+      await r.requestExactPermission();
+      await d.syncTaskReminders(); // نعيد الجدولة بالتوقيت الدقيق إن سُمح به
+    }
+  }
+  if (!context.mounted) return;
+  final at = _firstReminder(t.start, t.repeat, t.every, t.timeMin);
+  if (at == null) {
+    showSnack(context, tr('الساعة مضت، فلن يصلك تذكير لهذه المهمة.', 'That time has passed, so this task will not remind you.'));
+  } else {
+    final today = TaskItem.dateOnly(DateTime.now());
+    final dayTxt = TaskItem.dateOnly(at) == today ? tr('اليوم', 'today') : _dayTitle(at);
+    showSnack(context, tr('سيصلك التذكير $dayTxt الساعة ${t.timeLabel()}', 'You will be reminded $dayTxt at ${t.timeLabel()}'));
+  }
+}
+
